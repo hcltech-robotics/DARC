@@ -14,26 +14,40 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: darc-publication
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: sh build_site.sh
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
         with:
-          path: .build/site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          path: source
+          persist-credentials: false
+      - run: sh source/build_site.sh
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: public
+      - name: Update the Pages branch
+        working-directory: public
+        run: |
+          rsync -a --delete --exclude=/.git ../source/.build/site/ ./
+          git add --all
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish DARC from $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi
+      # Pushes made by GITHUB_TOKEN do not trigger a Pages build automatically.
+      - name: Request a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

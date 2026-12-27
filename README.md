@@ -44,7 +44,7 @@ Run `python3 -B build_figures.py` from the repository root with Typst 0.14.2 and
 
 ## Project page
 
-Run `sh build_site.sh` to assemble the page from `docs/`, the poster, the films and the citation file. To preview the page with video seeking, use a server that supports byte ranges, such as `npx http-server .build/site -p 3000`. The [Pages workflow](.github/workflows/pages.yml) publishes the same directory from `main`.
+Run `sh build_site.sh` to assemble the page from `docs/`, the poster, the films and the citation file. To preview the page with video seeking, use a server that supports byte ranges, such as `npx http-server .build/site -p 3000`. The [Pages workflow](.github/workflows/pages.yml) copies this directory from `main` to `gh-pages` and requests a GitHub Pages build.
 
 ## Attribution and licence
 
