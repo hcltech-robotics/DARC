@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite DARC as follows."
+title: "DARC I: On the correspondence between mechanical deformation and specular light transport"
+type: software
+authors:
+  - given-names: "Chris"
+    family-names: "von Csefalvay"
+license: MIT
+repository-code: "https://github.com/hcltech-robotics/DARC"
