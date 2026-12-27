@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DARC | Deformation–Appearance Reciprocity and Consistency</title>
+  <meta name="author" content="Chris von Csefalvay">
+  <meta name="description" content="Can the same stretch explain a widening patch and a narrowing highlight? Explore DARC’s consistency test, films and formal proofs in Lean 4.">
+  <link rel="canonical" href="https://hcltech-robotics.github.io/DARC/">
+  <link rel="icon" href="assets/darc.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DARC | Deformation–Appearance Reciprocity and Consistency">
+  <meta property="og:description" content="What can a reflection tell us about how a surface stretched? A visual introduction to DARC I and its formal proofs.">
+  <meta property="og:url" content="https://hcltech-robotics.github.io/DARC/">
+  <meta property="og:image" content="https://hcltech-robotics.github.io/DARC/assets/DARC-I-introduction.png">
+  <meta property="og:image:alt" content="A gummy bear under tension, the introductory film for DARC I">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "DARC I: On the correspondence between mechanical deformation and specular light transport",
+      "alternateName": "Deformation–Appearance Reciprocity and Consistency",
+      "url": "https://hcltech-robotics.github.io/DARC/",
+      "codeRepository": "https://github.com/hcltech-robotics/DARC",
+      "programmingLanguage": ["Lean 4", "Python"],
+      "license": "https://github.com/hcltech-robotics/DARC/blob/main/LICENSE",
+      "author": {"@type": "Person", "name": "Chris von Csefalvay", "url": "https://chrisvoncsefalvay.com/"}
+    }
+  </script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to overview</a>
+  <main>
+    <header class="publication">
+      <h1><img src="assets/darc.svg" alt="" width="96" height="80">DARC</h1>
+      <p class="subtitle">Deformation–Appearance Reciprocity and Consistency</p>
+      <p class="author"><a href="https://chrisvoncsefalvay.com/">Chris von Csefalvay</a></p>
+      <p class="affiliation">HCLTech</p>
+      <nav aria-label="Project resources">
+        <a href="https://github.com/hcltech-robotics/DARC">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.8-.25.8-.56v-2.16c-3.25.71-3.93-1.37-3.93-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.05 1.79 2.74 1.27 3.41.97.11-.76.41-1.27.74-1.56-2.59-.29-5.32-1.3-5.32-5.76 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.49.12-3.09 0 0 .98-.31 3.2 1.19a11.22 11.22 0 0 1 5.82 0c2.23-1.5 3.21-1.19 3.21-1.19.64 1.6.24 2.79.12 3.09.75.81 1.2 1.85 1.2 3.12 0 4.47-2.73 5.46-5.33 5.75.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+          Code
+        </a>
+        <a href="assets/DARC-I-figures.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"/></svg>
+          Poster
+        </a>
+        <a href="#films">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke-width="1.2"/></svg>
+          Films
+        </a>
+        <a href="https://github.com/hcltech-robotics/DARC/tree/main/formal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>
+          Lean proofs
+        </a>
+        <a href="#citation">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M3 12c0-5 2.7-7.8 7.4-8.5V7C8 7.5 7 8.9 7 11h3.5v8H3zm11 0c0-5 2.7-7.8 7.4-8.5V7C19 7.5 18 8.9 18 11h3.5v8H14z"/></svg>
+          Cite
+        </a>
+      </nav>
+    </header>
+
+    <figure class="teaser">
+      <div class="sequence">
+        <div class="pose">
+          <div class="frame"><img src="assets/reference.webp" alt="A glossy purple gummy bear at its original width"></div>
+          Reference
+        </div>
+        <svg class="arrow" viewBox="0 0 64 20" aria-hidden="true"><path d="M2 10h59m-9-8 9 8-9 8"/></svg>
+        <div class="pose">
+          <div class="frame"><img src="assets/middle.webp" alt="The same bear pulled sideways, with a wider reflection on its belly"></div>
+          1.5× stretch
+        </div>
+        <svg class="arrow" viewBox="0 0 64 20" aria-hidden="true"><path d="M2 10h59m-9-8 9 8-9 8"/></svg>
+        <div class="pose">
+          <div class="frame"><img src="assets/stretched.webp" alt="The bear at full stretch, with the central patch twice its original width"></div>
+          2× stretch
+        </div>
+      </div>
+      <figcaption><strong>A gummy bear under tension.</strong> As a patch on the bear’s belly stretches sideways, it reflects light more intensely over a narrower range of angles.</figcaption>
+    </figure>
+
+    <section id="overview" class="tinted">
+      <div class="prose">
+        <h2>Overview</h2>
+        <p>What can a reflection tell us about how a surface moved? In the DARC example, doubling the width of a patch makes its reflection eight times brighter when viewed straight on. Move the camera and light just 14° to one side and less than 1% of the original response remains at that angle.</p>
+        <p>DARC I follows one patch before and after deformation. It compares the shape of the patch’s optical footprint with the way reflected light varies across viewing angles. Once calibrated, both measurements follow the same transformation law. This gives us a way to test whether one deformation explains both observations and to tell when they determine the strain.</p>
+      </div>
+    </section>
+
+    <section id="films">
+      <div class="wide">
+        <h2>Films</h2>
+        <div class="films">
+          <figure>
+            <video controls playsinline preload="none" poster="assets/DARC-I-introduction.png" aria-label="A gummy bear under tension" src="assets/DARC-I-introduction.mp4"></video>
+            <figcaption>
+              <h3>A gummy bear under tension</h3>
+              <a href="assets/DARC-I-introduction.mp4">Introduction · 1:18</a>
+              <a href="https://github.com/hcltech-robotics/DARC/blob/main/film/introduction/TRANSCRIPT.md">Visual transcript</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" poster="assets/forward-model.webp" aria-label="Mechanical deformation and specular light transport" src="assets/DARC-I-film.mp4"></video>
+            <figcaption>
+              <h3>Deformation and specular light transport</h3>
+              <a href="assets/DARC-I-film.mp4">Technical film · 2:28</a>
+              <a href="https://github.com/hcltech-robotics/DARC/blob/main/film/source/NOTES.md">Viewing notes</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="consistency" class="tinted">
+      <div class="prose">
+        <h2>The consistency test</h2>
+        <p>Imagine that the footprint doubles in width and the highlight sharpens. Both changes fit the measured area. But what if the highlight sharpens along the wrong axis?</p>
+        <figure class="experiment">
+          <div class="plots">
+            <div>
+              <h3>Footprint</h3>
+              <svg viewBox="0 0 264 144" role="img" aria-label="The footprint stretches horizontally to twice its original width.">
+                <path class="axes" d="M12 72h240M132 9v126"/>
+                <ellipse class="current" cx="132" cy="72" rx="108" ry="27"/>
+                <ellipse class="reference" cx="132" cy="72" rx="54" ry="27"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Corrected slope contour</h3>
+              <svg viewBox="0 0 264 144" role="img" aria-label="The circular reference becomes an ellipse that can be rotated.">
+                <path class="axes" d="M12 72h240M132 9v126"/>
+                <ellipse class="current" id="contour" cx="132" cy="72" rx="27" ry="54"/>
+                <circle class="reference" cx="132" cy="72" r="54"/>
+              </svg>
+            </div>
+          </div>
+          <div class="legend"><span>Reference</span><span>Current</span></div>
+          <div class="controls" hidden>
+            <label for="angle">Rotate the slope contour</label>
+            <input type="range" id="angle" min="0" max="90" step="1" value="0">
+            <output for="angle" id="degrees">0°</output>
+          </div>
+          <table>
+            <thead><tr><th>Determinant</th><th>Required</th><th>Observed</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Footprint</th><td>1</td><td>1</td></tr>
+              <tr><th scope="row">Slope precision</th><td>1,024</td><td>1,024</td></tr>
+              <tr><th scope="row">Sum of both</th><td>1,105</td><td id="joint">1,105</td></tr>
+            </tbody>
+          </table>
+          <figcaption id="result" aria-live="polite">All three tests pass. One stretch explains both measurements.</figcaption>
+        </figure>
+        <p>A quarter-turn leaves the two individual determinants unchanged. The determinant of the sum rises from 1,105 to 1,285. That difference rules out a common deformation under the model.</p>
+        <details>
+          <summary>The three determinant equations</summary>
+          <p>Write <var>C</var> and <var>D</var> for the footprint covariances before and after deformation, and <var>K</var> and <var>L</var> for the height-corrected slope precisions. These are symmetric positive definite 2 × 2 matrices. Let <var>a</var> be the positive area ratio.</p>
+          <p>The <a href="https://github.com/hcltech-robotics/DARC/blob/main/formal/DARCOptics/Correspondence.lean">correspondence theorem</a> states that one orientation-preserving map <var>M</var> with determinant <var>a</var> satisfies both <var>D</var> = <var>MCM</var>ᵀ and <var>L</var> = <var>MKM</var>ᵀ exactly when</p>
+          <div class="equations">
+            <div>det <var>D</var> = <var>a</var>² det <var>C</var></div>
+            <div>det <var>L</var> = <var>a</var>² det <var>K</var></div>
+            <div>det(<var>D</var> + <var>L</var>) = <var>a</var>² det(<var>C</var> + <var>K</var>).</div>
+          </div>
+          <p>In the example, <var>a</var> = 2, <var>C</var> = diag(1, ¼) and <var>K</var> = 16<var>I</var>. The stretch produces <var>D</var> = diag(4, ¼) and <var>L</var> = diag(64, 16). Rotating just <var>L</var> through an angle <var>θ</var> gives a joint determinant of 1,105 + 180 sin² <var>θ</var>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="strain">
+      <div class="prose">
+        <h2>When is strain unique?</h2>
+        <p>A stretch and the same stretch followed by a half-turn give identical measurements. The maps <var>M</var> and <var>−M</var> send a point on the patch in opposite directions, yet both give the same relative strain.</p>
+        <p>For compatible observations, relative strain is unique exactly when the two reference matrices are non-proportional or the current footprint is circular. When the reference matrices are proportional and the current footprint is elongated, different strains can fit the same data.</p>
+        <p>The result assumes exact, calibrated observations of an isolated patch. An ordinary photograph alone does not supply those measurements. The optical values come from a <a href="https://github.com/hcltech-robotics/DARC/blob/main/formal/examples/transport.json">synthetic example</a>. The bear illustrates the motion.</p>
+      </div>
+    </section>
+
+    <section id="verification" class="tinted">
+      <div class="prose">
+        <h2>Verification</h2>
+        <p>The <a href="https://github.com/hcltech-robotics/DARC/tree/main/formal">Lean 4 development</a> contains 74 mechanics theorems and 278 optics theorems. The <a href="https://github.com/hcltech-robotics/DARC/blob/main/VERIFICATION.md">verification report</a> records the proof checks, assumptions and numerical tests.</p>
+        <p>Run the examples with Python 3.10 or later and the standard library.</p>
+        <pre><code>git clone https://github.com/hcltech-robotics/DARC.git
+cd DARC
+python3 -B formal/tools/test_joint.py
+python3 -B formal/tools/test_symmetry.py
+python3 -B formal/tools/test_transport.py</code></pre>
+      </div>
+    </section>
+
+    <section id="citation">
+      <div class="prose">
+        <h2>Citation</h2>
+        <div class="citation-links">
+          <a href="assets/CITATION.cff" download>Download CITATION.cff</a>
+          <button id="copy" type="button" aria-live="polite" hidden>Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex">@software{voncsefalvay2026darc,
+  author = {von Csefalvay, Chris},
+  title  = {{DARC I}: On the correspondence between mechanical
+            deformation and specular light transport},
+  year   = {2026},
+  url    = {https://github.com/hcltech-robotics/DARC}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 Chris von Csefalvay</span>
+    <a href="https://github.com/hcltech-robotics/DARC/blob/main/LICENSE">MIT licence</a>
+    <a href="https://github.com/hcltech-robotics/DARC">GitHub</a>
+  </footer>
+</body>
+</html>
