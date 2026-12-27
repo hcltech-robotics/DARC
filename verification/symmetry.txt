@@ -1,0 +1,160 @@
+@[reducible] def DARC.Optics.Symmetry.Motion : Type :=
+↥(GLPos (Fin 2) ℝ)
+structure DARC.Optics.Symmetry.Forms : Type
+number of parameters: 0
+fields:
+  DARC.Optics.Symmetry.Forms.C : Cov2
+  DARC.Optics.Symmetry.Forms.K : Cov2
+  DARC.Optics.Symmetry.Forms.spatial : PosDef self.C
+  DARC.Optics.Symmetry.Forms.angular : PosDef self.K
+constructor:
+  DARC.Optics.Symmetry.Forms.mk (C K : Cov2) (spatial : PosDef C) (angular : PosDef K) : Forms
+structure DARC.Optics.Symmetry.Surface : Type
+number of parameters: 0
+fields:
+  DARC.Optics.Symmetry.Surface.C : Cov2
+  DARC.Optics.Symmetry.Surface.P : Cov2
+  DARC.Optics.Symmetry.Surface.z : ℝ
+  DARC.Optics.Symmetry.Surface.spatial : PosDef self.C
+  DARC.Optics.Symmetry.Surface.slopes : PosDef self.P
+  DARC.Optics.Symmetry.Surface.height : 0 < self.z
+constructor:
+  DARC.Optics.Symmetry.Surface.mk (C P : Cov2) (z : ℝ) (spatial : PosDef C) (slopes : PosDef P) (height : 0 < z) :
+    Surface
+def DARC.Optics.Symmetry.advance : Step → Surface → Surface :=
+fun u s =>
+  { C := spread (mat u.1) s.C, P := roughness (mat u.1) (factor u.2) s.P, z := factor u.2 * s.z, spatial := ⋯,
+    slopes := ⋯, height := ⋯ }
+def DARC.Optics.Symmetry.calibrate : Surface → Forms :=
+fun s => { C := s.C, K := s.z ^ 2 • s.P⁻¹, spatial := ⋯, angular := ⋯ }
+def DARC.Optics.Symmetry.move : Motion → Forms → Forms :=
+fun g X => { C := spread (mat g) X.C, K := spread (mat g) X.K, spatial := ⋯, angular := ⋯ }
+structure DARC.Optics.Symmetry.AreaReading : Type
+number of parameters: 0
+fields:
+  DARC.Optics.Symmetry.AreaReading.forms : Forms
+  DARC.Optics.Symmetry.AreaReading.area : ℝ
+constructor:
+  DARC.Optics.Symmetry.AreaReading.mk (forms : Forms) (area : ℝ) : AreaReading
+def DARC.Optics.Symmetry.readingAction : MulAction Motion AreaReading :=
+{ smul := fun g y => { forms := g • y.forms, area := det (mat g) * y.area }, one_smul := readingAction._proof_1,
+  mul_smul := readingAction._proof_2 }
+def DARC.Optics.Symmetry.signature : Forms → ℝ × ℝ :=
+fun X => (det X.K / det X.C, det (X.C + X.K) / det X.C)
+def DARC.Optics.Symmetry.Proportional : Forms → Prop :=
+fun X => ∃ b, 0 < b ∧ X.K = b • X.C
+def DARC.Optics.Symmetry.Circular : Forms → Prop :=
+fun Y => ∃ c, 0 < c ∧ Y.C = c • 1
+def DARC.Optics.Symmetry.Determined.{u_1} : {α : Type u_1} → Forms → Motion → (Motion → α) → Prop :=
+fun {α} X g f => ∀ (n : Motion), n • X = g • X → f n = f g
+def DARC.Optics.Symmetry.strain : Motion → Cov2 :=
+fun g => (1 / 2) • (metric g - 1)
+def DARC.Optics.Joint.checks : Cov2 → Cov2 → Cov2 → Cov2 → ℝ → Prop :=
+fun C K D L a => det D = a ^ 2 * det C ∧ det L = a ^ 2 * det K ∧ det (D + L) = a ^ 2 * det (C + K)
+def DARC.Optics.Joint.fits : Cov2 → Cov2 → Cov2 → Cov2 → ℝ → Cov2 → Prop :=
+fun C K D L a M => det M = a ∧ spread M C = D ∧ spread M K = L
+formsAction
+surfaceAction
+readingAction
+calibration : Surface →ₑ[Prod.fst] Forms
+'DARC.Optics.Symmetry.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+calibration_equivariant : ∀ (u : Step) (s : Surface), calibrate (u • s) = u.1 • calibrate s
+'DARC.Optics.Symmetry.calibration_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@scan_action : ∀ {d r w f : ℝ},
+  0 < d →
+    0 < r →
+      0 < w →
+        0 < f →
+          ∀ {C P : Cov2} (hc : PosDef C) (hp : PosDef P) (g : Motion) {h : ℝ},
+            0 < h →
+              ∀ (e b : Fin 3 → Exposure),
+                (∀ (i : Fin 3), (b i).normal / (b i).oblique = (e i).normal / (e i).oblique) →
+                  have X := { C := C, K := P⁻¹, spatial := hc, angular := ⋯ };
+                  have x := recordAt d r w f C P e;
+                  have y := recordAt d r w f (spread (mat g) C) (roughness (mat g) h P) b;
+                  opticalArea x.centre y.centre = det (mat g) ∧
+                    heightSq x y = h ^ 2 ∧
+                      readSpatial d y = (g • X).C ∧ heightSq x y • updatePrecision r X.K x.pairs y.pairs = (g • X).K
+'DARC.Optics.Symmetry.scan_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+orbit_iff_checks : ∀ (X Y : Forms) (a : ℝ),
+  { forms := Y, area := a } ∈ orbit Motion { forms := X, area := 1 } ↔ 0 < a ∧ Joint.checks X.C X.K Y.C Y.K a
+'DARC.Optics.Symmetry.orbit_iff_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+orbit_iff_signature : ∀ (X Y : Forms), Y ∈ orbit Motion X ↔ signature Y = signature X
+'DARC.Optics.Symmetry.orbit_iff_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+@measured_fibre : ∀ {X Y : Forms} {g : Motion} {a : ℝ},
+  Joint.fits X.C X.K Y.C Y.K a (mat g) →
+    {n | Joint.fits X.C X.K Y.C Y.K a (mat n)} = (fun q => g * q) '' ↑(stabilizer Motion X)
+'DARC.Optics.Symmetry.measured_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+mem_rotations : ∀ (q : Motion), q ∈ rotations ↔ mat q ∈ specialOrthogonalGroup (Fin 2) ℝ
+'DARC.Optics.Symmetry.mem_rotations' depends on axioms: [propext, Classical.choice, Quot.sound]
+@independent_stabiliser : ∀ {X : Forms},
+  ¬Proportional X → ∀ (q : Motion), q ∈ stabilizer Motion X ↔ q = 1 ∨ q = halfTurn
+'DARC.Optics.Symmetry.independent_stabiliser' depends on axioms: [propext, Classical.choice, Quot.sound]
+@proportional_stabiliser : ∀ {X : Forms},
+  Proportional X → stabilizer Motion X = Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj (whiteningFrame X))) rotations
+'DARC.Optics.Symmetry.proportional_stabiliser' depends on axioms: [propext, Classical.choice, Quot.sound]
+@stabiliserEquivSO2 : {X : Forms} → Proportional X → ↥(stabilizer Motion X) ≃* SO2
+'DARC.Optics.Symmetry.stabiliserEquivSO2' depends on axioms: [propext, Classical.choice, Quot.sound]
+stabiliser_dichotomy : ∀ (X : Forms), (∀ (q : Motion), q ∈ stabilizer Motion X ↔ q = 1 ∨ q = halfTurn) ↔ ¬Proportional X
+'DARC.Optics.Symmetry.stabiliser_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@determined_iff : ∀ {α : Type u_1} (X : Forms) (g : Motion) (f : Motion → α),
+  Determined X g f ↔ ∀ q ∈ stabilizer Motion X, f (g * q) = f g
+'DARC.Optics.Symmetry.determined_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+metric_stabiliser_iff : ∀ (X : Forms) (g : Motion), Determined X g metric ↔ stabilizer Motion (g • X) ≤ rotations
+'DARC.Optics.Symmetry.metric_stabiliser_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+strain_iff : ∀ (X : Forms) (g : Motion), Determined X g strain ↔ ¬Proportional X ∨ Circular (g • X)
+'DARC.Optics.Symmetry.strain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@circular_metric : ∀ {X : Forms} {g : Motion} {c : ℝ}, (g • X).C = c • 1 → metric g = c • X.C⁻¹
+'DARC.Optics.Symmetry.circular_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+uniform_strain_iff : ∀ (X : Forms), (∀ (g : Motion), Determined X g strain) ↔ ¬Proportional X
+'DARC.Optics.Symmetry.uniform_strain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+fixes_all_iff : ∀ (q : Motion), (∀ (X : Forms), q • X = X) ↔ q = 1 ∨ q = halfTurn
+'DARC.Optics.Symmetry.fixes_all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+observed_orbit : ∀ (q : Splat) {d r w f : ℝ},
+  0 < d →
+    0 < r →
+      0 < w →
+        0 < f →
+          ∀ {P : Cov2} (hp : PosDef P) {F : DARC.ShellGradient},
+            Regular F →
+              ∀ {s h : ℝ},
+                0 < s →
+                  0 < h →
+                    ∀ (e b : Fin 3 → Exposure),
+                      (∀ (i : Fin 3), (b i).normal / (b i).oblique = (e i).normal / (e i).oblique) →
+                        have x := recordAt d r w f q.tangent P e;
+                        have y := observeAt q d r w f P b F s h;
+                        have K := readPrecision r x.pairs fun i => (e i).oblique / (e i).normal;
+                        have L := heightSq x y • updatePrecision r K x.pairs y.pairs;
+                        have a := opticalArea x.centre y.centre;
+                        have X := { C := q.tangent, K := P⁻¹, spatial := ⋯, angular := ⋯ };
+                        ∃ Y,
+                          readSpatial d x = X.C ∧
+                            K = X.K ∧
+                              readSpatial d y = Y.C ∧
+                                L = Y.K ∧
+                                  a = area F ∧
+                                    heightSq x y = h ^ 2 ∧
+                                      { forms := Y, area := a } ∈ orbit Motion { forms := X, area := 1 } ∧
+                                        Joint.fits X.C X.K Y.C Y.K a (planar F)
+'DARC.Optics.Symmetry.observed_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@shell_action : ∀ {F H : DARC.ShellGradient} (hf : Regular F) (hg : Regular H) (ν : ℝ) (S : DARC.VolumeGradient)
+  (o p : DARC.V3) (P : Cov2) {h : ℝ},
+  0 < h →
+    have M := tangentStep F H;
+    have C := (facing hf o).footprint S;
+    have D := (facing hg p).footprint (carry (shellMap F H ν) S);
+    have L := h ^ 2 • (roughness M h P)⁻¹;
+    Joint.fits C P⁻¹ D L (area H / area F) M
+'DARC.Optics.Symmetry.shell_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+correspondence : ∀ (X Y : Forms) (a : ℝ),
+  0 < a ∧ Joint.checks X.C X.K Y.C Y.K a ↔
+    ∃ g,
+      g • { forms := X, area := 1 } = { forms := Y, area := a } ∧
+        {n | Joint.fits X.C X.K Y.C Y.K a (mat n)} = (fun q => g * q) '' ↑(stabilizer Motion X) ∧
+          (¬Proportional X → ∀ (q : Motion), q ∈ stabilizer Motion X ↔ q = 1 ∨ q = halfTurn) ∧
+            (Proportional X →
+                stabilizer Motion X = Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj (whiteningFrame X))) rotations) ∧
+              ((∀ (n : Motion), Joint.fits X.C X.K Y.C Y.K a (mat n) → strain n = strain g) ↔
+                ¬Proportional X ∨ Circular Y)
+'DARC.Optics.Symmetry.correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]

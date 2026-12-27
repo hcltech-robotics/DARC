@@ -1,0 +1,23 @@
+{
+  "centre": [0, 0, 0],
+  "displacement": [0.25, 0, 0],
+  "covariance": [[1, 0, 0], [0, 0.25, 0], [0, 0, 0.01]],
+  "slopes": [[0.0625, 0], [0, 0.0625]],
+  "volume_ratio": 1,
+  "alpha": 0.75,
+  "fresnel": 0.04,
+  "light": [0.25, 0, 1],
+  "view": [0.25, 0, 1],
+  "distance": 0.5,
+  "tilt": 0.125,
+  "neighbours": [
+    {"material": [-1,-1], "weight": 1, "offset": [-1,-1,0], "increment": [-1,0,0]},
+    {"material": [-1, 0], "weight": 1, "offset": [-1, 0,0], "increment": [-1,0,0]},
+    {"material": [-1, 1], "weight": 1, "offset": [-1, 1,0], "increment": [-1,0,0]},
+    {"material": [ 0,-1], "weight": 1, "offset": [ 0,-1,0], "increment": [ 0,0,0]},
+    {"material": [ 0, 1], "weight": 1, "offset": [ 0, 1,0], "increment": [ 0,0,0]},
+    {"material": [ 1,-1], "weight": 1, "offset": [ 1,-1,0], "increment": [ 1,0,0]},
+    {"material": [ 1, 0], "weight": 1, "offset": [ 1, 0,0], "increment": [ 1,0,0]},
+    {"material": [ 1, 1], "weight": 1, "offset": [ 1, 1,0], "increment": [ 1,0,0]}
+  ]
+}

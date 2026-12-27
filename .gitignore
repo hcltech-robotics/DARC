@@ -1,0 +1,22 @@
+# Local dependencies and build products
+.lake/
+.build/
+.cache/
+.venv/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+lean-4.*/
+.DS_Store
+Thumbs.db
+# Separate manuscripts and packaged releases
+/DARC-I.pdf
+/part-i.md
+/programme.md
+/review.typ
+/build.py
+*.zip
+*.tar
+*.tar.gz
+/film/source/DARC-I-film*.mp4
