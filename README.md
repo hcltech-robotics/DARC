@@ -12,7 +12,7 @@ $$
 M\cdot(C,K)=(MCM^\top,MKM^\top), \qquad M\in\mathrm{GL}^+(2).
 $$
 
-The [correspondence theorem](formal/DARCOptics/Correspondence.lean) gives three determinant tests for whether one map can explain both measurements. The stabiliser describes all remaining solutions. For compatible observations, relative strain is unique exactly when the reference forms are non-proportional or the current footprint is circular. The sign of the tangent map remains ambiguous.
+The [correspondence theorem](formal/DARCOptics/Correspondence.lean) gives three determinant tests for whether one map can explain both measurements. The stabiliser describes all remaining solutions. For compatible observations, relative strain is unique exactly when the reference forms are non-proportional or the current footprint is circular. 
 
 [Lean guide](formal/README.md) · [Verification](VERIFICATION.md) · [A3 poster](DARC-I-figures.pdf) · [Film, 2 min 28 s](film/DARC-I-film.mp4) · [Short version, 2 min 18 s](film/DARC-I-film-short.mp4)
 
