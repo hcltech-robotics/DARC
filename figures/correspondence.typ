@@ -1,5 +1,5 @@
 #import "style.typ": *
-#set document(title: "DARC I · Mechanical deformation and optical evidence", description: "Deformation–Appearance Reciprocity and Consistency")
+#set document(author: "Chris von Csefalvay", title: "DARC I · Mechanical deformation and optical evidence", description: "Deformation–Appearance Reciprocity and Consistency")
 #show: body => frame(224, body)
 
 // A. Orthographic projection, camera azimuth 30° and elevation 30°.
@@ -22,7 +22,7 @@
 #let vm = 8
 #let outline(f) = samples.map(t=>f(t,-1)) + samples.map(t=>f(1,t)) + samples.map(t=>f(-t,1)) + samples.map(t=>f(-1,-t))
 #panel(3, 4, [A], [Material neighbourhood], width: 220)
-#face(outline(rest),rgb("#F5F7F6"))
+#face(outline(rest),rgb("#F9F9F9"))
 #for i in range(um+1) {
   let u = 2*i/um - 1
   stroke3(rest(u,-1),rest(u,1),colour: rule,thick: hair)
@@ -39,7 +39,7 @@
 }
 // Direct illumination of the curved surface. Shade is computed from each cell's normal.
 // Drawing a continuous base prevents seams between adjacent vector faces.
-#face(outline(patch),teal-light)
+#face(outline(patch),reference-light)
 #for i in range(um) {
   for j in range(vm) {
     let u0 = 2*i/um - 1
@@ -53,19 +53,20 @@
     let d = (height - radius*(co*nx + si*ny))/(norm * calc.sqrt(1 + nx*nx + ny*ny))
     let k = calc.clamp(0.28 + 1.74*(height/norm - d),0.02,0.95)
     // Explicit sRGB keeps PDF and embedded SVG colours identical.
-    let colour = rgb(int(calc.round(241 - 114*k)),int(calc.round(247 - 63*k)),int(calc.round(246 - 63*k)))
+    let value = int(calc.round(251 - 74*k))
+    let colour = rgb(value,value,value)
     let seq = range(5).map(g=>g/4)
     let cell = seq.map(s=>patch(u0 + s*(u1 - u0),v0)) + seq.map(s=>patch(u1,v0 + s*(v1 - v0))) + seq.map(s=>patch(u1 - s*(u1 - u0),v1)) + seq.map(s=>patch(u0,v1 - s*(v1 - v0)))
     face(cell,colour)
   }
 }
 #for i in range(um+1) {
-  poly(samples.map(v => patch(2*i/um - 1,v)),colour: rgb("#458C8C"),thick: 0.48)
+  poly(samples.map(v => patch(2*i/um - 1,v)),colour: rgb("#6F6F6F"),thick: 0.48)
 }
 #for j in range(vm+1) {
-  poly(samples.map(u => patch(u,2*j/vm - 1)),colour: rgb("#458C8C"),thick: 0.48)
+  poly(samples.map(u => patch(u,2*j/vm - 1)),colour: rgb("#6F6F6F"),thick: 0.48)
 }
-#poly(outline(patch),colour: teal,thick: 1.02)
+#poly(outline(patch),colour: reference,thick: 1.02)
 
 // Incident and outgoing directions lie in one vertical section. The arrows
 // follow the light. The normal bisects the directions to source and sensor.
@@ -75,8 +76,8 @@
 #for (p,q) in ((source,origin),(origin,view),(origin,normal),(origin,proj(43,0,0)),(origin,proj(0,45,0))) {
   ray(p,q,colour: white,thick: 2.45,head: 5.5)
 }
-#ray(source,origin,colour: rust,thick: 1.28)
-#ray(origin,view,colour: rust,thick: 1.28)
+#ray(source,origin,colour: accent,thick: 1.28)
+#ray(origin,view,colour: accent,thick: 1.28)
 #ray(origin,normal,colour: ink,thick: 1.16)
 #ray(origin,proj(43,0,0),thick: 1.35)
 #ray(origin,proj(0,45,0),thick: 1.35)
@@ -85,11 +86,11 @@
 #tag(163,114,[$t_1$])
 #tag(150,80,[$t_2$])
 #tag(128,24,[$n$])
-#anchor-label(30,24,[Incident ray],colour:rust)
-#anchor-label(168,24,[View ray],colour:rust,width:55)
-#stroke3((39,147),patch(-0.34,-1),colour:teal,thick:0.7)
-#dot(..patch(-0.34,-1),r:1.35,colour:teal)
-#anchor-label(3,149,[Deformed],colour:teal)
+#anchor-label(30,24,[Incident ray],colour:accent)
+#anchor-label(168,24,[View ray],colour:accent,width:55)
+#stroke3((39,147),patch(-0.34,-1),colour:reference,thick:0.7)
+#dot(..patch(-0.34,-1),r:1.35,colour:reference)
+#anchor-label(3,149,[Deformed],colour:reference)
 #stroke3((48,198),rest(-0.42,-1),colour:muted,thick:0.7)
 #dot(..rest(-0.42,-1),r:1.35,colour:muted)
 #anchor-label(3,199,[Reference],colour:muted)
@@ -98,8 +99,8 @@
 // C. Coaxial BRDF section from the same optical law, normalised at the peak.
 #panel(260,4,[B],[Footprint],width:115)
 #panel(395,4,[C],[Specular lobe],width:120)
-#for (r,c) in ((53,rgb("#EDF5F4")),(36,rgb("#CEE4E3")),(17,rgb("#A2CECB"))) {
-  oval(319,60,r,r/4,colour:teal,thick:0.7,fill:c)
+#for (r,c) in ((53,rgb("#F7F7F7")),(36,rgb("#DADADA")),(17,rgb("#BCBCBC"))) {
+  oval(319,60,r,r/4,colour:reference,thick:0.7,fill:c)
 }
 #seg(261,60,377,60,colour: muted,thick: 0.45)
 #seg(319,31,319,89,colour: muted,thick: 0.45)
@@ -108,18 +109,18 @@
 #anchor-label(325,26,[$y$],width:14,size:10)
 #let data = json("response.json")
 #let pts = data.curve.map(r => (454 + r.at(0)*2.25,83 - 51*r.at(2)/data.normal.at(2)))
-#face(pts+((510.25,83),(397.75,83)),rust-light)
+#face(pts+((510.25,83),(397.75,83)),accent-light)
 #seg(454,27,454,87,colour:rule,thick:hair,dash:"dotted")
 #seg(396,83,512,83,colour: muted,thick:hair)
-#poly(pts,colour:rust,thick:1.38)
-#anchor-label(463,28,[$f_r (0)$],size:10.1,width:44,colour:rust)
+#poly(pts,colour:accent,thick:1.38)
+#anchor-label(463,28,[$f_r (0)$],size:10.1,width:44,colour:accent)
 #anchor-label(508,87,[$theta$],width:12,size:10)
 #label(259,98,120,[Optical depth $tau(x,y)$],size:9.2,colour:muted)
 #label(393,98,123,[Coaxial BRDF $f_r (theta)$],size:9.2,colour:muted)
 #seg(260,118,516,118,colour:rule,thick:hair)
 #label(261,132,101,[$M,C,K,h$],size:11.4,anchor:left)
-#arrow(350,137,426,137,colour:teal,thick:1.02,head:4.5)
-#label(350,124,76,[Predict],size:9.0,colour:teal)
+#arrow(350,137,426,137,colour:accent,thick:1.02,head:4.5)
+#label(350,124,76,[Predict],size:9.0,colour:accent)
 #label(433,132,82,[$D, K'$],size:11.4,anchor:right)
 #label(261,162,95,[$G=M^top M$],size:11.4,anchor:left)
 #arrow(426,167,350,167,colour:ink,thick:1.02,head:4.5)

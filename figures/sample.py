@@ -1,4 +1,4 @@
-"""Recreate figure 2 from the unmodified Part I numerical example. Run with python3 -B."""
+"""Recreate figure 2 and the supplementary transport plots from the unmodified Part I numerical example. Run with python3 -B."""
 import json
 import math
 from pathlib import Path
@@ -30,3 +30,17 @@ assert math.isclose(normal[2] / normal[1], 8.0)
 data = dict(normal=normal, oblique=oblique, curve=[row(i/8) for i in range(-200, 201)])
 (here / "response.json").write_text(json.dumps(data, separators=(",", ":")) + "\n")
 print(normal, oblique)
+
+# Supplementary plot. Detector offsets are relative to each footprint centre.
+footprints = (t["old_footprint"], t["new_footprint"])
+mass = tr.depth(e["alpha"]) / tr.gaussian(footprints[0], [0, 0])
+def profile(i):
+    offset = i/40
+    slope = i/400
+    values = [tr.alpha(mass, c, [offset, 0]) for c in footprints]
+    return [offset, *values, slope, *row(math.degrees(math.atan(slope)))[1:]]
+
+profiles = [profile(i) for i in range(-200, 201)]
+assert all(math.isclose(x,y) for x,y in zip(profiles[200][1:3], (0.75, 0.5)))
+assert all(math.isclose(x,y) for x,y in zip(profiles[300][4:], oblique[1:]))
+(here / "profiles.json").write_text(json.dumps(profiles, separators=(",", ":")) + "\n")

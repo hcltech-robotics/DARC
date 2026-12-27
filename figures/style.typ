@@ -1,14 +1,15 @@
 // Components shared by the figures. Coordinates in points, origin at top left.
-#let ink = rgb("#202D33")
-#let muted = rgb("#46575D")
-#let rule = rgb("#AEBBBC")
-#let grid = rgb("#DCE4E3")
-#let teal = rgb("#006D70")
-#let rust = rgb("#A54223")
+#let ink = rgb("#000000")
+#let muted = rgb("#363636")
+#let rule = rgb("#A9A9A9")
+#let grid = rgb("#DEDEDE")
+#let reference = ink
+#let accent = rgb("#5F1EBE")
 #let frame(height, body) = {
   set page(width: 520pt, height: height * 1pt, margin: 0pt, fill: white)
-  set text(font: ("Geist", "Libertinus Serif"), size: 10pt, fill: ink, lang: "en", region: "GB")
+  set text(font: "Geist", size: 10pt, fill: ink, lang: "en", region: "GB")
   set par(leading: 0.45em)
+  show math.equation: it => math.sans(it)
   body
 }
 #let at(x, y, body) = place(top + left, dx: x * 1pt, dy: y * 1pt, body)
@@ -16,14 +17,14 @@
   block(width: width * 1pt, align(anchor, text(size: size * 1pt, fill: colour, weight: weight, body))))
 #let seg(x, y, u, v, colour: rule, thick: 0.8, dash: none) = at(x, y,
   line(end: ((u - x)*1pt, (v - y)*1pt), stroke: (paint: colour, thickness: thick*1pt, dash: dash)))
-#let poly(points, colour: teal, thick: 1.4, dash: none) = at(0, 0, curve(
+#let poly(points, colour: reference, thick: 1.4, dash: none) = at(0, 0, curve(
   stroke: (paint: colour, thickness: thick*1pt, join: "round", dash: dash),
   curve.move((points.first().at(0)*1pt, points.first().at(1)*1pt)),
   ..points.slice(1).map(p => curve.line((p.at(0)*1pt, p.at(1)*1pt))),
 ))
 #let dot(x, y, r: 2.5, colour: ink, outline: none) = at(x - r, y - r,
   circle(radius: r * 1pt, fill: colour, stroke: outline))
-#let oval(x, y, rx, ry, colour: teal, thick: 1.4, dash: none, fill: none) = at(x - rx, y - ry,
+#let oval(x, y, rx, ry, colour: reference, thick: 1.4, dash: none, fill: none) = at(x - rx, y - ry,
   ellipse(width: 2*rx*1pt, height: 2*ry*1pt, fill: fill, stroke: (thickness: thick*1pt, paint: colour, dash: dash)))
 #let arrow(x, y, u, v, colour: ink, thick: 1.4, head: 5) = {
   let dx = u - x
@@ -36,18 +37,17 @@
     ((u - c - s*0.55)*1pt,(v - s+c*0.55)*1pt)))
 }
 
-// Labels use Geist. All symbols are typeset in the native mathematical face.
+// Geist Sans labels, with the sans-serif mathematical alphabet for symbols.
 #let panel(x,y,letter,caption,width: 140) = {
-  label(x,y,15,letter,weight: "bold",size: 10.8,anchor: left)
+  label(x,y,15,letter,colour: accent,weight: "bold",size: 10.8,anchor: left)
   label(x + 16,y + 0.15,width - 16,caption,weight: "medium",size: 10.5,anchor: left)
 }
 #let face(points, paint) = at(0,0,polygon(fill: paint, ..points.map(p => (p.at(0)*1pt, p.at(1)*1pt))))
 #let dash-ref = (4.1pt, 2.35pt)
 #let hair = 0.55
 #let text-small = 9.1
-#let math-face = "New Computer Modern Math"
-#let teal-light = rgb("#E1EFEE")
-#let rust-light = rgb("#F7EAE4")
+#let reference-light = rgb("#EEEEEE")
+#let accent-light = rgb("#F2ECFA")
 #let anchor-label(x, y, body, width: 82, size: 9.4, colour: muted) = label(x, y, width, body, size: size, colour: colour, anchor: left)
 
 // Vertical axes are centred at (x,y), with data axes independently positioned.
@@ -57,9 +57,9 @@
 #let axis(x,y,u,v) = seg(x,y,u,v,colour:muted,thick:0.62)
 #let symbol(x,y,initial) = {
   if initial {
-    at(x - 2.1, y - 2.1,rect(width:4.2pt,height:4.2pt,fill:white,stroke:1.05pt+teal))
+    at(x - 2.1, y - 2.1,rect(width:4.2pt,height:4.2pt,fill:white,stroke:1.05pt+reference))
   } else {
-    dot(x,y,r:2.65,colour:rust,outline:0.65pt + white)
+    dot(x,y,r:2.65,colour:accent,outline:0.65pt + white)
   }
 }
 

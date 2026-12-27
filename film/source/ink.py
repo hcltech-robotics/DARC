@@ -2,29 +2,26 @@
 from functools import lru_cache
 from math import pi
 import numpy as np
-from manim import (config, Text, MathTex, VMobject, VGroup, ManimColor, TexTemplate,
+from manim import (config, Text, MathTex, SVGMobject, VMobject, VGroup, ManimColor, TexTemplate,
                    LEFT, RIGHT, ORIGIN, NORMAL, BOLD, MEDIUM, SEMIBOLD, WHITE)
 from pathlib import Path
 
-PAPER='#FAF9F5'
-INK='#1B2A30'
-MUTED='#44575E'
-FAINT='#A7B4B3'
-RULE='#CCD5D3'
-TEAL='#006A6C'
-RUST='#AA4020'
-PALE='#D6EAE6'
-SAGE='#E2EFEB'
-ROSE='#F5E3D8'
+PAPER='#FFFFFF'
+INK='#000000'
+MUTED='#393939'
+FAINT='#AAAAAA'
+RULE='#D4D4D4'
+REFERENCE=INK
+ACCENT='#5F1EBE'
+PALE='#EEEEEE'
 G='Geist'
-SERIF='STIXGeneral'
-MONO='Geist Mono'
 U=1./135.
 config.background_color=PAPER
 config.frame_height=8
 config.frame_width=128/9
 config.disable_caching=True
 TEMPLATE=TexTemplate()
+TEMPLATE.add_to_preamble(r"\usepackage{sfmath}")
 TEMPLATE.add_to_preamble(r"\usepackage{bm}")
 TEMPLATE.add_to_preamble(r"\newcommand{\diag}{\operatorname{diag}}")
 TEMPLATE.add_to_preamble(r"\newcommand{\tr}{\operatorname{tr}}")
@@ -81,6 +78,12 @@ def fixed(txt,x,y,sz,col,font,weight,align,maxw,rot):
     m.move_to(p(x,y),aligned_edge={'c':ORIGIN,'l':LEFT,'r':RIGHT}[align])
     return m
 
+@lru_cache(maxsize=1)
+def brand_mark():
+    """The supplied horizontal lockup, with its original paths and proportions."""
+    path=Path(__file__).resolve().parent / "assets" / "HCLTech.svg"
+    return SVGMobject(str(path)).scale_to_fit_width(313*U).move_to(p(1825,64),aligned_edge=RIGHT)
+
 class Plate:
     """Everything on a plate is native Manim vector geometry or TeX outlines."""
     def __init__(self):
@@ -106,16 +109,18 @@ class Plate:
         return self.label(s,x,y,sz,col,font='math',**kw)
 
     def title(self,s,y=198,op=1.,x=94,align='l',maxw=1720,sz=50):
-        return self.label(s,x,y,sz,font=SERIF,weight=BOLD,align=align,maxw=maxw,op=op)
+        return self.label(s,x,y,sz,font=G,weight=SEMIBOLD,align=align,maxw=maxw,op=op)
 
     def number(self,s,x,y,sz=29,col=INK,op=1.,align='c'):
         # Digit outlines stay fixed; there is no TeX or Pango call per new value.
-        step_px=sz*.846
-        offset={'c':(len(s)-1)/2,'r':len(s)-.5,'l':-.5}[align]
-        for i,ch in enumerate(s):
+        # Use tabular positions for Geist digits with natural punctuation widths.
+        widths=[sz*{'.':.39,'%':1.28}.get(ch,.875) for ch in s]
+        cursor=x-{'l':0.,'c':.5,'r':1.}[align]*sum(widths)
+        for ch,width in zip(s,widths):
             if ch!=' ':
-                dy=.412*sz if ch=='.' else 0
-                self.label(ch,x+(i-offset)*step_px,y+dy,sz,col,font=MONO,op=op)
+                dy=.412*sz if ch=='.' else 0.
+                self.label(ch,cursor+width/2,y+dy,sz,col,font=G,op=op)
+            cursor+=width
 
     def line(self,points,col=INK,w=3.,op=1.,fill=None,fo=1.,closed=False):
         alpha=min(op*self.opacity,1.)
@@ -157,11 +162,14 @@ class Plate:
         self.line([a,b-d*h*.68],col,w,op)
         self.line([b,b-d*h+n*h*.405,b-d*h-n*h*.405],col,.4,op,fill=col,closed=True)
 
-    def header(self,chapter,op=1.):
-        self.label('DARC I',95,64,25,TEAL,align='l',weight=BOLD,op=op)
-        self.line([(241,45),(241,83)],FAINT,1.9,op)
-        self.label('Deformation–Appearance Reciprocity and Consistency',273,65,22,MUTED,align='l',op=op)
-        if chapter:self.label(chapter,1824,65,23,MUTED,align='r',weight=MEDIUM,op=op)
+    def header(self,chapter,op=1.,chapter_op=1.):
+        self.label('DARC I',95,64,25,ACCENT,align='l',weight=BOLD,op=op)
+        self.line([(239,46),(239,82)],FAINT,1.65,op)
+        self.label('Deformation–Appearance Reciprocity and Consistency',266,65,20,INK,align='l',op=op,maxw=732)
+        self.label(chapter,1453,65,20,MUTED,align='r',weight=MEDIUM,op=chapter_op,maxw=412)
+        if op>.001:
+            logo=brand_mark()
+            self.item(logo if op>=.999 else logo.copy().set_opacity(op))
         self.line([(95,111),(1825,111)],RULE,1.65,op)
 
     def caption(self,txt,op=1.,y=947,col=INK,sz=32,weight=NORMAL):

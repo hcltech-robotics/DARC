@@ -1,5 +1,5 @@
 #import "style.typ": *
-#set document(title: "DARC I · Joint consistency and the quarter-turn", description: "Deformation–Appearance Reciprocity and Consistency")
+#set document(author: "Chris von Csefalvay", title: "DARC I · Joint consistency and the quarter-turn", description: "Deformation–Appearance Reciprocity and Consistency")
 #show: body => frame(251,body)
 
 // The entries below are the diagonal elements in Joint.wrong_axis and
@@ -29,7 +29,7 @@
   let tick = if precision {unit/4} else {unit}
   let h = if precision {28} else {20}
   let w = if precision {34} else {55}
-  let fill = if colour == teal {rgb("#E7F2F0")} else if colour == rust {rgb("#F9EAE5")} else {rgb("#EFF1F1")}
+  let fill = if colour == accent {accent-light} else {reference-light}
   oval(x,y,rx,ry,colour:fill,thick:0,fill:fill)
   seg(x - w,y,x + w,y,colour:rule,thick:0.54)
   seg(x,y - h,x,y + h,colour:rule,thick:0.54)
@@ -50,7 +50,7 @@
   for x in (5,5+len) {seg(x,y - 2,x,y+2,colour:muted,thick:0.8)}
   anchor-label(12+len,y - 3.6,txt,size:9,width:65)
 }
-#let head(x,letter,body) = label(x - 65,4,130,[#text(weight:"bold",letter) #h(3pt) #body],size:10.4,weight:"medium")
+#let head(x,letter,body) = label(x - 65,4,130,[#text(weight:"bold",fill:accent,letter) #h(3pt) #body],size:10.4,weight:"medium")
 #head(166,[A],[Reference])
 #head(305,[B],[Common stretch])
 #head(447,[C],[Lobe turned 90°])
@@ -65,13 +65,13 @@
 #scale-bar(148,p-unit/4,[0.25])
 #for (i,b,p,st,ang,bc,pc) in (
  (0,c,k,[$C="diag"(1,1\/4)$],[$K="diag"(16,16)$],ink,ink),
- (1,d,l-good,[$D="diag"(4,1\/4)$],[$L="diag"(64,16)$],teal,teal),
- (2,d,l-bad,[$D="diag"(4,1\/4)$],[$L="diag"(16,64)$],teal,rust)) {
+ (1,d,l-good,[$D="diag"(4,1\/4)$],[$L="diag"(64,16)$],reference,reference),
+ (2,d,l-bad,[$D="diag"(4,1\/4)$],[$L="diag"(16,64)$],reference,accent)) {
   let x = midx.at(i)
   plot(x,45,b,x-unit,bc)
   plot(x,113,p,p-unit,pc,precision:true)
   label(x - 65,69,130,st,size:11.2)
-  label(x - 65,145,130,ang,size:11.2,colour:if i==2 {rust}else{ink})
+  label(x - 65,145,130,ang,size:11.2,colour:if i==2 {accent}else{ink})
 }
 #seg(4,162,516,162,colour:muted,thick:0.65)
 #label(4,170,95,[Determinant],size:9.4,anchor:left,weight:"medium")
@@ -86,6 +86,6 @@
   label(4,y,95,test,size:11,anchor:left)
   label(93,y,146,expected,size:11)
   label(240,y,130,both,size:11)
-  label(382,y,130,observed,size:11,colour:if y==229 {rust}else{ink})
+  label(382,y,130,observed,size:11,colour:if y==229 {accent}else{ink})
 }
 #seg(4,246,516,246,colour:muted,thick:0.65)

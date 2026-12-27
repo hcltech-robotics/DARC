@@ -1,5 +1,5 @@
 #import "style.typ": *
-#set document(title: "DARC I · Strain on a family of compatible maps", description: "A proportional reference pair and two target footprints of equal area")
+#set document(author: "Chris von Csefalvay", title: "DARC I · Strain on a family of compatible maps", description: "A proportional reference pair and two target footprints of equal area")
 #show: body => frame(181,body)
 
 // C = diag(1, 1/4), K = 16 C. Both targets have area ratio 2.
@@ -31,10 +31,10 @@
 #panel(154,5,[B],[Circular target],width:140)
 #panel(303,5,[C],[Squared stretch along $e_1$],width:212)
 #seg(4,22,516,22,colour:rule,thick:hair)
-#family(74,2,0.5,rust,rust-light)
-#family(217,1,1,teal,teal-light)
-#label(1,120,146,[$D="diag"(4,1\/4)$],colour:rust,size:11)
-#label(148,120,138,[$D=I$],colour:teal,size:11)
+#family(74,2,0.5,accent,accent-light)
+#family(217,1,1,reference,reference-light)
+#label(1,120,146,[$D="diag"(4,1\/4)$],colour:accent,size:11)
+#label(148,120,138,[$D=I$],colour:reference,size:11)
 #label(0,143,294,[$M_phi e_1$ at $phi=0 degree$, $45 degree$ and $90 degree$],colour:muted,size:9.7)
 #label(0,160,294,[Each tick marks one unit from the centre.],colour:muted,size:9.1)
 #let lx = 332
@@ -55,15 +55,15 @@
   seg(x,base,x,base + 3,colour:muted,thick:0.67)
   ticknum(x - 13,base+7,26,str(theta)+"°")
 }
-#for (u,v,col,pattern) in ((2,0.5,rust,none),(1,1,teal,dash-ref)) {
+#for (u,v,col,pattern) in ((2,0.5,accent,none),(1,1,reference,dash-ref)) {
   let f(t) = yy(norm2(u,v,t * 1deg))
   poly(range(91).map(t => (xx(t), f(t))),colour:col,thick:1.55,dash:pattern)
   for t in (0,45,90) {
     if u == 1 {symbol(xx(t),f(t),true)} else {symbol(xx(t),f(t),false)}
   }
 }
-#label(366,32,17,[A],weight:"medium",colour:rust,size:9.4)
-#label(347,88,17,[B],weight:"medium",colour:teal,size:9.4)
+#label(366,32,17,[A],weight:"medium",colour:accent,size:9.4)
+#label(347,88,17,[B],weight:"medium",colour:reference,size:9.4)
 #label(310,154,207,[Rotation angle $phi$ after whitening],size:9.3,colour:muted)
 #assert(norm2(2,0.5,0deg) == 4 and norm2(1,1,0deg) == 1)
 #assert(calc.abs(norm2(2,0.5,90deg) - 0.25) < 1e-10)

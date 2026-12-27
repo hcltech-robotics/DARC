@@ -1,5 +1,5 @@
 #import "style.typ": *
-#set document(title: "DARC I · Projected extinction and specular response", description: "Deformation–Appearance Reciprocity and Consistency")
+#set document(author: "Chris von Csefalvay", title: "DARC I · Projected extinction and specular response", description: "Deformation–Appearance Reciprocity and Consistency")
 #show: body => frame(232,body)
 #let data = json("response.json")
 #let ob = data.oblique
@@ -34,8 +34,8 @@
 #axis(leftx,bottom,rightx,bottom)
 #seg(sx(0),topy,sx(0),bottom,colour:rule,thick:hair,dash:(1pt,2pt))
 #seg(leftx,mid,rightx,mid,colour:rule,thick:hair,dash:(1pt,2pt))
-#oval(cx,mid,unit*2,unit/2,colour:rust,thick:1.55)
-#oval(cx,mid,unit,unit/2,colour:teal,thick:1.45,dash:dash-ref)
+#oval(cx,mid,unit*2,unit/2,colour:accent,thick:1.55)
+#oval(cx,mid,unit,unit/2,colour:reference,thick:1.45,dash:dash-ref)
 #dot(cx,mid,r:1.45,colour:ink)
 #ordinate(5.8,mid,[$y$ (local units)])
 #label(leftx,158,rightx - leftx,[$x$ (local units)],size:9.7,colour:muted)
@@ -62,7 +62,7 @@
 #let samplex = px(ob.first())
 #seg(samplex,86,samplex,bottom,colour:muted,thick:0.65,dash:(1.1pt,1.9pt))
 #for i in (2,1) {
-  poly(data.curve.map(r => (px(r.first()),py(r.at(i)))),colour:if i==1 {teal}else{rust},
+  poly(data.curve.map(r => (px(r.first()),py(r.at(i)))),colour:if i==1 {reference}else{accent},
     thick:if i==1 {1.45}else{1.55},dash:if i==1 {dash-ref}else{none})
 }
 #for r in (normal,ob) {
@@ -71,9 +71,9 @@
 // Direct annotations keep the comparison on a linear vertical scale.
 #poly(((351,52),(359,52),(px(0) - 5,py(normal.at(2)) + 0.4)),thick:0.64,colour:muted)
 #label(282,37.5,63,[$theta=0 degree$],size:10.2,anchor:left)
-#label(282,49,69,[8× reference],size:9.5,colour:rust,weight:"medium",anchor:left)
+#label(282,49,69,[8× reference],size:9.5,colour:accent,weight:"medium",anchor:left)
 #label(415,64,97,[$theta=14.04 degree$],size:10.2)
-#label(413,75.5,104,[0.4425% of reference],size:9.0,weight:"medium",colour:rust)
+#label(413,75.5,104,[0.4425% of reference],size:9.0,weight:"medium",colour:accent)
 
 // Numerical values use the exact example, rounded only for display.
 #seg(3,176,516,176,colour:rule,thick:hair)
@@ -83,7 +83,7 @@
 #for (y,txt,a,b,c,init) in (
   (200,[Reference],[0.75],[0.025465],[0.018526],true),
   (216,[Stretched],[0.50],[0.203718],[0.000081971],false)) {
-  let col = if init {teal}else{rust}
+  let col = if init {reference}else{accent}
   seg(4,y+3.65,27,y+3.65,colour:col,thick:1.45,dash:if init {dash-ref}else{none})
   symbol(15.5,y+3.65,init)
   label(34,y,73,txt,anchor:left,colour:ink,size:9.5)

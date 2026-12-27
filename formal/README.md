@@ -1,5 +1,6 @@
 ---
 pretty_name: DARC I · On the correspondence between mechanical deformation and specular light transport
+license: mit
 language:
 - en
 tags:
@@ -20,6 +21,8 @@ configs:
 # DARC I · Formal development
 
 **On the correspondence between mechanical deformation and specular light transport**
+
+**Chris von Csefalvay** · [MIT licence](../LICENSE)
 
 The first part of **Deformation–Appearance Reciprocity and Consistency** studies what a local deformation and two optical measurements can tell us about one another. Calibration is equivariant under a change of tangent coordinates induced by the deformation. The resulting action has two uses. Orbit membership tests consistency, and the stabiliser describes the remaining ambiguity.
 

@@ -1,13 +1,13 @@
 """The two-map result, the proportional exception and the inference boundary."""
 import math as ma
 import numpy as np
-from darc import (C, D, PI, family, cross, ellipse, step, window, mix, PAPER, FAINT, MUTED, TEAL,
-                  RUST, RULE, INK, BOLD, MEDIUM, SEMIBOLD, SERIF)
+from darc import (C, D, PI, family, cross, ellipse, step, window, mix, PAPER, FAINT, MUTED, REFERENCE,
+                  ACCENT, RULE, INK, BOLD, MEDIUM, SEMIBOLD, G)
 
 def sign(b,t):
     b.title('The stabiliser of the reference pair',sz=47,maxw=1310)
     b.math(r'X=(C,K)',1819,194,34,MUTED,align='r')
-    b.math(r'H_X=\{Q:Q\cdot X=X\}=\{I,-I\}',99,293,35,TEAL,align='l',maxw=1010)
+    b.math(r'H_X=\{Q:Q\cdot X=X\}=\{I,-I\}',99,293,35,REFERENCE,align='l',maxw=1010)
     b.math(r'K\notin\{bC:b>0\}',1819,289,33,MUTED,align='r')
     # A signed vector is a hypothetical tracer, not one of the input data.
     # Both ellipses are static as the same test direction ranges over the
@@ -22,18 +22,18 @@ def sign(b,t):
         ref=o+k*r*[1,-1]
         tip=o+k*(sign*np.diag([2.,1.])@r)*[1,-1]
         cross(b,x,y,353,113)
-        ellipse(b,x,y,D,k,False,RUST)
-        ellipse(b,x,y,C,k,False,TEAL,ref=True,shade=False)
+        ellipse(b,x,y,D,k,False,ACCENT)
+        ellipse(b,x,y,C,k,False,REFERENCE,ref=True,shade=False)
         when=step(t,2.4+i*.64,3.6+i*.64)
         b.arrow(o,tip,PAPER,11,when,head=27,portion=when)
-        b.arrow(o,tip,RUST,5.,when,head=21,portion=when)
-        b.dot(*ref,8.3,TEAL,step(t,.62,1.47),PAPER,square=True)
+        b.arrow(o,tip,ACCENT,5.,when,head=21,portion=when)
+        b.dot(*ref,8.3,REFERENCE,step(t,.62,1.47),PAPER,square=True)
         b.dot(*o,6.,INK,1.,PAPER)
     a=step(t,.30,1.4)
-    b.dot(509,699,8.,TEAL,a,PAPER,square=True)
-    b.label('Reference point',543,699,24,TEAL,align='l',op=a)
-    b.arrow((1024,699),(1090,699),RUST,4.8,step(t,2.2,3.1),head=18)
-    b.label('Predicted direction',1112,699,24,RUST,align='l',op=step(t,2.2,3.1))
+    b.dot(509,699,8.,REFERENCE,a,PAPER,square=True)
+    b.label('Reference point',543,699,24,REFERENCE,align='l',op=a)
+    b.arrow((1024,699),(1090,699),ACCENT,4.8,step(t,2.2,3.1),head=18)
+    b.label('Predicted direction',1112,699,24,ACCENT,align='l',op=step(t,2.2,3.1))
     b.math(r'\{N:N\cdot X=Y\}=MH_X=\{M,-M\}',960,822,39,INK,op=window(t,1.00,9.35,.53))
     e=step(t,9.35,9.98)
     b.math(r'G=M^{\top}M=(-M)^{\top}(-M)=\diag(4,1)',960,820,40,INK,op=e)
@@ -42,7 +42,7 @@ def sign(b,t):
     b.caption('Opposite directions give the same observations and the same metric.',window(t,8.99,13.1,.48))
     c=step(t,13.10,13.66)
     b.label('Relative strain',795,954,31,INK,align='r',op=c)
-    b.math(r'E=\tfrac12(G-I)=\diag(\tfrac32,0)',840,952,36,TEAL,align='l',op=c)
+    b.math(r'E=\tfrac12(G-I)=\diag(\tfrac32,0)',840,952,36,REFERENCE,align='l',op=c)
 
 def continuum(b,t):
     # K=16C and L=16D. A fixed X and two targets with the same determinant.
@@ -58,8 +58,8 @@ def continuum(b,t):
     q=.5*PI*step(t,3.1,10.05)
     y,k=629.,145.
     for j,(x,target,col,eq) in enumerate((
-            (508.,D,RUST,r'D=\diag(4,\tfrac14)'),
-            (1412.,np.eye(2),TEAL,r'D=I'))):
+            (508.,D,ACCENT,r'D=\diag(4,\tfrac14)'),
+            (1412.,np.eye(2),REFERENCE,r'D=I'))):
         b.math(eq,x,433,33,col,op=a)
         m=family(q,target)
         o=np.array([x,y])
@@ -81,16 +81,16 @@ def continuum(b,t):
         b.math(r'\approx',x+101,843,33,INK,op=measure*mid)
         b.math(r'=',x+101,843,33,INK,op=measure*(1.-mid))
         b.number(f'{v@v:.2f}',x+214,843,34,col,op=measure)
-    b.math(r'G=C^{-1}=\diag(1,4)',1412,843,36,TEAL,op=a*step(t,10.56,11.04))
+    b.math(r'G=C^{-1}=\diag(1,4)',1412,843,36,REFERENCE,op=a*step(t,10.56,11.04))
     b.caption('Each pair admits a continuous family. The arrows track the same unit vector.',window(t,0.,4.84,.50),sz=30)
     b.caption('On the left, squared stretch changes while both forms stay fixed.',window(t,4.84,9.50,.48),sz=30)
     b.caption('On the right, the circular footprint fixes the entire relative strain.',window(t,9.50,14.25,.5),sz=30)
     closing=step(t,14.35,15.03)
     b.title('The limit of the inference',x=960,y=287,align='c',op=closing,sz=56)
-    b.math(r'Y=M\cdot X',551,462,46,TEAL,op=closing)
+    b.math(r'Y=M\cdot X',551,462,46,REFERENCE,op=closing)
     b.line([(960,400),(960,522)],RULE,2.,closing)
-    b.math(r'\{N:N\cdot X=Y\}=MH_X',1394,462,39,RUST,op=closing,maxw=770)
+    b.math(r'\{N:N\cdot X=Y\}=MH_X',1394,462,39,ACCENT,op=closing,maxw=770)
     b.caption('The orbit tests consistency.',closing,y=629,sz=31)
     b.caption('The stabiliser gives every alternative to M.',step(t,14.92,15.62),y=718,sz=31)
     b.caption('Consistency alone cannot tell us which motion occurred.',step(t,15.75,16.39),y=824,sz=32,weight=MEDIUM)
-    b.label('DARC I     ·     Lean-verified criterion     ·     Synthetic observations',960,964,23,MUTED,op=step(t,16.18,16.85))
+    b.label('Chris von Csefalvay     ·     DARC I     ·     MIT licence     ·     Synthetic observations',960,964,23,MUTED,op=step(t,16.18,16.85))

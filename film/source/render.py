@@ -13,6 +13,7 @@ import sys
 ROOT=Path(__file__).resolve().parent
 os.chdir(ROOT)
 OUT=ROOT/'.build'
+SUFFIX=''
 MEDIA=OUT/'media'
 QA=OUT/'qa'
 QA.mkdir(parents=True,exist_ok=True)
@@ -21,7 +22,7 @@ QA.mkdir(parents=True,exist_ok=True)
 from manim import config, tempconfig, logger, Camera, CairoRenderer, SceneFileWriter
 logger.setLevel('WARNING')
 import film
-from ink import PAPER, U, G, MONO, SERIF
+from ink import PAPER, U, G
 from manimpango import list_fonts
 config.media_dir=str(MEDIA)
 
@@ -31,7 +32,7 @@ class QualityWriter(SceneFileWriter):
         super().open_partial_movie_stream(file_path=file_path)
         self.video_stream.codec_context.thread_count=2
         options=dict(self.video_stream.options)
-        options.update(crf='16',preset='fast',threads='2')
+        options.update(crf='17',preset='medium',threads='2')
         self.video_stream.options=options
 
 def settings(width,rate):
@@ -58,7 +59,7 @@ def stills(specs,width):
 
 def clip(index,width,rate):
     name,topic,seconds,_=film.SECTIONS[index]
-    target=OUT/f'video-{width}-{rate}'
+    target=OUT/f'video-{width}-{rate}{SUFFIX}'
     target.mkdir(exist_ok=True)
     opts=settings(width,rate)
     opts.update(video_dir=str(target),output_file=name)
@@ -86,9 +87,11 @@ def check(path,width,rate,seconds):
 
 def join(width,rate):
     """Stream-copy the seven Manim clips into a silent MP4 with seekable chapters."""
-    folder=OUT/f'video-{width}-{rate}'
+    folder=OUT/f'video-{width}-{rate}{SUFFIX}'
     title='DARC I · On the correspondence between mechanical deformation and specular light transport'
     meta=[';FFMETADATA1','title='+title,
+          'artist=Chris von Csefalvay',
+          'copyright=© 2026 Chris von Csefalvay. MIT licence. HCLTech marks excluded.',
           'comment=Deformation–Appearance Reciprocity and Consistency. Equivariance, orbit membership and stabilisers. Synthetic observations.']
     entries=['ffconcat version 1.0']
     duration=0
@@ -100,7 +103,8 @@ def join(width,rate):
         duration+=seconds
     (folder/'chapters.txt').write_text('\n'.join(meta)+'\n',encoding='utf-8')
     (folder/'film.ffconcat').write_text('\n'.join(entries)+'\n',encoding='utf-8')
-    dest=ROOT/'DARC-I-film.mp4' if (width,rate)==(1920,30) else ROOT/f'DARC-I-film-{width}-{rate}.mp4'
+    variant='' if (width,rate)==(1920,30) else f'-{width}-{rate}'
+    dest=ROOT/f'DARC-I-film{SUFFIX}{variant}.mp4'
     working=folder/'joined.mp4'
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-nostdin','-y',
                     '-f','concat','-safe','1','-i','film.ffconcat',
@@ -117,6 +121,7 @@ def join(width,rate):
     print(f'{dest}  {duration}s  {duration*rate} frames  {dest.stat().st_size} bytes')
 
 def main():
+    global SUFFIX
     ap=argparse.ArgumentParser(description='Render DARC I. With no arguments, render all scenes and join them.')
     group=ap.add_mutually_exclusive_group()
     group.add_argument('--stills',nargs='+',help='Sample 1-based chapter and local time e.g. 2@13.5')
@@ -124,13 +129,16 @@ def main():
     group.add_argument('--join',action='store_true',help='Join existing clips for this width and frame rate')
     ap.add_argument('--width',type=int,default=1920)
     ap.add_argument('--fps',type=int,default=30)
+    ap.add_argument('--short',action='store_true',help='Render a separate 138-second cut, including all seven chapters')
     args=ap.parse_args()
+    film.set_cut(args.short)
+    SUFFIX='-short' if args.short else ''
     if args.width<320 or args.width%32 or args.fps<1:
         ap.error('Choose a multiple of 32 pixels at least 320 wide and a positive integer fps.')
     dependencies=['ffmpeg','ffprobe']
     if not args.join:
         dependencies+=['latex','dvisvgm']
-        missing={G,MONO,SERIF}-set(list_fonts())
+        missing={G}-set(list_fonts())
         if missing:ap.error('Pango fonts required: '+', '.join(sorted(missing)))
     for tool in dependencies:
         if not which(tool):ap.error(f'{tool} must be on PATH')
@@ -145,7 +153,7 @@ def main():
             for i in range(len(film.SECTIONS)):
                 # A clean Manim process per scene keeps the outline cache bounded.
                 subprocess.run([sys.executable,'-B',str(ROOT/'render.py'),'--shot',str(i+1),
-                                '--width',str(args.width),'--fps',str(args.fps)],check=True)
+                                '--width',str(args.width),'--fps',str(args.fps)]+(['--short'] if args.short else []),check=True)
         join(args.width,args.fps)
 
 if __name__=='__main__':main()

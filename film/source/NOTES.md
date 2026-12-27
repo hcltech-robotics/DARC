@@ -1,5 +1,7 @@
 # DARC I · Viewing notes
 
+**Chris von Csefalvay** · DARC I · MIT licence
+
 ## 00:00 · Physical inference
 
 The forward problem starts with a change in physical state and predicts optical consequences. The inverse problem starts with optical evidence and asks which changes are possible. We track one material neighbourhood in two states. Its projected footprint describes where light is attenuated. Its specular lobe describes how reflection changes with angle.
