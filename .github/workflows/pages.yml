@@ -1,0 +1,39 @@
+name: Deploy project page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "build_site.sh"
+      - "CITATION.cff"
+      - "DARC-I-figures.pdf"
+      - "film/DARC-I-introduction.*"
+      - "film/DARC-I-film.mp4"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build_site.sh
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .build/site
+      - id: deployment
+        uses: actions/deploy-pages@v4

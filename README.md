@@ -2,7 +2,7 @@
 
 **Deformation–Appearance Reciprocity and Consistency**
 
-**Chris von Csefalvay** · [MIT licence](LICENSE)
+**Chris von Csefalvay** · [Project page](https://hcltech-robotics.github.io/DARC/) · [MIT licence](LICENSE)
 
 DARC studies how deformation changes appearance and what optical evidence can tell us about deformation. Part I concerns a local material patch observed before and after a change of shape.
 
@@ -42,7 +42,9 @@ Omit `--fetch` with prepared dependencies. The [verification report](VERIFICATIO
 
 Run `python3 -B build_figures.py` from the repository root with Typst 0.14.2 and Geist Sans installed. The four figures, the poster and the [transport plots](formal/docs/transport.pdf) use Geist Sans, black, white and purple (`#5F1EBE`). The [Typst sources](figures/) use the same [synthetic example](formal/examples/transport.json) as the numerical tests. The [Manim sources](film/source/) include [rendering instructions](film/source/README.md) and [viewing notes](film/source/NOTES.md).
 
+## Project page
 
+Run `sh build_site.sh` to assemble the page from `docs/`, the poster, the films and the citation file. To preview the page with video seeking, use a server that supports byte ranges, such as `npx http-server .build/site -p 3000`. The [Pages workflow](.github/workflows/pages.yml) publishes the same directory from `main`.
 
 ## Attribution and licence
 
