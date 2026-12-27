@@ -6,6 +6,8 @@
 
 DARC studies how deformation changes appearance and what optical evidence can tell us about deformation. Part I concerns a local material patch observed before and after a change of shape.
 
+[A gummy bear under tension](film/DARC-I-introduction.mp4) is a silent, 78-second introduction. Follow a reflection on a stretching gummy bear, then see how a single black dot reveals a half-turn. [Visual transcript](film/introduction/TRANSCRIPT.md) · [Blender and Manim sources](film/introduction/)
+
 A stretch can widen a footprint and narrow a specular lobe. After calibration, the footprint covariance and the corrected slope precision transform by the same rule. An orientation-preserving tangent map acts on the pair by simultaneous congruence.
 
 $$
