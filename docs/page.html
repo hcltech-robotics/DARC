@@ -97,7 +97,7 @@
           <li><a href="#energy">Do you have the right kind of tool to draw a conclusion from it?</a><span>Fix the initial deformation from rest and the membrane law. The two half-turn alternatives give the same stretches. For a continuous family, the product of the squared stretches is fixed and their sum ranges over a known interval. The energy is a quadratic in that sum. We can therefore find its least and greatest values without recovering the angle.</span></li>
         </ol>
         <p class="interval-test">Suppose the final energy must be <strong>at most</strong> a stated limit. If the greatest possible value is within the limit, every explanation passes. If the least exceeds it, all fail. Otherwise the evidence allows both outcomes. A proposed movement still requires separate checks on clearances and local area along the path.</p>
-        <div class="reading-links"><a href="#inputs">Measurement and calibration</a><a href="#prior-work">Prior work</a><a href="#verification">Verification</a><a href="#citation">Citation</a></div>
+        <div class="reading-links"><a href="#ambiguity">Camera experiments</a><a href="#braid">Rope and knot</a><a href="#copper">Copper sheet</a><a href="#koi">Koi</a><a href="#inputs">Measurement and calibration</a><a href="#prior-work">Prior work</a><a href="#verification">Verification</a><a href="#citation">Citation</a></div>
       </div>
     </section>
     <section id="consistency">
@@ -189,8 +189,12 @@
         <p>Choose coordinates in which $C$ is the identity. Its stabiliser consists of rotations. If $K$ now has two distinct eigenvalues, a rotation preserving $K$ must preserve both principal axes. Only the identity and a half-turn do so. The two possible deformations are therefore $M$ and $-M$. They stretch each material line element by the same amount and send it in opposite directions.</p>
         <p>If $K$ is a positive scalar multiple of $C$, the two forms carry the same directional information. Making $C$ circular makes $K$ circular too. Every rotation in those coordinates then preserves both. The [[Symmetry.stabiliser_dichotomy|distinction]] is between two possible maps and a continuous family.</p>
 @@TURNS@@
+        <h3 id="braid">Where did the orange strand go?</h3>
+        <p>Pick a crossing in this overhand knot. The sheath of the climbing rope has 24 braided strands. One is reflective orange polyester. The others are matte blue. Follow the tracer through the magnifier, then turn the material halfway round the rope without moving the centreline.</p>
+@@ROPE@@
+        <p>Switch off the tracer and repeat the half-turn. Each blue strand takes the place of an identical strand opposite it. The crossings and the outline agree in both views. The orange yarn lets us distinguish the two arrangements wherever we can see it. It tells us little about the length of rope buried in the knot.</p>
         <h3>Signed evidence from tilted views</h3>
-        <p>The probe angle specifies a direction in the material. Moving a camera through that angle need not reveal anything new. A tilted view can, however, reveal a signed direction. Suppose the patch attenuates more light above the tangent plane on one side and below it on the other. The covariances between lateral position and signed depth then give us a directed vector $b$.</p>
+        <p>The tyre carries a visible mark. Can a tilted view reveal a signed direction in the absence of paint? Suppose the patch attenuates more light above the tangent plane on one side and below it on the other. The covariances between lateral position and signed depth then give us a directed vector $b$.</p>
         <p>Take a head-on view and two views at equal and opposite tilts. With registered views and compatible readings the signed map is [[Signed.signed_observability|unique if and only if]] $b\ne 0$. For the aligned patch of Part I, $b=0$. Even [[Signed.indistinguishable|every ray through the patch]] and the entire angular response together would fail to distinguish $M$ from $-M$.</p>
         <p>The sign convention matters. Interchange the two tilt labels at the second observation alone. This reverses the sign of the measured depth covariances there. A unique answer $M$ becomes an equally unique, erroneous answer $-M$ which agrees with every reading.</p>
         <p>Whenever an explanation exists, all solutions predict [[Evidence.unique_response_iff|the same optical response]]. They agree on the spatial and slope covariances, integrated attenuation and changes in bulk thickness and relief height.</p>
@@ -221,6 +225,7 @@
           <p>The instrument supplies absolute positive exposure factors, with common masking within each pair and stable Fresnel ratios between observations. We require positive definite covariances, positive scales and agreement with every absolute reading. Doubling both returns of a pair preserves their ratio.</p>
           <p>These sample counts suffice for exact measurements. Rounding can erase a small nonzero $b$. An ordinary colour photograph does not supply these data.</p>
         </details>
+@@COPPER@@
       </div>
     </section>
 
@@ -458,5 +463,7 @@
   <script type="application/octet-stream" id="koi-data">@@KOI-DATA@@</script>
   <script>@@KOI-JS@@</script>
   <script>@@TURNS-JS@@</script>
+  <script>@@ROPE-JS@@</script>
+  <script>@@COPPER-JS@@</script>
 </body>
 </html>

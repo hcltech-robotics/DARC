@@ -1,0 +1,56 @@
+#copper, #rope { scroll-margin-top: 1.4rem; }
+#press {
+  --scene: min(68rem, calc(100vw - 3.25rem), max(38rem, calc(190svh - 24rem)));
+  width: var(--scene);
+  margin: 1.4rem 0 1.45rem calc((100% - var(--scene))/2);
+  font-size: .93rem;
+  line-height: 1.47;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+#press[data-follow]::after { content: ""; display: block; height: clamp(1250px,295svh,2900px); }
+#press[data-follow] .press-pin { position: sticky; top: var(--offset,1rem); }
+.press-pin { background: white; }
+.press-bar, .press-chapters, .press-trials, .press-control { display: flex; align-items: center; }
+.press-bar { justify-content: space-between; border-block: 1px solid var(--line); padding: 0 .9rem; }
+.press-chapters, .press-trials { gap: 1.5em; }
+#press button { min-height: 2.85rem; color: var(--muted); }
+#press button:hover { color: var(--accent); }
+#press [aria-current], #press .press-play, #press [aria-pressed="true"] { color: var(--accent); }
+#press [aria-current], #press .press-trials [aria-pressed="true"] { box-shadow: inset 0 -2px; }
+.press-frame { position: relative; }
+.press-frame canvas { width: 100%; aspect-ratio: 2.05; display: block; }
+.press-view, .press-reading { position: absolute; font-size: .94em; color: var(--muted); }
+.press-view { left: 1rem; top: .9rem; }
+.press-reading { right: 1rem; top: .9rem; color: var(--ink); font-weight: 550; }
+.press-control { gap: .9em; border-block: 1px solid var(--line); padding: 0 1rem; }
+.press-control .press-play { min-width: 3.6em; text-align: left; }
+#press input { width: 0; }
+#press-note { text-align: left; padding: .85rem 1rem 0; min-height: 4.45em; }
+@media (max-width: 40rem) {
+  #press { --scene: calc(100vw - 1.35rem); font-size: .87rem; }
+  .press-chapters, .press-trials { gap: 1.05em; }
+  .press-bar, .press-control { padding-inline: .55rem; }
+  #press .press-trials button { min-width: 1.7rem; }
+  .press-trials span { display: none; }
+  #press .press-trials { gap: .4em; }
+  .press-frame canvas { aspect-ratio: 1.49; }
+  .press-frame { padding-top: 1.6rem; }
+  .press-view, .press-reading { top: .6rem; font-size: .91em; }
+  .press-view { left: .55rem; }
+  .press-reading { right: .55rem; }
+  .press-control { gap: .6em; }
+  #press-note { min-height: 6.2em; padding-inline: .6rem; }
+}
+@media (max-width: 22rem) {
+  #press { font-size: .79rem; }
+  .press-chapters { gap: .78em; }
+}
+@media print {
+  #press[data-follow]::after, .press-control, .press-bar { display: none; }
+  #press[data-follow] .press-pin { position: static; }
+}
+#press .press-print {
+  position: absolute; bottom: .12rem; left: 50%; transform: translateX(-50%);
+  min-height: 2.45em; padding-inline: .4em; color: var(--accent);
+}

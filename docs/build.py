@@ -5,6 +5,7 @@ import json
 import re
 import runpy
 import subprocess
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from hashlib import sha256
 from base64 import b64encode
@@ -168,7 +169,7 @@ def embed(page, name, content):
 
 
 page = get(dev / "page.html").replace("@@COUNT@@", str(len(db)))
-figures = ("bunny", "koi", "turns")
+figures = ("bunny", "koi", "turns", "rope", "copper")
 for name in figures:
     page = embed(page, name, get(dev / (name + ".html")).rstrip())
 page = re.sub(r"\[\[([^|]+)\|([^\]]+)\]\]", ref, page)
@@ -180,6 +181,8 @@ css = get(dev / "style.css").replace(
 )
 for name in figures:
     css += get(dev / (name + ".css"))
+for name in ("rope-knot", "rope-detail"):
+    css = embed(css, name, uri("image/webp", (base / (name + ".webp")).read_bytes()))
 css += "/* " + get(base / "geist-LICENSE.txt").replace("*/", "* /") + " */\n"
 page = page.replace('<link rel="stylesheet" href="style.css">', "<style>" + css + "</style>")
 page = page.replace(
@@ -219,6 +222,13 @@ page = page.replace(
 ).replace("@@APP@@", get(dev / "app.js"))
 for name in figures:
     page = embed(page, name + "-js", get(dev / (name + ".js")))
+objects = ("camera", "flower", "tyre", "butterfly")
+page = embed(page, "objects", "\n".join(get(dev / "camera" / (name + ".js")) for name in objects))
+logo = ET.parse(base / "hcltech-logo.svg")
+assert logo.getroot().get("viewBox") == "0 0 153 28"
+paths = " ".join(p.attrib["d"] for p in logo.iter("{http://www.w3.org/2000/svg}path"))
+assert re.fullmatch(r"[A-Za-z0-9., +\-]+", paths)
+page = embed(page, "wordmark", paths)
 page = embed(page, "lacquer", get(dev / "lacquer.frag"))
 for name in ("bunny-data", "koi-studio", "koi-data"):
     packed = (base / (name + ".bin")).read_bytes()

@@ -1,0 +1,19 @@
+        <figure id="rope" aria-busy="true" aria-label="An overhand knot and magnified view of the braided sheath">
+          <div class="rope-controls" inert>
+            <div role="group" aria-label="Material rotation">
+              <span>Material rotation</span>
+              <button type="button" aria-pressed="true">0°</button>
+              <button type="button" aria-pressed="false">180°</button>
+            </div>
+            <label><input type="checkbox" checked> Orange tracer</label>
+            <button class="rope-reset" type="button">Reset view</button>
+          </div>
+          <div class="rope-views">
+            <div class="rope-scene">
+              <canvas tabindex="-1" role="group" aria-label="Inspect the overhand knot" aria-describedby="rope-help"></canvas>
+              <span class="rope-reticle" aria-hidden="true"></span>
+            </div>
+            <canvas class="rope-detail" role="img" aria-label="Magnified detail of the rope sheath at the selected point"></canvas>
+          </div>
+          <figcaption id="rope-help">Preparing the interactive magnifier…</figcaption>
+        </figure>

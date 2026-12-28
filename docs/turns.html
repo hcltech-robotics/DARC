@@ -1,94 +1,93 @@
-        <h3 id="ambiguity">Choosing a measurement</h3>
-        <p>A circular patch turns, then stretches to twice its width. Here neither the footprint nor the specular reading reveals the turn. Drag the dial to try one. The grid and ink dots are visible only to you.</p>
-        <figure id="turns" aria-labelledby="ambiguity" aria-describedby="turn-note">
-          <div class="turn-controls">
-            <div class="turn-choices" role="group" aria-label="Shape of the extra probe">
-              <span>Probe</span>
-              <button type="button" data-shape="none" aria-pressed="true">None</button>
-              <button type="button" data-shape="round" aria-pressed="false">Round</button>
-              <button type="button" data-shape="oval" aria-pressed="false">Oval</button>
+        <h3 id="ambiguity">Where would you put a second camera?</h3>
+        <p>The overhead camera watches a moulded flower stretch sideways. We know how its backing was compressed and how it stores energy. Can we work out how much energy remains from this one view? Now try the racing tyre. The same overhead image admits two quite different answers.</p>
+        <figure id="turns" aria-labelledby="ambiguity">
+          <div class="rig-layout">
+            <div class="rig-side">
+              <div role="tablist" aria-label="Camera experiments" aria-orientation="vertical">
+                <button id="rig-flower" role="tab" aria-selected="true" aria-controls="rig-panel"><span>01</span>Chrysanthemum</button>
+                <button id="rig-tyre" role="tab" aria-selected="false" aria-controls="rig-panel" tabindex="-1"><span>02</span>Racing tyre</button>
+                <button id="rig-wings" role="tab" aria-selected="false" aria-controls="rig-panel" tabindex="-1"><span>03</span>Monarch</button>
+                <button id="rig-bare" role="tab" aria-selected="false" aria-controls="rig-panel" tabindex="-1"><span>04</span>Unmarked tyre</button>
+              </div>
+              <p id="rig-task"></p>
+              <div class="rig-stat">
+                <div id="rig-label"></div>
+                <strong id="rig-result"></strong>
+              </div>
+              <button type="button" id="rig-repeat" hidden>Switch trial</button>
             </div>
-            <label class="turn-arrow"><input type="checkbox" id="turn-arrow"> Signed arrow</label>
-            <button class="turn-play" type="button" id="turn-play">Play sequence</button>
-          </div>
-          <div class="turn-work">
-            <div class="turn-patches">
-              <div class="turn-headers"><span>Before</span><span>After stretching</span></div>
-              <svg id="turn-geometry" role="img" aria-labelledby="turn-geometry-title turn-geometry-desc" viewBox="0 0 620 211">
-                <title id="turn-geometry-title">One patch before and after a trial turn and a twofold horizontal stretch</title>
-                <desc id="turn-geometry-desc">Follow the two ink dots. The outline stays fixed while the grid moves. Compare the solid purple prediction with the dashed measurement.</desc>
-                <g class="turn-move" fill="none" stroke-linejoin="round" stroke-linecap="round">
-                  <path d="M202 105h32m-8-7 8 7-8 7"/>
-                </g>
-                <g id="turn-material"></g>
-                <g id="turn-trial"></g>
-              </svg>
-              <div class="turn-key">
-                <span class="turn-prediction">Trial</span>
-                <span class="turn-measurement">Measured</span>
-                <span id="turn-verdict">Match</span>
+            <div id="rig-panel" role="tabpanel" aria-labelledby="rig-flower">
+              <div class="rig-views">
+                <div class="rig-setup">
+                  <div class="rig-head"><strong id="rig-model">Camera positions</strong><button type="button" id="rig-clear" hidden>Remove camera 2</button></div>
+                  <canvas id="rig-scene" width="880" height="736" tabindex="0" role="group" aria-label="Camera positions. Click anywhere on the purple area to place camera 2. The arrow keys move it. Press Delete to remove it."></canvas>
+                </div>
+                <div class="rig-images">
+                  <div>
+                    <div class="rig-head"><strong>Camera 1</strong><span>Overhead</span></div>
+                    <button class="rig-enlarge" type="button" aria-label="Enlarge camera 1" aria-haspopup="dialog">
+                      <canvas id="rig-one" width="540" height="290" role="img" aria-label="Observed overhead image"></canvas>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                    </button>
+                  </div>
+                  <div>
+                    <div class="rig-head"><strong>Camera 2</strong><span id="rig-pose"></span></div>
+                    <div class="rig-spot">
+                      <button class="rig-enlarge" type="button" aria-label="Enlarge camera 2" aria-haspopup="dialog" hidden>
+                        <canvas id="rig-two" width="540" height="290" role="img" aria-label="Observed image from the chosen camera position" hidden></canvas>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                      </button>
+                      <button type="button" id="rig-add">Mount at centre<span>Choose any other position in the purple area.</span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="rig-controls">
+                <button type="button" id="rig-play">Play</button>
+                <input type="range" id="rig-time" aria-label="Deformation progress" min="0" max="100" step="1" value="0">
+                <span id="rig-progress"></span>
+              </div>
+              <div class="rig-candidates" hidden>
+                <div class="rig-head"><strong id="rig-comparison">Predictions for camera 1</strong><span>Select one to inspect</span></div>
+                <div class="rig-pair">
+                  <button type="button" aria-pressed="true">
+                    <canvas width="540" height="290" aria-label="Predicted image for motion A"></canvas>
+                    <span class="rig-lines"><strong></strong><span></span><em></em></span>
+                  </button>
+                  <button type="button" aria-pressed="false">
+                    <canvas width="540" height="290" aria-label="Predicted image for motion B"></canvas>
+                    <span class="rig-lines"><strong></strong><span></span><em></em></span>
+                  </button>
+                </div>
               </div>
             </div>
-            <div class="turn-set">
-              <div class="turn-headers">Compatible turns</div>
-              <svg id="turn-ring" viewBox="-128 -111 256 222" role="img" aria-label="Each point of this circle represents a different material turn. Purple shows all turns consistent with the observations.">
-                <g class="turn-bearing">
-                  <text x="102" y="5" text-anchor="start">0°</text>
-                  <text x="0" y="-95">90°</text>
-                  <text x="-100" y="5" text-anchor="end">180°</text>
-                  <text x="0" y="106">270°</text>
-                </g>
-                <path id="turn-ticks"/>
-                <circle class="turn-track" r="81"/>
-                <circle id="turn-all" r="81"/>
-                <g id="turn-two" visibility="hidden">
-                  <path id="turn-diameter"/>
-                  <circle id="turn-opposite" r="6"/>
-                </g>
-                <circle id="turn-single" r="6" visibility="hidden"/>
-                <g id="turn-needle">
-                  <path d="M6 0h64"/>
-                  <circle r="3"/>
-                  <circle id="turn-grip" cx="81" r="10"/>
-                </g>
-              </svg>
-              <div class="turn-hits">
-                <strong id="turn-infinity">Every angle</strong>
-                <button type="button" id="turn-first" hidden></button>
-                <span id="turn-and" hidden>and</span>
-                <button type="button" id="turn-second" hidden></button>
-              </div>
-            </div>
-            <div class="turn-sliders">
-              <label for="turn-theta">
-                <span>Trial turn <var>θ</var></span><span id="turn-theta-value">0°</span>
-                <input id="turn-theta" type="range" min="0" max="360" value="0" step="0.1">
-              </label>
-              <label for="turn-phi">
-                <span>Probe angle <var>φ</var></span><span id="turn-phi-value">—</span>
-                <input id="turn-phi" type="range" min="0" max="180" value="30" step="0.1" disabled>
-              </label>
-            </div>
           </div>
-          <figcaption id="turn-note">Every point on the purple circle is a possible turn. Choose a probe to measure an extra shape on the patch.</figcaption>
-          <p class="turn-assist" id="turn-alert" aria-live="polite" aria-atomic="true"></p>
+          <dialog id="rig-detail" aria-labelledby="rig-detail-title">
+            <div class="dh"><span id="rig-detail-title">Camera view</span><button type="button" data-dismiss>Close</button></div>
+            <canvas id="rig-large" width="1296" height="696" role="img" aria-label="Enlarged observation"></canvas>
+            <div class="rig-controls">
+              <button type="button" id="rig-swap">Camera 2</button>
+              <input type="range" id="rig-seek" min="0" max="100" step="1" aria-label="Deformation progress in enlarged view">
+              <span id="rig-value"></span>
+            </div>
+          </dialog>
+          <figcaption id="rig-caption" role="status"></figcaption>
         </figure>
-        <p>A useful measurement distinguishes turns that still fit. An oval gives us an axis. An arrow tells us which end is which. If we can measure a signed direction directly, we can skip the oval.</p>
+        <p>The overhead camera records the same outline for both turns of the tyre. A second camera can see the paint on its tread. Take the paint away and the tread pattern repeats after a quarter-turn. Every camera we can put on the mount then gives the same image for the two turns.</p>
         <details id="ambiguity-model">
-          <summary>The geometry of the three observations</summary>
-          <p>Count the original pair of forms as one observation. Here $C=K=I$ and $D=L=HH^\top$, with area ratio $2$. Every orientation-preserving solution has the form</p>
+          <summary>What the cameras measure</summary>
+          <p>The flower and the soft model tyre are bonded to thin elastic backings. We prescribe the motion. The energies refer to a patch of the backing under the <a href="#energy">membrane law of Part III</a> at zero Poisson’s ratio. They exclude the work of deforming the ornament or tread.</p>
+          <p>For a horizontal stretch $q$, write $H_q=\operatorname{diag}(q,1)$. The flower’s backing starts at half size along both axes. A preliminary turn $R$ gives $F=H_q R/2$. Since $FF^\top=H_q^2/4$, the energy is independent of that turn. At $q=2$ the energy falls from $18/16$ to $9/16$. The calibrated footprint alone gives the stretch. Even if we ignored the petals, we could certify the drop.</p>
+          <p>The tyre’s backing starts at half width and full height. Before recording begins it either stays in place or turns through a right angle. We pull to 1.4 times the starting width. During the pull the two energies, in units of the initial energy, are</p>
           <div class="equations">
-            \begin{equation*}M_\theta=H R_\theta\,,\end{equation*}
-            \begin{equation*}\theta\in\mathbb{R}/2\pi\mathbb{Z}\,.\end{equation*}
+            \begin{equation*}E_A/E_0=(4-q^2)^2/9\,,\end{equation*}
+            \begin{equation*}E_B/E_0=1+16(q^2-1)^2/9\,.\end{equation*}
           </div>
-          <p>Indeed, $H^{-1}M$ is a rotation. The solutions therefore form a circle. We choose one angle $\theta_*$ to generate all the readings. With each further observation we keep the [[Signed.joint_fibre|turns that fit all the readings]].</p>
-          <p>For the second observation, suppose we can measure a further positive definite form $Q_\phi$ before and after deformation. The angle $\phi$ sets its orientation in the material. In this figure the oval has squared radii $9/16$ and $1/16$. The round probe has both equal to $1/4$.</p>
-          <div class="equations">
-            \begin{equation*}Q_\phi=R_\phi\operatorname{diag}(\lambda,\mu)R_\phi^\top\,,\end{equation*}
-            \begin{equation*}Q'_\phi=M_{\theta_*}Q_\phi M_{\theta_*}^\top\,.\end{equation*}
-          </div>
-          <p>Undo the common stretch. A trial fits precisely when the rotation through $\theta-\theta_*$ preserves $Q_\phi$. A round probe admits every rotation. For $\lambda\ne\mu$, the rotation must preserve each principal axis. Only zero and a half-turn do so, whatever the orientation $\phi$. This leaves $\theta_*$ and $\theta_*+\pi$. Even a collection of such forms [[Signed.half_turn_obstruction|cannot distinguish the two]].</p>
-          <p>To find both turns, read the long axis of $H^{-1}Q'_\phi H^{-\top}$ at angle $\psi$. The turn is $\psi-\phi$ modulo a half-turn. The dial uses this calculation, with the hidden turn used only to generate the readings.</p>
-          <p>The third observation records a nonzero vector $u$ and its image $u'=M_{\theta_*}u$ in registered frames. Here $u=(0,7/8)^\top$. In the plane only the identity rotation fixes a nonzero vector. This [[Signed.augmented_unique_iff|removes the remaining ambiguity]], even if we omit the second observation.</p>
-          <p>Starting from the largest compatible family, these three observations suffice if we can acquire them. This gives no minimum number of camera views. The tests assume exact data. Noise can obscure the axis of a nearly circular probe.</p>
+          <p>The camera images are orthographic renders of the moving surfaces. The central panel previews the selected motion. The two camera images show the observations for the current trial. The second camera looks at the centre from a cylindrical mount. Every allowed position sees the two possible locations of the tread mark at distinct image coordinates. The monarch’s wings tilt by equal angles in opposite directions under diffuse overhead light. The question there is which way they tilted.</p>
+          <p>The comparison tests the two proposed motions against the rendered observations at the current instant. It assumes exact registration and noiseless images. Distinguishing two candidates is a narrower problem than recovering an arbitrary deformation.</p>
+        </details>
+        <details id="probe-model">
+          <summary>Which measurements distinguish rotations?</summary>
+          <p>In the circular example above, $M_\theta=H R_\theta$. Further observations keep only the [[Signed.joint_fibre|turns that fit all the readings]]. Suppose we can measure an additional oval before and after deformation. Undo the common stretch $H$. A rotation preserving the oval must preserve both principal axes, so only the identity and a half-turn remain. A circle would admit every rotation. Even a collection of centred ellipses [[Signed.half_turn_obstruction|cannot distinguish]] a turn from the same turn followed by a half-turn.</p>
+          <p>A registered nonzero vector and its image supply a direction with a sign. Only the identity rotation fixes that vector. This [[Signed.augmented_unique_iff|removes the remaining ambiguity]] in the calibrated model.</p>
         </details>

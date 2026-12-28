@@ -4,7 +4,11 @@ Open [index.html](index.html) in a browser. Drag any of the three [Stanford Bunn
 
 The 70 Lean modules include three that extend Part III to isotropic plates. The proof reader covers 595 indexed theorems, including 104 in Part III. Each entry shows the source, statement, proof and direct dependencies in the index.
 
-In Part II, [choose a measurement](index.html#ambiguity) and test which rotations it rules out. In Part III, [follow one scale on the koi](index.html#koi). The two bends give the same specular return at the mark, yet the traction increases in one case and decreases in the other. Drag either graph to compare the bends at the same instant.
+In Part II, [position a second camera](index.html#ambiguity) to see which deformations it can distinguish. The camera experiments use a moulded flower, a model racing tyre with and without a painted tread mark, and a monarch butterfly. Click the shaded mount or focus the scene and use the arrow keys. The energy calculations refer to the elastic backing.
+
+[Inspect the knot](index.html#braid) with the magnifier. Toggle the orange tracer and switch between the two material rotations. In the [copper experiment](index.html#copper), scroll to reveal the robot grips and test whether the leading edge passes through the slit. Switch trials at any stage. The printed sheet uses a calibrated perspective view. Play and the slider work independently of scrolling.
+
+In Part III, [follow one scale on the koi](index.html#koi). The two bends give the same specular return at the mark, yet the traction increases in one case and decreases in the other. Drag either graph to compare the bends at the same instant.
 
 The [Poisson’s ratio example](index.html#poisson) keeps the optical readings fixed while varying the material law. The slider starts at zero and samples −0.75 to 0.49 in steps of 0.01. The open endpoint at 0.5 marks the excluded upper limit. The proof covers the full interval $-1<\nu_{\mathrm P}<1/2$.
 
@@ -16,10 +20,12 @@ The [Poisson’s ratio example](index.html#poisson) keeps the optical readings f
 
 Edit [page.html](page.html) for the text, [comparison.html](comparison.html) for the comparison of measured forms, [app.js](app.js) for the interactive figures and proof reader, and [style.css](style.css) for the layout. The build also reads the [programme README](../README.md), [citation](../CITATION.cff), [formal indexes](../formal/data/) and [Lean files](../formal/).
 
-The three interactive figures each have a matching HTML fragment, stylesheet and script. The build embeds them and their data directly in the page.
+The five interactive figures below each have a matching HTML fragment, stylesheet and script. The build embeds them and their data directly in the page.
 
 - [Bunny](bunny.html) uses the [Stanford Bunny](https://graphics.stanford.edu/data/3Dscanrep/) from the Stanford Computer Graphics Laboratory, the [lacquer shader](lacquer.frag) and [mesh and motion data](assets/bunny-data.bin).
-- [Measurement dial](turns.html) draws the probes and compatible rotations in SVG.
+- [Camera experiments](turns.html) embed the [camera and object renderers](camera/). The comparison uses the rendered pixels of the current hypotheses and observation.
+- [Climbing rope](rope.html) generates its woven sheath in a web worker when available. The opening views in `assets/rope-knot.webp` and `assets/rope-detail.webp` are the initial canvas renders at 0° with the tracer on, scaled to 1128 and 520 pixels wide respectively.
+- [Copper sheet](copper.html) uses a depth buffer for the arms, die and sheet. The build reads the [HCLTech wordmark](assets/hcltech-logo.svg) from the [official vector artwork](https://www.hcltech.com/themes/custom/hcltech/images/hcltech-logo.svg). The name and mark belong to HCL Technologies Limited.
 - [Koi](koi.html) uses [mesh and motion data](assets/koi-data.bin) and the [studio and scale textures](assets/koi-studio.bin). The graphs use the original membrane law at zero Poisson’s ratio.
 
 The bunny and koi use WebGL 2 when available and include a software renderer. Their scripts decode the compressed records with the browser’s DecompressionStream API.

@@ -1,0 +1,47 @@
+        <h3 id="copper">Will the copper fit?</h3>
+        <p>Two arms have to feed a sheet of polished copper through a slit that arches upwards. The camera looks straight down. At first you can see only the middle of the sheet. Scroll to bend the sheet. Switch between trials A and B. Which one will fit?</p>
+        <figure id="press" aria-labelledby="copper">
+          <div class="press-pin">
+            <div class="press-bar">
+              <div class="press-chapters" role="group" aria-label="Stages of the experiment">
+                <button type="button" data-position="0.20" aria-current="step">Bend</button>
+                <button type="button" data-position="0.39">Grips</button>
+                <button type="button" data-position="0.65">Fit</button>
+                <button type="button" data-position="1">Logo</button>
+              </div>
+              <div class="press-trials" role="group" aria-label="Choose a trial">
+                <button type="button" aria-label="Trial A" aria-pressed="true" data-trial="1"><span>Trial </span>A</button>
+                <button type="button" aria-label="Trial B" aria-pressed="false" data-trial="-1"><span>Trial </span>B</button>
+              </div>
+            </div>
+            <div class="press-frame">
+              <canvas role="img" aria-label="Two robots bend a copper sheet in front of an arched slit. The overhead camera sees the same reflection in both trials." aria-describedby="press-note"></canvas>
+              <div class="press-view">Slit, end view</div>
+              <div class="press-reading"></div>
+              <button type="button" class="press-print" aria-pressed="true" hidden>Hide logo</button>
+            </div>
+            <div class="press-control">
+              <button type="button" class="press-play">Play</button>
+              <input type="range" min="0" max="1000" value="0" step="1" aria-label="Copper experiment progress">
+              <button type="button" class="press-scroll" aria-pressed="true">Follow scroll</button>
+            </div>
+            <figcaption id="press-note">Scroll to bend the sheet, or press Play. Switch trials at any point.</figcaption>
+          </div>
+        </figure>
+        <p>In the first experiment the camera sees a reflection. In the second it can also follow two particular points on the metal. Both measurements are optical. What matters is whether the measurement changes when we reverse the bend.</p>
+        <details id="copper-model">
+          <summary>What breaks the symmetry?</summary>
+          <p>The sheet bends into a circular arc without stretching its middle surface. Its half-length is $L=120$ mm. The two edges stay at the same height. At material distance $s$ from the centre, the two profiles are</p>
+          <div class="equations">
+            \begin{equation*}x(s)=R\sin(s/R)\,,\end{equation*}
+            \begin{equation*}z_\pm(s)=\pm R[\cos(s/R)-\cos(L/R)]\,.\end{equation*}
+          </div>
+          <p>The flat sheet is the limit as the radius $R$ tends to infinity. In the first experiment the overhead projection is orthographic. The height disappears and the horizontal component of the surface normal changes sign. The paired strip lights give the same return for both tilts. We exclude cast shadows, reflections of the arms and any visible thickness at the rim. A different lighting arrangement could give the sign away.</p>
+          <p>The grippers hold the sheet without slipping and follow its tangent. In an upward arch the tops of the wrists lean outwards. In a trough they lean inwards. At the same bend angle the wrist centres are further apart in the first case. The slit follows the upward profile at $L/R=0.85$, with 5 mm of vertical clearance on either side of its centreline. The feed test concerns the leading edge of the sheet.</p>
+          <p>In the second experiment we light the surface uniformly and crop out all four edges. We take the bare copper to have a constant return, apart from the fixed falloff of the lens. A calibrated perspective camera sits $D=300$ mm above the plane of the grips. The logo runs from $s=-b$ to $s=b$, with $b=50$ mm. The ratio of its image width to its width in the flat reference image is</p>
+          <div class="equations">
+            \begin{equation*}\frac{\sin(b/R)}{b/R}\,\frac{D}{D-z_\pm(b)}\,.\end{equation*}
+          </div>
+          <p>The first factor shortens the projected width equally in both trials. The second depends on which way the sheet bends. An orthographic camera would lose this factor. The letters alone would then leave the two signs indistinguishable.</p>
+          <p>These are kinematic examples. The in-plane theorems above concern calibrated local measurements. They do not model a robot controller or the bending stiffness of copper.</p>
+        </details>
