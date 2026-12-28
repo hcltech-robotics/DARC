@@ -21,9 +21,9 @@ def rows(path):
 def graph(path):
     raw = rows(path)
     declarations = {row["name"]: row for row in raw}
-    require(len(raw) == len(declarations) == 2224, "Unexpected local environment")
+    require(len(raw) == len(declarations) == 2299, "Unexpected local environment")
     public = {}
-    for name, count in (("theorems", 352), ("signed-theorems", 139), ("optimisation-theorems", 85)):
+    for name, count in (("theorems", 352), ("signed-theorems", 139), ("optimisation-theorems", 104)):
         part = rows(ROOT / "data" / (name + ".jsonl"))
         require(len(part) == count, name)
         for row in part:
@@ -55,6 +55,11 @@ def graph(path):
         "Evidence.raw_costs_iff": ["oriented_range", "DARC.Optics.Signed.optical_existence_iff",
                                    "DARC.Optics.Signed.Validated.fits_iff"],
         "oriented_range": ["DARC.Optics.sharp_interval", "DARC.Optics.Joint.compatible_iff"],
+        "Poisson.oriented_range": ["Poisson.trace_range", "Poisson.completed_square",
+                                   "DARC.Optics.realise_trace"],
+        "Evidence.poisson_costs_iff": ["Poisson.oriented_range", "Evidence.residual_fits_iff",
+                                      "DARC.Optics.Signed.optical_existence_iff"],
+        "Evidence.poisson_unique_iff": ["Evidence.poisson_costs_iff", "Poisson.endpoints_eq_iff"],
         "Proposal.check_iff": ["Evidence.checks_iff", "DARC.Optics.System.decompose"],
         "Proposal.backtracking_iff": ["eventual_margin", "admissible_iff_segment", "DARC.shell_step"],
         "Proposal.observed_backtracking_iff": ["Acquisition.registered", "Proposal.exact_decision"],

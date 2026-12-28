@@ -4,9 +4,9 @@ Use the [root verifier](verify.sh) from a clean checkout or an intact extraction
 
 ## Environment
 
-- Lean 4.24.0 and Lake, pinned by [lean-toolchain](formal/lean-toolchain). Spark uses the AArch64 Linux release at `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`.
+- Lean 4.24.0 and Lake, pinned by [lean-toolchain](formal/lean-toolchain). The Poisson extension uses the x86-64 Linux release at `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`.
 - mathlib v4.24.0 at `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. One [Lake configuration](formal/lakefile.toml) and [manifest](formal/lake-manifest.json) cover all four library targets and nine pinned external packages.
-- Bash, GNU Coreutils, Git, Python 3.10 or later with the standard library. The reference platform uses Python 3.12.3. The optional drawings do not enter the proof build.
+- Bash, GNU Coreutils, Git, Python 3.10 or later with the standard library. The current verification also runs on x86-64 Linux. The optional drawings do not enter the proof build.
 - The archive contains no compiler, package checkout or build products. Set `LEAN_NUM_THREADS=2` to use the reference thread limit.
 
 ## Commands
@@ -39,18 +39,18 @@ Both [release](SHA256SUMS) and [formal](formal/SHA256SUMS) manifests must exist,
 |---|---:|---:|
 | I · DARC and DARCOptics | 352 | 1,273 |
 | II · DARCII | 139 | 530 |
-| III · DARCIII | 85 | 421 |
-| Total | 576 | 2,224 |
+| III · DARCIII | 104 | 496 |
+| Total | 595 | 2,299 |
 
-The public counts include named source theorems. The larger counts include definitions, private proofs and generated declarations. [The unified audit](formal/IIItools/Audit.lean) checks every local declaration transitively and rejects local axioms and unsafe or partial declarations. The allowed union is `propext`, `Classical.choice` and `Quot.sound`. The [recorded audit](verification/axioms-III.txt) includes named checks.
+Part III adds the [plate law](formal/DARCIII/Poisson.lean), the [calibrated energy interval](formal/DARCIII/PoissonEvidence.lean) and the [sheet example](formal/DARCIII/PoissonExamples.lean). The public counts include named source theorems. The larger counts include definitions, private proofs and generated declarations. [The unified audit](formal/IIItools/Audit.lean) checks every local declaration transitively and rejects local axioms and unsafe or partial declarations. The allowed union is `propext`, `Classical.choice` and `Quot.sound`. The [recorded audit](verification/axioms-III.txt) includes named checks.
 
 [Kernel replay](formal/IIItools/Replay.lean) starts from an environment containing only the external imports. It rejects local collisions and declarations the replay utility would skip, replays all local declarations and compares their types. The trust boundary includes Lean’s kernel and the pinned external libraries. This is a second check using the same kernel. A Git revision check alone does not authenticate installed binaries or local dependency build products.
 
-[The dependency extractor](formal/IIItools/Dependencies.lean) reads local constants in the elaborated types and bodies. [The projection](formal/IIItools/graph.py) follows definitions and private helpers until it reaches another public theorem. The [result](formal/data/theorem-dependencies.jsonl) records 1,761 directed edges for 576 public theorems. A row lists the theorems its subject uses. Seven checks guard specific connections described in the [proof strategy](STRATEGY.md). This graph reports formal dependence, not the historical origin of an idea.
+[The dependency extractor](formal/IIItools/Dependencies.lean) reads local constants in the elaborated types and bodies. [The projection](formal/IIItools/graph.py) follows definitions and private helpers until it reaches another public theorem. The [result](formal/data/theorem-dependencies.jsonl) records 1,840 directed edges for 595 public theorems. A row lists the theorems its subject uses. Ten checks guard specific connections described in the [proof strategy](STRATEGY.md). This graph reports formal dependence, not the historical origin of an idea.
 
 ## Regression and external clients
 
-The command reruns the Part I numerical and algebraic tests and the Part II absolute-sample, sign, sampling and finite-precision checks. It compiles the Part II [calibration](formal/IItools/Calibration.lean) and [sampling](formal/IItools/Sampling.lean) clients with warnings as errors and separately replays their 82 declarations against DARCII. These sit outside the 576 public theorems. The [Part III client](formal/IIItools/Consumer.lean) checks the two exact costs, a tampered optical weight, invalid evidence, grazing contact and inward motion. None of these tests uses a trained model or validates a real sensor.
+The command reruns the Part I numerical and algebraic tests and the Part II absolute-sample, sign, sampling and finite-precision checks. It compiles the Part II [calibration](formal/IItools/Calibration.lean) and [sampling](formal/IItools/Sampling.lean) clients with warnings as errors and separately replays their 82 declarations against DARCII. These sit outside the 595 public theorems. The [Part III client](formal/IIItools/Consumer.lean) checks the two exact costs, a tampered optical weight, invalid evidence, grazing contact and inward motion. It also checks the same pull at Poisson ratios 1/4, −1/2 and −3/4 and the inclusion of two optically identical paths in the plate energy interval. None of these tests uses a trained model or validates a real sensor.
 
 ## Repository layout
 

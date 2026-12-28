@@ -10,6 +10,8 @@ DARC is a broad research programme that originally arose as part of our work to 
 
 A simulator can predict how a patch’s calibrated reflection changes from its deformation and the change in its microscopic relief. In reverse, several deformations may account for the same readings. **We can sometimes check a mechanical requirement without reconstructing which deformation occurred.**
 
+Take a sheet compressed to half its relaxed dimensions in both directions. After an unknown turn, double its width. The sheet retains half its initial stretching energy at zero Poisson ratio and two fifths at a ratio of 1/4. For ratios below −1/2 the pull adds energy. [Try the same pull with different materials](https://hcltech-robotics.github.io/DARC/#poisson) or see the [proof of the energy ratio](formal/DARCIII/PoissonExamples.lean).
+
 This repository contains the Lean proofs for all three parts of DARC, worked numerical examples and the scripts you can use to check the proofs and reproduce the examples.
 
 ## Proofs and reproduction

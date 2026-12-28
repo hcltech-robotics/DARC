@@ -21,6 +21,15 @@ HEAD = [
     "Evidence.raw_costs_iff",
     "Evidence.unique_cost_iff",
     "Evidence.no_reference_iff",
+    "Poisson.strain_formula",
+    "Poisson.completed_square",
+    "Poisson.cost_nonneg",
+    "Poisson.oriented_range",
+    "Poisson.minimising_trace_iff",
+    "Evidence.poisson_costs_iff",
+    "Evidence.poisson_unique_iff",
+    "Poisson.half_compression_ratio",
+    "Poisson.half_compression_increase_iff",
     "Batch.totals_iff",
     "Batch.robust_iff",
     "Batch.divided_iff",
@@ -59,7 +68,7 @@ def inventory():
                 require(key not in result, f"Duplicate declaration {key}")
                 result[key] = (module, number)
         require(not levels, f"Open namespace in {path}")
-    require(len(result) == 85 and set(HEAD) <= result.keys(), "Unexpected theorem inventory")
+    require(len(result) == 104 and set(HEAD) <= result.keys(), "Unexpected theorem inventory")
     return result
 
 
@@ -67,7 +76,7 @@ def rows(index, report):
     expected = inventory()
     audit = report.read_text(encoding="utf-8").splitlines()
     allowed = "[propext, Classical.choice, Quot.sound]"
-    for label, count in (("III", 421), ("I+II+III", 2224)):
+    for label, count in (("III", 496), ("I+II+III", 2299)):
         require(f"CHECKED {label} {count} declarations (including private and generated)" in audit,
                 f"Unexpected declaration count for {label}")
         require(f"AXIOMS {label} {allowed}" in audit, f"Unexpected axiom union for {label}")

@@ -88,7 +88,7 @@ def modules():
         if name not in seen:
             seen.add(name)
             todo.extend(sources[name])
-    insist(len(seen) == 67 and seen == sources.keys(), f"Unreachable library: {seen ^ sources.keys()}")
+    insist(len(seen) == 70 and seen == sources.keys(), f"Unreachable library: {seen ^ sources.keys()}")
     insist(sources["DARCIII.Path"] == {"DARC.Mechanics"}, "Path has an extra import")
     print(f"All {len(seen)} local modules reachable from DARCIII.")
 

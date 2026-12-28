@@ -63,8 +63,8 @@ THEOREM DARCIII.Evidence DARC.Optimisation.Band.point.eq_1
 THEOREM DARCIII.Evidence DARC.Optimisation.Band.point_iff
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.bounds.eq_1
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.contains_cost
-THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.decoded.eq_1
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.decoded_cost
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.decoded_map
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.exactCost.eq_1
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.exact_iff
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.exists_iff
@@ -77,6 +77,7 @@ THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.no_reference_iff
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.ordered
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.pairCost.eq_1
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.pair_cost
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.pair_metric
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.projected
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.pulled
 THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.raw_costs_iff
@@ -105,12 +106,43 @@ THEOREM DARCIII.Filter DARC.Optimisation.Proposal.transfer
 THEOREM DARCIII.Path DARC.Optimisation.admissible_iff_segment
 THEOREM DARCIII.Path DARC.Optimisation.eventual_margin
 THEOREM DARCIII.Path DARC.Optimisation.eventual_shortfall
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.Material.lower_bound
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.Material.mk.inj
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.Material.mk.injEq
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.Material.mk.sizeOf_spec
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.Material.thickness
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.Material.upper_bound
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.Material.young
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.completed_square
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.cost.eq_1
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.cost_at_zero
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.cost_nonneg
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.density.eq_1
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.endpoints_eq_iff
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.lower.eq_1
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.minimising_trace_iff
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.oriented_range
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.scale.eq_1
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.scale_pos
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.strain_formula
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.trace_range
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.upper.eq_1
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.value.eq_1
+THEOREM DARCIII.Poisson DARC.Optimisation.Poisson.value_strictMono
+THEOREM DARCIII.PoissonEvidence DARC.Optimisation.Evidence.poissonBounds.eq_1
+THEOREM DARCIII.PoissonEvidence DARC.Optimisation.Evidence.poisson_costs_iff
+THEOREM DARCIII.PoissonEvidence DARC.Optimisation.Evidence.poisson_unique_iff
+THEOREM DARCIII.PoissonExamples DARC.Optimisation.Poisson.half_compression_increase_iff
+THEOREM DARCIII.PoissonExamples DARC.Optimisation.Poisson.half_compression_ratio
+THEOREM DARCIII.Range DARC.Optimisation.align
 THEOREM DARCIII.Range DARC.Optimisation.cost.eq_1
 THEOREM DARCIII.Range DARC.Optimisation.cost_eq
 THEOREM DARCIII.Range DARC.Optimisation.cost_nonneg
 THEOREM DARCIII.Range DARC.Optimisation.cost_range
 THEOREM DARCIII.Range DARC.Optimisation.density.eq_1
 THEOREM DARCIII.Range DARC.Optimisation.endpoints_eq_iff
+THEOREM DARCIII.Range DARC.Optimisation.flat_good
+THEOREM DARCIII.Range DARC.Optimisation.flat_mul
 THEOREM DARCIII.Range DARC.Optimisation.oriented_range
 THEOREM DARCIII.Range DARC.Optimisation.spectrum
 THEOREM DARCIII.Registration DARC.Optimisation.Acquisition.angular
@@ -165,9 +197,9 @@ THEOREM DARCIII.Search DARC.Optimisation.Proposal.mechanical_tail
 THEOREM DARCIII.Search DARC.Optimisation.Proposal.must_start
 THEOREM DARCIII.Search DARC.Optimisation.Proposal.precise_backtracking
 THEOREM DARCIII.Search DARC.Optimisation.Proposal.start_of_pass
-CHECKED III 421 declarations (including private and generated)
+CHECKED III 496 declarations (including private and generated)
 AXIOMS III [propext, Classical.choice, Quot.sound]
-CHECKED I+II+III 2224 declarations (including private and generated)
+CHECKED I+II+III 2299 declarations (including private and generated)
 AXIOMS I+II+III [propext, Classical.choice, Quot.sound]
 'DARC.Optimisation.Proposal.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DARC.Optimisation.Proposal.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -179,6 +211,15 @@ AXIOMS I+II+III [propext, Classical.choice, Quot.sound]
 'DARC.Optimisation.Evidence.raw_costs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DARC.Optimisation.Evidence.unique_cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DARC.Optimisation.Evidence.no_reference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Poisson.strain_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Poisson.completed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Poisson.cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Poisson.oriented_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Poisson.minimising_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Evidence.poisson_costs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Evidence.poisson_unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Poisson.half_compression_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Poisson.half_compression_increase_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DARC.Optimisation.Batch.totals_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DARC.Optimisation.Batch.robust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DARC.Optimisation.Batch.divided_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -41,7 +41,7 @@ def main : IO Unit := do
     if partII then second := second + 1
     if partIII then third := third + 1
     inputs := inputs.insert name info
-  if inputs.size != 2224 || second != 530 || third != 421 then
+  if inputs.size != 2299 || second != 530 || third != 496 then
     throw <| IO.userError s!"Unexpected input counts: {inputs.size}, {second}, {third}"
   let checked ← base.replay inputs
   for (name, info) in inputs.toList do

@@ -1,6 +1,14 @@
 # DARC project page
 
-Open [index.html](index.html) in a browser. The page opens with a programme overview at three reading levels. It includes worked examples from Parts I–III, the README and all 576 public theorems with their Lean sources and dependencies. It works offline. Links to the repository and the literature open external sites.
+Open [index.html](index.html) in a browser. The page opens with a programme overview at three reading levels. The worked examples, README and proof reader work offline. Links to the repository and the literature open external sites.
+
+The 70 Lean modules include three that extend Part III to isotropic plates. The proof reader covers 595 indexed theorems, including 104 in Part III. Each entry shows the source, statement, proof and direct dependencies in the index.
+
+The [Poisson’s ratio example](index.html#poisson) keeps the optical readings fixed while varying the material law. The slider starts at zero and samples −0.75 to 0.49 in steps of 0.01. The open endpoint at 0.5 marks the excluded upper limit. The proof covers the full interval $-1<\nu_{\mathrm P}<1/2$.
+
+- [Stretching energy and sharp bounds](../formal/DARCIII/Poisson.lean)
+- [Energy and uniqueness for a calibrated record](../formal/DARCIII/PoissonEvidence.lean)
+- [Pulling a uniformly compressed sheet](../formal/DARCIII/PoissonExamples.lean)
 
 ## Source
 

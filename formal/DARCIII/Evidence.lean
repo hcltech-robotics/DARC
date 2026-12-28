@@ -97,20 +97,29 @@ theorem pulled (d : Evidence) (A g : Motion) :
 theorem material_pd (h : d.fits g) (A : Motion) : (d.material A).PosDef :=
   spread_pd (det_pos A⁻¹) (front_pd (validated h).spatial.1.1)
 
-theorem decoded_cost (h : d.fits g) (hb : d.b ≠ 0) (A : Motion) :
-    cost (d.decoded * mat A) = work A g := by
+/-- Reconstruction of the two tensors used by any metric energy. -/
+theorem decoded_map (h : d.fits g) (hb : d.b ≠ 0) :
+    d.decoded = mat g := by
   obtain ⟨_,_,_,e⟩ := h
-  rw [decoded, map_of_explanation e.1 hb, work, mat_mul]
+  exact map_of_explanation e.1 hb
 
-theorem pair_cost (h : d.fits g) (hi : d.independent) (A : Motion) :
-    d.pairCost A = work A g := by
+theorem pair_metric (h : d.fits g) (hi : d.independent) :
+    metricOfPair d.C d.K d.D d.L d.a = metric g := by
   have v := validated h
   obtain ⟨ha,hc,hk⟩ := projected h
   have hm := metric_of_pair (det_pos g) (front_pd v.spatial.1.1) v.first hi
   change metricOfPair d.C d.K (spread (mat g) d.C) (spread (mat g) d.K) (mat g).det =
     metric g at hm
   rw [hc,hk,ha] at hm
-  rw [pairCost, hm, ← metric_mul]
+  exact hm
+
+theorem decoded_cost (h : d.fits g) (hb : d.b ≠ 0) (A : Motion) :
+    cost (d.decoded * mat A) = work A g := by
+  rw [decoded_map h hb, work, mat_mul]
+
+theorem pair_cost (h : d.fits g) (hi : d.independent) (A : Motion) :
+    d.pairCost A = work A g := by
+  rw [pairCost, pair_metric h hi, ← metric_mul]
   rfl
 
 /-- In the residual case a *single* congruence is both necessary and

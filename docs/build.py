@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import runpy
 import subprocess
 from pathlib import Path
 from hashlib import sha256
@@ -40,12 +41,18 @@ def records(n):
     return [json.loads(x) for x in fetch("formal/data/" + n + ".jsonl").decode().splitlines()]
 
 
+# The Part III verifier checks the complete set of named declarations against
+# the source, including the plate law. Use that same inventory for the page.
+optimisation = runpy.run_path(str(root / "formal/IIItools/check.py"))["inventory"]()
 g = {t["theorem"]: t for t in records("theorem-dependencies")}
 db = {}
 byfile = {}
 for ix, f in enumerate(("theorems", "signed-theorems", "optimisation-theorems"), 1):
     batch = records(f)
-    assert len(batch) == [352, 139, 85][ix - 1]
+    if ix == 3:
+        assert {t["theorem"] for t in batch} == optimisation.keys()
+    else:
+        assert len(batch) == [352, 139][ix - 1]
     for t in batch:
         n = t["theorem"]
         path = t["source_file"]
@@ -68,7 +75,7 @@ for ix, f in enumerate(("theorems", "signed-theorems", "optimisation-theorems"),
             u=g[n]["uses"],
         )
         byfile.setdefault("formal/" + path, n)
-assert len(db) == 576 and all(ref in db for t in db.values() for ref in t["u"])
+assert len(db) == 352 + 139 + len(optimisation) and db.keys() == g.keys() and all(ref in db for t in db.values() for ref in t["u"])
 
 
 def proof(k):
@@ -85,6 +92,9 @@ for path, name in {
     "DARCIII/Evidence": "Evidence.raw_costs_iff",
     "DARCIII/Assembly": "Batch.robust_iff",
     "DARCIII/Filter": "Proposal.check_iff",
+    "DARCIII/Poisson": "Poisson.oriented_range",
+    "DARCIII/PoissonEvidence": "Evidence.poisson_costs_iff",
+    "DARCIII/PoissonExamples": "Poisson.half_compression_ratio",
 }.items():
     key = "formal/" + path + ".lean"
     assert db[proof(name)]["f"] == path + ".lean"
@@ -151,7 +161,7 @@ def make_math(src):
     return pattern.sub(rendered, src)
 
 
-page = get(dev / "page.html")
+page = get(dev / "page.html").replace("@@COUNT@@", str(len(db)))
 page = re.sub(r"\[\[([^|]+)\|([^\]]+)\]\]", ref, page)
 page = page.replace("@@COMPARE@@", get(dev / "comparison.html"))
 page = make_math(page)

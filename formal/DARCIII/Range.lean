@@ -26,7 +26,7 @@ theorem cost_eq {N : Cov2} {F : ShellGradient} (h : Nᵀ * N = gram F) :
     cost N = elastic 1 F := by
   rw [strain_identity, cost, h, density]
 
-private def auxiliary : Chart where
+def auxiliary : Chart where
   a := flat.col 0
   b := flat.col 1
   ortho := by
@@ -38,11 +38,11 @@ private def auxiliary : Chart where
     rw [area, flat_gram, det_one, Real.sqrt_one, one_mul, frame, one_smul] at h
     exact h
 
-private theorem flat_mul (N : Cov2) : gram (flat * N) = Nᵀ * N := by
+theorem flat_mul (N : Cov2) : gram (flat * N) = Nᵀ * N := by
   have h : flatᵀ * flat = 1 := flat_gram
   rw [gram, transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc flatᵀ, h, Matrix.one_mul]
 
-private theorem flat_good {N : Cov2} (hn : 0 < N.det) : Regular (flat * N) := by
+theorem flat_good {N : Cov2} (hn : 0 < N.det) : Regular (flat * N) := by
   apply regular_of_gram_pos
   rw [flat_mul, det_mul, det_transpose]
   exact mul_pos hn hn
@@ -79,7 +79,7 @@ private theorem shifted (B : Cov2) : (1 + B).det = 1 + B.trace + B.det := by
   simp [det_fin_two, trace_fin_two]
   ring
 
-private theorem align {U V : Cov2} (hu : U.PosDef) (hv : V.PosDef) (h : stats U = stats V) :
+theorem align {U V : Cov2} (hu : U.PosDef) (hv : V.PosDef) (h : stats U = stats V) :
     ∃ Q : Cov2, Q.det = 1 ∧ Qᵀ * Q = 1 ∧ spread Q U = V := by
   have ht : U.trace = V.trace := congrArg Stats.tr h
   have hd : U.det = V.det := congrArg Stats.det h

@@ -245,3 +245,33 @@ function direct(){
 }
 direct();addEventListener('hashchange',direct);
 })();
+
+// For the sheet initially compressed in both directions, the scale cancels.
+// The axes span −3/4 ≤ ν ≤ 1/2 and 0–200%. The right endpoint is excluded.
+(() => {
+  const slider = $('poisson-input');
+  const point = $('poisson-point');
+  const fraction = nu => 1 / (2 * (1 + nu));
+  const x = nu => 400 * (nu + 0.75);
+  const y = nu => 200 - 100 * fraction(nu);
+  const path = [];
+  for (let i = 0; i < 500; i++) {
+    path.push((i ? 'L' : 'M') + i + ' ' + y(i / 400 - 0.75).toFixed(3));
+  }
+  $('poisson-trace').setAttribute('d', path.join(' '));
+
+  const percent = new Intl.NumberFormat('en-GB', {style: 'percent', maximumFractionDigits: 1});
+  function update() {
+    const nu = slider.valueAsNumber;
+    const value = nu.toFixed(2).replace('-', '−');
+    const energy = percent.format(fraction(nu));
+    $('poisson-value').value = value;
+    $('poisson-energy').value = energy;
+    slider.setAttribute('aria-valuetext', value + ', ' + energy + ' of the starting energy remains');
+    point.style.left = x(nu) / 5 + '%';
+    point.style.top = y(nu) / 2 + '%';
+  }
+  slider.addEventListener('input', update);
+  update();
+  slider.closest('figure').hidden = false;
+})();

@@ -15,7 +15,7 @@ W(N)=\|N^\top N-I\|_F^2
      =(\operatorname{tr}G-1)^2+1-2\det G,\qquad G=N^\top N.
 $$
 
-The quantity sought is $W(MA)$. For fixed $M$, if $A$ is free in $\mathrm{GL}^+(2)$ then $MA$ can be any positive map. For any $e\geq0$ choose $MA=\operatorname{diag}(\sqrt{1+\sqrt e},1)$. Its cost is $e$. [`Evidence.no_reference_iff`](formal/DARCIII/Evidence.lean#L218) proves the entire range under this absence of mechanical calibration.
+The quantity sought is $W(MA)$. For fixed $M$, if $A$ is free in $\mathrm{GL}^+(2)$ then $MA$ can be any positive map. For any $e\geq0$ choose $MA=\operatorname{diag}(\sqrt{1+\sqrt e},1)$. Its cost is $e$. [`Evidence.no_reference_iff`](formal/DARCIII/Evidence.lean#L227) proves the entire range under this absence of mechanical calibration.
 
 The full mechanical objective of a state $y$ is the [Part I shell objective](formal/DARCOptics/Certificate.lean),
 
@@ -49,7 +49,7 @@ The decrease is strict even if $g$ is merely a prescribed negative target. A cla
 
 ## 3. The full cost range from the observations
 
-Let $\mathcal F(d)$ denote all the motions reproducing the Part II record $d$. The reference footprint is $C$, slope precision $K=P^{-1}$ and target footprint $D$. Pull $C$ back into material coordinates as $B=A^{-1}CA^{-\top}$. The reference mixed column is $b$. For **arbitrary** data, [`Evidence.raw_costs_iff`](formal/DARCIII/Evidence.lean#L166) gives
+Let $\mathcal F(d)$ denote all the motions reproducing the Part II record $d$. The reference footprint is $C$, slope precision $K=P^{-1}$ and target footprint $D$. Pull $C$ back into material coordinates as $B=A^{-1}CA^{-\top}$. The reference mixed column is $b$. For **arbitrary** data, [`Evidence.raw_costs_iff`](formal/DARCIII/Evidence.lean#L175) gives
 
 $$
 \{W(MA):M\in\mathcal F(d)\} =
@@ -59,7 +59,7 @@ $$
 \end{cases}
 $$
 
-On a valid record, [`Evidence.unique_cost_iff`](formal/DARCIII/Evidence.lean#L203) gives a precise test for a singleton. At least one of the following must hold.
+On a valid record, [`Evidence.unique_cost_iff`](formal/DARCIII/Evidence.lean#L212) gives a precise test for a singleton. At least one of the following must hold.
 
 - $b\ne0$. The Part II decoder determines the signed map.
 - $K$ is not proportional to $C$. The Part I metric suffices even if $M$ and $-M$ both fit.
@@ -74,6 +74,23 @@ j=\frac{\det D}{\det B}.
 $$
 
 The endpoints are $\ell=\max(0,\max(0,|m-1|-r)^2+1-2j)$ and $u=(|m-1|+r)^2+1-2j$. The proof uses [Part I’s sharp interval](formal/DARCOptics/Fibre.lean#L184), factors each realising Gram matrix and then aligns the target axes by a proper rotation. [`oriented_range`](formal/DARCIII/Range.lean) closes the gap between matching spectra and matching a specified matrix.
+
+### Stretching at a prescribed Poisson ratio
+
+A turn need not affect the energy for a change of material to do so. Take a sheet compressed to half its relaxed dimensions in both directions. After an arbitrary turn, double one coordinate. At zero Poisson ratio the sheet retains half its initial stretching energy. At a Poisson ratio of $1/4$ it retains two fifths. Below $-1/2$ the pull adds energy.
+
+The [plate law](formal/DARCIII/Poisson.lean) uses Young’s modulus $Y>0$, thickness $H>0$ and Poisson’s ratio $-1<\nu_{\mathrm P}<1/2$. These are material inputs. The separate $\nu_i$ in the volume constraint is a volume ratio. With $G=N^\top N$, $z=\operatorname{tr}G$, $j=\det G$ and $c=1+\nu_{\mathrm P}$, the stretching energy per unit reference area is
+
+$$
+U(N)=\frac{YH}{8c}\left[W(N)+\frac{\nu_{\mathrm P}}{1-\nu_{\mathrm P}}(z-2)^2\right]
+=\frac{YH}{8c}\left[\frac{(z-c)^2}{1-\nu_{\mathrm P}}+c-2j\right].
+$$
+
+This is the stretching term of [Efrati, Sharon and Kupferman, equation (3.6)](https://doi.org/10.1016/j.jmps.2008.12.004) in coordinates orthonormal at rest. `Poisson.strain_formula` proves the equivalence to the expression in the strain $(G-I)/2$. At zero Poisson ratio the prefactor $YH/8$ gives the stiffness in the original law.
+
+For the remaining rotation family every $z\in[m-r,m+r]$ is attained and $j$ is fixed. The nearest and farthest distances from $c$ are $\max(0,|m-c|-r)$ and $|m-c|+r$. Substitute these distances for $|z-c|$ above to obtain the exact endpoints. Both endpoints agree precisely when $r=0$.
+
+[The calibrated result](formal/DARCIII/PoissonEvidence.lean) includes invalid readings, a recovered map and a recovered metric. For every prescribed material the same optical criterion decides whether the energy is unique. [The sheet calculation](formal/DARCIII/PoissonExamples.lean) gives $U(MA)/U(A)=1/[2(1+\nu_{\mathrm P})]$ for all turns. The shell objective and step results below retain the original unit law $W$.
 
 ## 4. A decision uniform over independent explanations
 

@@ -73,12 +73,12 @@
           <p>You probably never noticed this, but how light bounces off objects - what we call specularity - is really important for trying to understand where and what they are. You can test this easily. Paint an arrow on a shiny cable. Keep the cable straight and slide it past a lamp. The arrow travels with the cable. The bright spot from the lamp can stay where it was. A different bit of cable is now reflecting the light into your eyes.</p>
           <p>Suppose the bright spot was all you could see. You might think the cable hadn’t moved. Even if you saw the spot move, how would you know whether the cable had bent or someone had moved the lamp?</p>
           <p>Now draw a small arrow on a sheet. Turn the sheet halfway round. The arrow points the other way. Suppose all we can measure is the shape of a small patch and the spread of the light it reflects. In our example both readings stay the same, so we cannot tell which way the arrow points.</p>
-          <p>Now imagine that this little region started out squeezed to half its usual width and half its usual height. Pull it to twice its present width. However you turn it first, one of the two squeezes has been undone. In the example in Part III, half the stored energy is left. We know that even if we cannot tell which way the arrow points.</p>
+          <p>Now imagine that this little region started out squeezed to half its usual width and half its usual height. Pull it to twice its present width. However you turn it first, one of the two squeezes has been undone. For the material in the <a href="#energy">table in Part III</a>, half the stored energy is left. We know that even if we cannot tell which way the arrow points.</p>
         </div>
         <div id="account" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
           <p>A robot stretches a compressed sheet to twice its current width, leaving its height unchanged. Its job is to reduce the stored elastic energy by at least half. To check whether it succeeded, must we track where each point on the sheet went?</p>
-          <p>In this example the optical readings tell us how much the sheet stretched, but leave open how far it turned before the pull. Suppose the sheet was initially compressed to half its relaxed width and half its relaxed height. Under the membrane law in Part III, every possible turn leaves exactly half the starting energy. We can certify that the robot met the target without recovering the turn.</p>
-          <p>Now suppose only the width was halved. A straight pull undoes the compression. Turn the sheet through a right angle first and the pull stretches a previously relaxed direction. The energy rises to seventeen times its initial value. The optical readings are the same. To decide whether the robot succeeded, we now need evidence that distinguishes these outcomes.</p>
+          <p>In this example the optical readings tell us how much the sheet stretched, but leave open how far it turned before the pull. Suppose the sheet was initially compressed to half its relaxed width and half its relaxed height. For <a href="#poisson">zero Poisson’s ratio</a>, every possible turn in the model leaves exactly half the starting energy. We can certify that the robot met the target without recovering the turn.</p>
+          <p>Now suppose only the width was halved. A straight pull undoes the compression. Turn the sheet through a right angle first and the pull stretches a previously relaxed direction. For the same material the energy rises to seventeen times its initial value. The optical readings are the same. To decide whether the robot succeeded, we now need evidence that distinguishes these outcomes.</p>
           <p>This is an instance of <a href="#fidelity">task-dependent fidelity</a>. Tracking a particular material point and checking an energy limit can require different evidence. Even perfect tracking would leave us with the question of how far the sheet was from its relaxed state at the outset.</p>
         </div>
         <div id="abstract" role="tabpanel" aria-labelledby="tab-math" tabindex="0" hidden>
@@ -86,6 +86,7 @@
           <p>We give a local answer for Gaussian attenuation and a Gaussian distribution of facet slopes. Let $C,D$ be successive footprint covariances and $P,Q$ the slope covariances, all positive definite. For relief scale $h>0$ put $K=P^{-1}$ and $L=h^2Q^{-1}$. For an orientation-preserving tangent map $M$ the model gives $D=MCM^\top$ and $L=MKM^\top$. At a prescribed area ratio $a>0$, such a map [[Symmetry.correspondence|exists exactly when]] the determinants of $D,L,D+L$ are $a^2$ times those of $C,K,C+K$, respectively.</p>
           <p>Restrict to $M\in\mathrm{GL}^+(2)$. Make the initial footprint circular and consider $U=C^{-1/2}KC^{-1/2}$. Once the determinant tests pass, a positive eigenvalue gap of $U$ leaves exactly $M$ and $-M$. A zero gap is equivalent to $K=\lambda C$ for $\lambda>0$ and leaves a one-parameter family of rotations in the normalised coordinates. With three ordered, registered views and absolutely calibrated single scattering, conserved integrated attenuation and positive normal stretch without shear, a compatible record determines the signed map [[Signed.signed_observability|exactly when]] the initial tangent–normal covariance vector is nonzero. A zero vector leaves the original ambiguity intact.</p>
           <p>Fix the initial deformation $A$ from rest. For the membrane law $W(F)=\lVert F^\top F-I\rVert_F^2$, the attainable values of $W(MA)$ form a [[Evidence.raw_costs_iff|closed interval]]. Its upper endpoint gives a sharp test of an energy bound over all explanations. The weighted sum of upper endpoints remains sharp for independent patch choices, non-negative weights and fixed remaining terms. For a [[Proposal.check_iff|specified trial]] we also check the fitted maps, every optical sample, swept clearances, local area and sufficient decrease of the full objective.</p>
+          <p>For the <a href="#poisson">isotropic plate law</a> the [[Evidence.poisson_costs_iff|energy interval]] depends on Poisson’s ratio. The criterion for a unique energy is unchanged.</p>
           <p>This is a statement about the calibrated forms. Predicting the light reaching a camera still requires the illumination and viewing geometry.</p>
         </div>
         <h3 id="strategy">Proof strategy</h3>
@@ -224,7 +225,7 @@
       <div class="prose">
         <h2>III. Elastic energy and optimisation</h2>
         <p>We can now ask whether stretching the patch releases any of its stored energy. The deformation $M$ measures change since we first saw the patch. By then it may already have been stretched or compressed.</p>
-        <p>Let $A$ map the relaxed patch to its state at the first observation, with $\det\,A>0$. At the second observation the deformation from rest is $F=MA$. For the calculation below we assume a membrane with energy per unit reference area at unit stiffness</p>
+        <p>Let $A$ map the relaxed patch to its state at the first observation, with $\det\,A>0$. At the second observation the deformation from rest is $F=MA$. For the table below we take Poisson’s ratio to be zero. The membrane energy per unit reference area at unit stiffness is</p>
         <div class="equations">
           \begin{equation*}W(F)=(\lambda_1^2-1)^2+(\lambda_2^2-1)^2\,,\end{equation*}
         </div>
@@ -274,6 +275,44 @@
           </div>
           <p>The least and greatest energies occur at the trace values nearest to and furthest from $1$. The square cannot be constant on an interval of positive length. Only the middle row has a noncircular material footprint, $B=\operatorname{diag}(4,1)$.</p>
           <p>Finally, given any $e\ge 0$ and fixed compatible $M$, we can choose $A=M^{-1}\operatorname{diag}(\sqrt{1+\sqrt e},1)$. Then $W(MA)=e$. This accounts for the unrestricted range when the relaxed configuration is unknown.</p>
+        </details>
+        <h3 id="poisson">Does the pull still halve the energy?</h3>
+        <p>Return to the last row of the table. We compressed the sheet equally in both directions, then restored one of its dimensions. The answer now depends on how strongly strain in one direction affects stress in the other.</p>
+        <p>For an isotropic plate with Poisson’s ratio $-1<\nu_{\mathrm{P}}<1/2$, the [[Poisson.half_compression_ratio|fraction of stretching energy left]] is the same for every turn. We obtain</p>
+        <div class="equations">
+          \begin{equation*}\frac{E_{\mathrm{after}}}{E_{\mathrm{before}}}=\frac{1}{2(1+\nu_{\mathrm{P}})}\,.\end{equation*}
+        </div>
+        <p>At $\nu_{\mathrm{P}}=1/4$ the sheet retains 40% of its initial energy. At $\nu_{\mathrm{P}}=-1/4$ it retains two thirds. Below $-1/2$ the pull [[Poisson.half_compression_increase_iff|raises the energy]]. The optical readings are the same in all three cases.</p>
+        <figure class="experiment poisson" hidden>
+          <div class="ratio-reading">Energy left <output id="poisson-energy" for="poisson-input" aria-live="off"></output></div>
+          <div class="ratio-graph" role="img" aria-label="Energy left as a percentage of the initial stretching energy. The curve falls from 200% at a Poisson’s ratio of minus 0.75, through 100% at minus 0.5 and 50% at zero, towards one third as the ratio approaches 0.5.">
+            <div class="ratio-vertical" aria-hidden="true"><span>200%</span><span>150%</span><span>100%</span><span>50%</span><span>0%</span></div>
+            <svg aria-hidden="true" viewBox="0 0 500 200" preserveAspectRatio="none">
+              <path d="M0 0H500 M0 50H500 M0 100H500" stroke="#ddd"/>
+              <path d="M0 150H500" stroke="black" stroke-dasharray="5 5"/>
+              <path d="M0 0V200H500" stroke="black"/>
+              <path id="poisson-trace" stroke="black" stroke-width="2"/>
+            </svg>
+            <span id="poisson-point"></span>
+            <div class="ratio-horizontal" aria-hidden="true"><span>−0.75</span><span>−0.5</span><span>−0.25</span><span>0</span><span>0.25</span><span>0.5</span></div>
+          </div>
+          <input type="range" id="poisson-input" min="-0.75" max="0.49" value="0" step="0.01" aria-describedby="poisson-caption">
+          <div class="ratio-reading"><label for="poisson-input">Poisson’s ratio</label> <output id="poisson-value" for="poisson-input" aria-live="off"></output></div>
+          <figcaption id="poisson-caption">The dashed line marks the target. The robot removes at least half the initial energy exactly when Poisson’s ratio is zero or positive.</figcaption>
+        </figure>
+        <details id="plate-law">
+          <summary>How Poisson’s ratio changes the energy interval</summary>
+          <p>Write $G=F^\top F$, $z=\operatorname{tr}\,G$ and $j=\det\,G$. In material coordinates orthonormal at rest, the [[Poisson.strain_formula|stretching energy]] per unit reference area is</p>
+          <div class="equations">
+            \begin{equation*}E(F)=k\left[W(F)+\frac{\nu_{\mathrm{P}}}{1-\nu_{\mathrm{P}}}(z-2)^2\right],\end{equation*}
+          </div>
+          <p>where $k=YH/[8(1+\nu_{\mathrm{P}})]$ for Young’s modulus $Y>0$ and thickness $H>0$. At [[Poisson.cost_at_zero|zero Poisson’s ratio]] we recover the law used in the table up to a constant factor. In its last row $(z,j)$ changes from $(1/2,1/16)$ to $(5/4,1/4)$. Substitution gives the fraction above.</p>
+          <p>For the general case, [[Poisson.completed_square|completing the square]] gives</p>
+          <div class="equations">
+            \begin{equation*}\frac{E(F)}{k}=\frac{(z-1-\nu_{\mathrm{P}})^2}{1-\nu_{\mathrm{P}}}+1+\nu_{\mathrm{P}}-2j\,.\end{equation*}
+          </div>
+          <p>For a given initial deformation, the measurements still fix $j$. When every rotation is possible in the normalised coordinates, the [[Poisson.trace_range|interval of traces]] depends only on the footprints and the initial deformation. Its point [[Poisson.minimising_trace_iff|nearest to]] $1+\nu_{\mathrm{P}}$ minimises the energy. The furthest point maximises it. Every intermediate energy is [[Poisson.oriented_range|attained]], and the interval [[Poisson.endpoints_eq_iff|collapses]] precisely when the initial footprint pulled back to rest or the final footprint is circular.</p>
+          <p>For the [[Evidence.poisson_costs_iff|full calibrated record]], a measured direction or two non-proportional initial forms still [[Evidence.poisson_unique_iff|determine the energy]]. The remaining examples and step tests use the original law $W$.</p>
         </details>
         <h3>Continuous observation</h3>
         <p>We have so far taken readings at two instants. Would measuring continuously settle whether the energy rose or fell?</p>
@@ -337,6 +376,7 @@
         <p>The simultaneous reduction of positive definite quadratic forms by congruence is classical. When the forms are diagonalised together, their axes can have undetermined signs or a whole plane of possible orientations. <a href="https://halweb.uc3m.es/esp/personal/personas/dpena/publications/ingles/2009JRSS_tyler_etal_coment_viladomat.pdf" target="_blank" rel="noopener noreferrer">Tyler et al., Theorems 1 and 2</a> describe this freedom for scatter matrices. <a href="https://www.ee.bgu.ac.il/~francos/jmiv_final.pdf" target="_blank" rel="noopener noreferrer">Hagege and Francos</a> use symmetries to characterise ambiguity in affine registration. <a href="https://cmp.felk.cvut.cz/~xobdrzal/publications/obdrzalek02bmvc.pdf" target="_blank" rel="noopener noreferrer">Obdržálek and Matas</a> use a direction to complete a local frame. Part II identifies a direction in the tilted measurements and proves exactly which ambiguities survive when that direction vanishes.</p>
         <h3>Energy and optimisation</h3>
         <p><a href="https://doi.org/10.1017/S0305004100051070" target="_blank" rel="noopener noreferrer">Theobald’s trace inequality</a> bounds the trace of a product of symmetric matrices in terms of their eigenvalues. In Part III we show which traces the optical data allow, attain every intervening value and obtain the exact range of the prescribed membrane energy.</p>
+        <p>We use the stretching term of <a href="https://doi.org/10.1016/j.jmps.2008.12.004" target="_blank" rel="noopener noreferrer">Efrati, Sharon and Kupferman, equation (3.6)</a> to <a href="#poisson">vary Poisson’s ratio</a> while holding the optical measurements fixed. The bending term plays no part in this calculation.</p>
         <p>The practical question arose from work with <a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener noreferrer">NeDO</a>, a learned cloth optimiser. <a href="https://4dqv.mpi-inf.mpg.de/NeuralGarSim/" target="_blank" rel="noopener noreferrer">NeuralGarSim</a> studies quasi-static garment simulation across geometric representations, including Gaussians. For a proposed step we combine <a href="https://doi.org/10.2140/pjm.1966.16.1" target="_blank" rel="noopener noreferrer">Armijo’s sufficient decrease condition</a> with optical agreement and explicit path constraints. <a href="https://cims.nyu.edu/gcl/papers/2020-IPC.pdf" target="_blank" rel="noopener noreferrer">Li et al.</a> treat contact in much greater generality. For a bound that must hold for every compatible explanation, we use the principle of <a href="https://www2.isye.gatech.edu/~nemirovs/MOR_RCO_1998.pdf" target="_blank" rel="noopener noreferrer">robust feasibility</a> and compute the worst attainable value under the independence assumptions above.</p>
         <h3 id="fidelity">Task-dependent fidelity</h3>
         <p>In the Theory section of HCLTech Robotics’ <cite>Asset Factory Blueprint</cite>, <a href="https://github.com/hcltech-robotics/asset-factory-blueprint/blob/d394c00dcc2d70efbfe555bbe07b050fdb53b262/docs/theory/task-dependent-fidelity.md#task-dependent-fidelity" target="_blank" rel="noopener noreferrer">Task-dependent fidelity</a> begins, “A simulation asset is adequate only in relation to a stated use.” An asset adequate for recognising an object may be inadequate for grasping it. The distinction has a precise counterpart here. Measurements that leave the movement ambiguous can still settle whether a specified energy bound holds. This result concerns the stated material law and measurements. Assessing the fidelity of a complete simulation requires evidence about the task, robot and sensors.</p>
@@ -346,7 +386,7 @@
     <section id="verification" class="tinted">
       <div class="prose">
         <h2>Verification</h2>
-        <p>The <a href="#proofs" data-show="proofs" aria-haspopup="dialog">Lean development</a> covers all three parts. It comprises 576 indexed theorems. The proofs assume exact real arithmetic and the measurement and material models set out above.</p>
+        <p>The <a href="#proofs" data-show="proofs" aria-haspopup="dialog">Lean development</a> covers all three parts. It comprises @@COUNT@@ indexed theorems. The proofs assume exact real arithmetic and the measurement and material models set out above.</p>
         <p>With Lean 4.24.0, Lake, Bash, Git, GNU Coreutils and Python 3.10 or later, run the following command from the root of the combined source archive.</p>
         <pre><code>bash verify.sh --fetch</code></pre>
         <p>Omit <code>--fetch</code> if the pinned dependencies are already available. The verifier checks the source manifests, rebuilds the libraries, reruns the numerical examples, audits the axioms and replays the local declarations in the Lean kernel.</p>

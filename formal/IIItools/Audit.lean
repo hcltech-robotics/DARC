@@ -46,6 +46,15 @@ open DARC.Optimisation
 #print axioms Evidence.raw_costs_iff
 #print axioms Evidence.unique_cost_iff
 #print axioms Evidence.no_reference_iff
+#print axioms Poisson.strain_formula
+#print axioms Poisson.completed_square
+#print axioms Poisson.cost_nonneg
+#print axioms Poisson.oriented_range
+#print axioms Poisson.minimising_trace_iff
+#print axioms Evidence.poisson_costs_iff
+#print axioms Evidence.poisson_unique_iff
+#print axioms Poisson.half_compression_ratio
+#print axioms Poisson.half_compression_increase_iff
 #print axioms Batch.totals_iff
 #print axioms Batch.robust_iff
 #print axioms Batch.divided_iff
