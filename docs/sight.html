@@ -1,0 +1,32 @@
+      <div class="wide" id="iv-camera" role="group" aria-label="A side view chosen for the energy test">
+        <div class="stages" role="group" aria-label="Accumulated observations">
+        <button type="button" data-iv-stage="0" aria-pressed="false">Front only</button>
+        <button type="button" data-iv-stage="1" aria-pressed="true">Front + one side</button>
+        <button type="button" data-iv-stage="2" aria-pressed="false">Front + two sides</button>
+        </div>
+        <div role="group" class="figures" aria-label="Calibrated observation and inference">
+        <figure><h3><b>A</b>Detector orientation</h3>
+        <svg id="iv-plane" viewBox="0 0 266 211" role="img" aria-label="The target footprint and the trace of the side detector plane"></svg>
+        <figcaption id="iv-planeNote"></figcaption></figure>
+        <figure><h3><b>B</b>Compatible motions</h3>
+        <svg id="iv-angles" viewBox="0 0 266 211" role="img" aria-label="Circle of possible rotations and the constraints from side observations"></svg>
+        <figcaption id="iv-angleNote"></figcaption></figure>
+        <figure><h3><b>C</b>Stored energy</h3>
+        <svg id="iv-energy" viewBox="0 0 378 211" role="img" aria-label="Membrane energy over one rotation. Markers indicate compatible motions."></svg>
+        <figcaption id="iv-energyNote"></figcaption></figure>
+        </div>
+        <div role="group" aria-live="polite" aria-atomic="true">
+        <div class="readouts">
+        <div><span>Possible rotations</span><strong id="iv-possible"></strong></div>
+        <div><span>Possible energies</span><strong id="iv-amount"></strong></div>
+        <div><span>Is the energy at most 4?</span><strong id="iv-verdict"></strong></div>
+        </div>
+        <p id="iv-explain"></p>
+        </div>
+        <div class="controls">
+        <div><div class="scale"><label for="iv-turn">Actual turn θ</label><output for="iv-turn" id="iv-turnOut"></output></div><input type="range" id="iv-turn" min="0" max="359" value="20"></div>
+        <div><div class="scale"><label for="iv-side">Side orientation φ</label><output for="iv-side" id="iv-sideOut"></output></div><input type="range" id="iv-side" min="0" max="179" value="135"></div>
+        <div><div class="scale"><label for="iv-normal">Normal stretch s</label><output for="iv-normal" id="iv-normalOut"></output></div><input type="range" id="iv-normal" min="0.2" max="3" step="0.05" value="1.25"></div>
+        </div>
+        <div class="keys"><span>Examples</span><button type="button" id="iv-cheap">Same energy</button><button type="button" id="iv-split">Opposite answers</button><button type="button" id="iv-full">One motion</button><button type="button" id="iv-tangent">Tangent line</button></div>
+      </div>

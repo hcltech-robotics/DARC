@@ -21,9 +21,10 @@ def rows(path):
 def graph(path):
     raw = rows(path)
     declarations = {row["name"]: row for row in raw}
-    require(len(raw) == len(declarations) == 2299, "Unexpected local environment")
+    require(len(raw) == len(declarations) == 3543, "Unexpected local environment")
     public = {}
-    for name, count in (("theorems", 352), ("signed-theorems", 139), ("optimisation-theorems", 104)):
+    for name, count in (("theorems", 352), ("signed-theorems", 139), ("optimisation-theorems", 104),
+                        ("view-theorems", 376)):
         part = rows(ROOT / "data" / (name + ".jsonl"))
         require(len(part) == count, name)
         for row in part:
@@ -71,13 +72,28 @@ def graph(path):
         for key in required:
             require((key if key.startswith("DARC.") else OPT + key) in closure,
                     f"Missing dependency {name} -> {key}")
+    camera_bridges = {
+        "Geometry.three_scans": ["Geometry.three_views", "Geometry.remaining_line"],
+        "scan_spec": ["second_direction", "pair_covers"],
+        "Protocol.exact_strategy_iff": ["two_iff", "Protocol.separates"],
+        "Sensor.from_snapshots": ["design_spec", "Sensor.actual_pool", "Sensor.read_correct"],
+        "Optima.costs": ["DARCIV.Sharp.every_detector", "DARCIV.Example.diagonal_energy"],
+        "compact_noisy_iff": ["local_constancy", "compact_iff"],
+        "Precision.pointwise_only": ["collapse_iff", "Refinement.refine_iff"],
+    }
+    prefix = "DARCIV.Continuum."
+    for name, required in camera_bridges.items():
+        closure = set(uses(prefix + name, False))
+        for key in required:
+            require((key if key.startswith("DARCIV.") else prefix + key) in closure,
+                    f"Missing dependency {name} -> {key}")
     for key, module in public.items():
         if module == "DARCIII.Path":
             require(all(public[t].split(".")[0] in {"DARC", "DARCIII"}
                         for t in uses(key, False)), "Unexpected optical dependency")
     output = [dict(theorem=k, module=public[k], uses=uses(k, True)) for k in sorted(public)]
     print(f"Elaborated graph: {len(raw)} declarations, {len(output)} public theorems, "
-          f"{sum(len(r['uses']) for r in output)} public dependency edges, {len(bridges)} bridge checks.")
+          f"{sum(len(r['uses']) for r in output)} public dependency edges, {len(bridges)+len(camera_bridges)} bridge checks.")
     return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in output).encode()
 
 

@@ -1,6 +1,6 @@
 name = "darc"
 version = "0.1.0"
-defaultTargets = ["DARC", "DARCOptics", "DARCII", "DARCIII"]
+defaultTargets = ["DARC", "DARCOptics", "DARCII", "DARCIII", "DARCIVContinuum", "DARCIV"]
 
 [[lean_lib]]
 name = "DARC"
@@ -24,4 +24,14 @@ leanOptions = {warningAsError = true}
 [[lean_lib]]
 name = "DARCIII"
 globs = ["DARCIII", "DARCIII.+"]
+leanOptions = {warningAsError = true}
+
+[[lean_lib]]
+name = "DARCIVContinuum"
+globs = ["DARCIVContinuum", "DARCIVContinuum.+"]
+leanOptions = {warningAsError = true}
+
+[[lean_lib]]
+name = "DARCIV"
+globs = ["DARCIV", "DARCIV.+"]
 leanOptions = {warningAsError = true}

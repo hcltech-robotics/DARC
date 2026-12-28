@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DARC I–III verification. The directory containing this script is the release root.
+# DARC I–IV verification. The directory containing this script is the release root.
 set -euo pipefail
 cd "$(dirname "$0")"
 if (( $# > 1 )) || { (( $# == 1 )) && [[ "$1" != "--fetch" ]]; }; then
@@ -64,7 +64,7 @@ for f in DARCIII.lean DARCIII/*.lean IIItools/Consumer.lean; do
   echo "Checking $f"
   lake env lean -DwarningAsError=true "$f"
 done
-echo "DARC III and unified transitive axiom audit"
+echo "DARC I–III transitive axiom audit"
 lake env lean -DwarningAsError=true IIItools/Audit.lean > "$work/audit" || {
   tail -n 20 "$work/audit"; exit 1;
 }
@@ -74,12 +74,35 @@ lake env lean -DwarningAsError=true IIItools/Index.lean > "$work/index" || {
   tail -n 10 "$work/index"; exit 1;
 }
 python3 -B IIItools/check.py "$work/index" "$work/audit"
+
+echo "DARC IV camera selection"
+if [[ ${1:-} == --fetch ]]; then
+  lake exe cache get Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+fi
+lake build DARCIV
+for f in DARCIV.lean DARCIVContinuum.lean DARCIV/*.lean DARCIVContinuum/*.lean; do
+  echo "Checking $f"
+  lake env lean -DwarningAsError=true "$f"
+done
+echo "DARC IV and combined transitive axiom audit"
+lake env lean -DwarningAsError=true IVtools/Audit.lean > "$work/audit" || {
+  tail -n 20 "$work/audit"; exit 1;
+}
+grep -E '^(AXIOMS|CHECKED)|depends on axioms' "$work/audit"
+cmp "$work/audit" ../verification/axioms-IV.txt
+lake env lean -DwarningAsError=true IVtools/Index.lean > "$work/index" || {
+  tail -n 10 "$work/index"; exit 1;
+}
+python3 -B IVtools/check.py "$work/index" "$work/audit"
+python3 -B IVtools/test_views.py
+
+echo "Combined dependency graph"
 lake env lean -DwarningAsError=true IIItools/Dependencies.lean > "$work/graph" || {
   tail -n 10 "$work/graph"; exit 1;
 }
 python3 -B IIItools/graph.py "$work/graph"
-echo "Replaying DARC I, II and III in a fresh external-only Lean environment"
+echo "Replaying DARC I, II, III and IV in a fresh external-only Lean environment"
 lake env lean -DwarningAsError=true --run IIItools/Replay.lean
 cd ..
 sha256sum --strict --quiet --check SHA256SUMS
-echo "DARC I–III verification passed."
+echo "DARC I–IV verification passed."

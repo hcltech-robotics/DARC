@@ -13,7 +13,11 @@ OLD = R / "verification/part-II.sha256"
 PIN = "f00bfb20fd5388e21ccf3133e737cf60b52c5f43d8e447fd47bd13fae7ef84fe"
 REVISED = {"README.md", "VERIFICATION.md", "verify.sh", "formal/SHA256SUMS",
            "formal/IItools/check.py", "formal/lakefile.toml"}
-LIBS = ("DARC", "DARCOptics", "DARCII", "DARCIII")
+LIBS = ("DARC", "DARCOptics", "DARCII", "DARCIII", "DARCIV", "DARCIVContinuum")
+PART_III = R / "verification/part-III-formal.sha256"
+PART_III_PIN = "0d4cd503facb67656cd2f8955f54b403dcd8191569ea6219fe66cf289a71505d"
+CHANGED_TOOLS = {"IItools/check.py", "IIItools/Dependencies.lean", "IIItools/Replay.lean",
+                 "IIItools/graph.py", "IIItools/package.py", "data/theorem-dependencies.jsonl"}
 
 
 def insist(condition, message):
@@ -66,10 +70,23 @@ def baseline():
     insist(digest(R/"verification/lakefile.part-II.toml") == rows["formal/lakefile.toml"],
            "Part II Lake snapshot does not match the inherited version")
     insist(digest(F/"IItools/check.py") ==
-           "9539cf38034d7947f346ef56c22904652f208338094a54078a1472c4cdfc86f3",
+           "310230851567f5ec8df86cdc924088e1b7dbab337e80a7e5783952563009f4c9",
            "Unexpected baseline-checker edit")
     print(f"Part II revision 2: {len(rows)-len(REVISED)} inherited files unchanged, "
           "including every Lean file, both theorem datasets and all original numerical tests.")
+
+    insist(digest(PART_III) == PART_III_PIN, "Missing or incorrect Part III baseline")
+    earlier = manifest(PART_III)
+    insist(len(earlier) == 111 and CHANGED_TOOLS <= earlier.keys(), "Unexpected Part III layout")
+    for path, expected in earlier.items():
+        if path not in CHANGED_TOOLS:
+            ref = R/"verification/lakefile.part-III.toml" if path == "lakefile.toml" else F/path
+            insist(digest(ref) == expected, f"Part III baseline changed: {path}")
+    prior_graph = b"".join(line for line in (F/"data/theorem-dependencies.jsonl").read_bytes().splitlines(True)
+                           if not json.loads(line)["module"].startswith("DARCIV"))
+    insist(hashlib.sha256(prior_graph).hexdigest() == earlier["data/theorem-dependencies.jsonl"],
+           "Inherited dependency graph changed")
+    print("All earlier library sources, theorem indexes and dependency records match Part III.")
 
 
 def modules():
@@ -78,19 +95,20 @@ def modules():
         for f in [F/(lib+".lean"), *sorted((F/lib).rglob("*.lean"))]:
             name = ".".join(f.relative_to(F).with_suffix("").parts)
             source = f.read_text(encoding="utf-8")
-            insist(not re.search(r"\b(?:sorry|sorryAx|admit|axiom|native_decide|unsafe|implemented_by)\b",
-                                 source), f"Check proof or dependency in {f}")
+            code = re.sub(r"/-.*?-/|--[^\n]*", " ", source, flags=re.S)
+            insist(not re.search(r"\b(?:sorry|sorryAx|admit|axiom|native_decide|unsafe|partial|implemented_by)\b",
+                                 code), f"Check proof or dependency in {f}")
             sources[name] = set(re.findall(r"^import (DARC[\w.]*)\s*$", source, re.M))
     seen = set()
-    todo = ["DARCIII"]
+    todo = ["DARCIV"]
     while todo:
         name = todo.pop()
         if name not in seen:
             seen.add(name)
             todo.extend(sources[name])
-    insist(len(seen) == 70 and seen == sources.keys(), f"Unreachable library: {seen ^ sources.keys()}")
+    insist(len(seen) == 116 and seen == sources.keys(), f"Unreachable library: {seen ^ sources.keys()}")
     insist(sources["DARCIII.Path"] == {"DARC.Mechanics"}, "Path has an extra import")
-    print(f"All {len(seen)} local modules reachable from DARCIII.")
+    print(f"All {len(seen)} local modules reachable from DARCIV.")
 
 
 def deps():

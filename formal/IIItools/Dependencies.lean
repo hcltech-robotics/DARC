@@ -1,4 +1,4 @@
-import DARCIII
+import DARCIV
 
 /-! Extract local dependencies from elaborated types and bodies. The
 Python verifier projects these edges onto the public theorem inventory. -/
@@ -9,7 +9,7 @@ run_cmd Elab.Command.liftCoreM do
   let originOf (n : Name) : Option Name := do
     let i ← env.getModuleIdxFor? n
     let m ← env.header.moduleNames[i.toNat]?
-    guard (#[`DARC,`DARCOptics,`DARCII,`DARCIII].any (·.isPrefixOf m))
+    guard (#[`DARC,`DARCOptics,`DARCII,`DARCIII,`DARCIV,`DARCIVContinuum].any (·.isPrefixOf m))
     return m
   for (name, info) in env.constants.toList do
     let some origin := originOf name | continue

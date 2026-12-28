@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id);
 const theorems=JSON.parse($('index').textContent);
 const registry=new Map(theorems.map(z=>[z.n,z]));
 const users=new Map(theorems.map(z=>[z.n,[]]));
-const romans=['','I','II','III'];
+const romans=['','I','II','III','IV'];
 theorems.forEach(t=>{ t.u.forEach(u=>users.get(u).push(t.n)); t.search=[t.n,t.m,t.s,t.f].join(' ').toLowerCase(); });
 const escapeText=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const nameWithBreaks=n=>escapeText(n).replaceAll('.', '.<wbr>').replaceAll('_','_<wbr>');

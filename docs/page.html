@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DARC | Deformation–Appearance Reciprocity and Consistency">
-  <meta property="og:description" content="Deformation, specular reflection and the limits of geometric inference. A worked example and the Lean proofs for DARC I–III.">
+  <meta property="og:description" content="Deformation, specular reflection and the limits of geometric inference. Worked examples and the Lean proofs for DARC I–IV.">
   <meta property="og:url" content="https://hcltech-robotics.github.io/DARC/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
@@ -75,12 +75,14 @@
           <p>Suppose the bright spot was all you could see. You might think the cable hadn’t moved. Even if you saw the spot move, how would you know whether the cable had bent or someone had moved the lamp?</p>
           <p>Now draw a small arrow on a sheet. Turn the sheet halfway round. The arrow points the other way. Suppose all we can measure is the shape of a small patch and the spread of the light it reflects. In our example both readings stay the same, so we cannot tell which way the arrow points.</p>
           <p>Now imagine that this little region started out squeezed to half its usual width and half its usual height. Pull it to twice its present width. However you turn it first, one of the two squeezes has been undone. For the material in the <a href="#energy">table in Part III</a>, half the stored energy is left. We know that even if we cannot tell which way the arrow points.</p>
+          <p>Sometimes the answer does depend on the turn. Then it matters where we put the camera. In Part IV you can try two positions. Each leaves two possible turns, but only one tells you whether the sheet is below the energy limit.</p>
         </div>
         <div id="account" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
           <p>A robot stretches a compressed sheet to twice its current width, leaving its height unchanged. Its job is to reduce the stored elastic energy by at least half. To check whether it succeeded, must we track where each point on the sheet went?</p>
           <p>In this example the optical readings tell us how much the sheet stretched, but leave open how far it turned before the pull. Suppose the sheet was initially compressed to half its relaxed width and half its relaxed height. For <a href="#poisson">zero Poisson’s ratio</a>, every possible turn in the model leaves exactly half the starting energy. We can certify that the robot met the target without recovering the turn.</p>
           <p>Now suppose only the width was halved. A straight pull undoes the compression. Turn the sheet through a right angle first and the pull stretches a previously relaxed direction. For the same material the energy rises to seventeen times its initial value. The optical readings are the same. To decide whether the robot succeeded, we now need evidence that distinguishes these outcomes. As the <a href="#koi">two koi in Part III</a> illustrate, even continuous readings can leave this question open.</p>
           <p>This is an instance of <a href="#fidelity">task-dependent fidelity</a>. Tracking a particular material point and checking an energy limit can require different evidence. Even perfect tracking would leave us with the question of how far the sheet was from its relaxed state at the outset.</p>
+          <p>We can use this distinction to choose the next measurement. For one family of sheets, a single side view always settles the energy test. Any single view leaves at least one pair of possible motions indistinguishable.</p>
         </div>
         <div id="abstract" role="tabpanel" aria-labelledby="tab-math" tabindex="0" hidden>
           <p>When is the transformation of a body’s specular light field equivariant with respect to its mechanical deformation?</p>
@@ -88,16 +90,23 @@
           <p>Restrict to $M\in\mathrm{GL}^+(2)$. Make the initial footprint circular and consider $U=C^{-1/2}KC^{-1/2}$. Once the determinant tests pass, a positive eigenvalue gap of $U$ leaves exactly $M$ and $-M$. A zero gap is equivalent to $K=\lambda C$ for $\lambda>0$ and leaves a one-parameter family of rotations in the normalised coordinates. With three ordered, registered views and absolutely calibrated single scattering, conserved integrated attenuation and positive normal stretch without shear, a compatible record determines the signed map [[Signed.signed_observability|exactly when]] the initial tangent–normal covariance vector is nonzero. A zero vector leaves the original ambiguity intact.</p>
           <p>Fix the initial deformation $A$ from rest. For the membrane law $W(F)=\lVert F^\top F-I\rVert_F^2$, the attainable values of $W(MA)$ form a [[Evidence.raw_costs_iff|closed interval]]. Its upper endpoint gives a sharp test of an energy bound over all explanations. The weighted sum of upper endpoints remains sharp for independent patch choices, non-negative weights and fixed remaining terms. For a [[Proposal.check_iff|specified trial]] we also check the fitted maps, every optical sample, swept clearances, local area and sufficient decrease of the full objective.</p>
           <p>For the <a href="#poisson">isotropic plate law</a> the [[Evidence.poisson_costs_iff|energy interval]] depends on Poisson’s ratio. The criterion for a unique energy is unchanged.</p>
+          <p>For a fixed patch with known reference covariance and nonzero tangent–normal covariance, consider any set of permitted calibrated orthographic detectors. Given the front footprint, [[Continuum.two_iff|at most two further exact records]] suffice for every task determined by the complete set, even for a continuum of admissible maps. This bound need not extend to observations with error.</p>
           <p>This is a statement about the calibrated forms. Predicting the light reaching a camera still requires the illumination and viewing geometry.</p>
         </div>
         <h3 id="strategy">Proof strategy</h3>
-        <ol class="questions" aria-label="The three parts of DARC">
+        <ol class="questions" aria-label="The four parts of DARC">
           <li><a href="#consistency">Is it the right kind of problem?</a><span>Compare three determinants before and after the movement, one for each calibrated form and one for their sum. The first two test whether each measurement agrees with the change in area. The sum tests whether they agree with one another. Under the assumptions of Part I, the three tests together decide whether a common deformation exists.</span></li>
           <li><a href="#strain">Do you have the right kind of evidence?</a><span>Change coordinates so the initial footprint is a circle. If the other form still has a long and a short axis, two maps remain, half a turn apart. If it too is circular, every angle is possible. In either case a compatible, nonzero direction recovered from correctly labelled tilted views fixes the map.</span></li>
           <li><a href="#energy">Do you have the right kind of tool to draw a conclusion from it?</a><span>Fix the initial deformation from rest and the membrane law. The two half-turn alternatives give the same stretches. For a continuous family, the product of the squared stretches is fixed and their sum ranges over a known interval. The energy is a quadratic in that sum. We can therefore find its least and greatest values without recovering the angle.</span></li>
+          <li><a href="#next-view">Which view would settle the question?</a><span>If two deformations give different answers, look for a view in which their predicted footprints differ. In the example below, one carefully chosen side view settles the energy test. Recovering the motion in every case takes two.</span></li>
         </ol>
         <p class="interval-test">Suppose the final energy must be <strong>at most</strong> a stated limit. If the greatest possible value is within the limit, every explanation passes. If the least exceeds it, all fail. Otherwise the evidence allows both outcomes. A proposed movement still requires separate checks on clearances and local area along the path.</p>
-        <div class="reading-links"><a href="#ambiguity">Camera experiments</a><a href="#braid">Rope and knot</a><a href="#copper">Copper sheet</a><a href="#koi">Koi</a><a href="#inputs">Measurement and calibration</a><a href="#prior-work">Prior work</a><a href="#verification">Verification</a><a href="#citation">Citation</a></div>
+        <div class="reading-links" role="navigation" aria-label="Contents">
+          <a href="#consistency" aria-label="Part I. A common deformation">Part I</a>
+          <a href="#strain" aria-label="Part II. Recovering the deformation">Part II</a>
+          <a href="#energy" aria-label="Part III. Elastic energy and optimisation">Part III</a>
+          <a href="#next-view" aria-label="Part IV. Choosing the next view">Part IV</a>
+        </div>
       </div>
     </section>
     <section id="consistency">
@@ -382,6 +391,34 @@
         </details>
       </div>
     </section>
+    <section id="next-view" class="tinted">
+      <div class="prose">
+        <h2>IV. Choosing the next view</h2>
+        <p>Suppose the possible energies lie on both sides of the permitted limit. Where should we put the camera? A single view can settle a pass or fail test while leaving several motions indistinguishable. It has to separate only those pairs that give <em>different answers</em>.</p>
+        <p>Return to the sheet compressed to half its width. The front measurements allow every angle of turn before the pull. At a side orientation of 60°, the example allows turns of about 20° and 295°. One passes the energy test and the other fails. At 135°, the two possible turns are 20° and 160°. Both pass, with exactly the same energy.</p>
+        <p>Compare <strong>Opposite answers</strong> with <strong>Same energy</strong>. These settings describe the same sheet in the same state. Only the side camera moves. Each point on the circle represents a possible turn of the sheet.</p>
+      </div>
+@@SIGHT@@
+      <div class="prose">
+        <p>In this family, [[Continuum.Optima.costs|one well-chosen side view]] gives the energy for <em>every</em> turn. No single view identifies the signed motion for every turn. Two independent side views do.</p>
+        <details>
+          <summary>Why the 135° orientation works</summary>
+          <p>In the coordinates of Part II take $C=K=I$, $D=L=\operatorname{diag}(4,1)$, $b=(3/20,3/10)^\top$ and $v=1$. The possible tangent maps are $M_\theta=\operatorname{diag}(2,1)R_\theta$. For $A=\operatorname{diag}(1/2,1)$ the membrane law of Part III gives</p>
+          <div class="equations">\begin{equation*}W(M_\theta A)=(1+\tfrac94\sin^2\theta)^2-1.\end{equation*}</div>
+          <p>The purple line on the ellipse marks the tangent axis of the side detector. Its angle is $\varphi$. The other axis is the material normal. The camera looks perpendicular to that plane. With positive normal stretch $s$ the measured normal variance is $t=s^2$. The measured cross term $z$ satisfies</p>
+          <div class="equations">\begin{equation*}\frac{z}{\sqrt{t}}=a\cos\theta+d\sin\theta,\end{equation*}</div>
+          <p>where $a=0.30(\cos\varphi+\sin\varphi)$ and $d=-0.60\cos\varphi+0.15\sin\varphi$. This equation gives the straight line across the circle of possible turns. At $\varphi=135^\circ$, $a=0$, so $W=(1+8z^2/t)^2-1$. The energy depends only on the two measured entries. The orientation comes from this reference covariance and energy law.</p>
+          <p>The controls generate the measurements. The diagram solves for the possible turns from those measurements alone, using floating-point arithmetic and rounded labels.</p>
+        </details>
+        <h3>Choosing from the available views</h3>
+        <p>Keep the patch fixed and registered throughout. Assume the reference covariance is known, $b\ne 0$, and the normal stretches positively without transverse shear. Each extra record uses four calibrated opacity samples of the same Gaussian to recover one orthographic footprint. The front footprint is already known. We count additional records, irrespective of how many cameras take them.</p>
+        <p>Order the available cameras by preference. [[Continuum.scan_spec|Take the first]] with a line of sight distinct from the front, then the first with a line distinct from both. Opposite directions along the same line count once. Stop sooner if all remaining explanations agree on the answer. If none fit, the readings are inconsistent.</p>
+        <p>The reason is geometric. [[Continuum.Geometry.three_scans|Three distinct viewing lines]] determine the spatial covariance. If fewer lines are available, the other views repeat information. Even for infinitely many candidates and permitted views, [[Continuum.Protocol.exact_strategy_iff|at most two further exact views]] retain every answer the full set could give.</p>
+        <h3>Measurement error</h3>
+        <p>Suppose every entry of a decoded footprint can be wrong by up to $\varepsilon$ in either direction. To distinguish two motions with opposing answers with certainty, some available view must predict a difference [[Continuum.policy_iff|strictly greater than $2\varepsilon$]] in at least one entry, using that view’s error bound. At equality a midpoint reading fits both.</p>
+        <p>If every view has a positive error allowance and all turns are possible, [[Continuum.Boundary.cannot_stop|no rule can guarantee a correct answer in finitely many steps]] for every turn at the threshold $W\le 4$. This holds even with access to increasingly precise views. A margin changes the problem. For example, fix $s=1$ and assume in advance that $W\le 3$ or $W\ge 5$. At 135°, with an error of at most 0.03 in $z$, [[Continuum.Guard.promised|the test $|z_{\mathrm{measured}}|\le 0.39$]] correctly decides $W\le 4$. Without the assumed margin the test may need to abstain.</p>
+      </div>
+    </section>
     <section id="prior-work" aria-labelledby="prior-title">
       <div class="prose">
         <h2 id="prior-title">Prior work</h2>
@@ -402,7 +439,7 @@
     <section id="verification" class="tinted">
       <div class="prose">
         <h2>Verification</h2>
-        <p>The <a href="#proofs" data-show="proofs" aria-haspopup="dialog">Lean development</a> covers all three parts. It comprises @@COUNT@@ indexed theorems. The proofs assume exact real arithmetic and the measurement and material models set out above.</p>
+        <p>The <a href="#proofs" data-show="proofs" aria-haspopup="dialog">Lean development</a> covers all four parts. It comprises @@COUNT@@ indexed theorems. The proofs assume exact real arithmetic and the measurement and material models set out above.</p>
         <p>With Lean 4.24.0, Lake, Bash, Git, GNU Coreutils and Python 3.10 or later, run the following command from the root of the combined source archive.</p>
         <pre><code>bash verify.sh --fetch</code></pre>
         <p>Omit <code>--fetch</code> if the pinned dependencies are already available. The verifier checks the source manifests, rebuilds the libraries, reruns the numerical examples, audits the axioms and replays the local declarations in the Lean kernel.</p>
@@ -445,7 +482,7 @@
       <div id="finder">
         <h2>Theorem index</h2>
         <div class="searchline">
-          <label>Part<select id="part"><option value="0">All parts</option><option value="1">I. Equivariance</option><option value="2">II. Identifiability</option><option value="3">III. Optimisation</option></select></label>
+          <label>Part<select id="part"><option value="0">All parts</option><option value="1">I. Equivariance</option><option value="2">II. Identifiability</option><option value="3">III. Optimisation</option><option value="4">IV. Camera selection</option></select></label>
           <label>Search by name, module or statement<input id="search" placeholder="e.g. raw_costs_iff" type="search" autocomplete="off"></label>
         </div>
         <p id="matches" role="status"></p><div id="statement-list"></div>
@@ -466,5 +503,6 @@
   <script>@@ROPE-JS@@</script>
   <script type="application/octet-stream" id="panda-data">@@PANDA-DATA@@</script>
   <script>@@COPPER-JS@@</script>
+  <script>@@SIGHT-JS@@</script>
 </body>
 </html>

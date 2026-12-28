@@ -593,3 +593,379 @@
 {"theorem": "DARC.transport_psd", "module": "DARC", "uses": []}
 {"theorem": "DARC.triad_det", "module": "DARC.Shell", "uses": []}
 {"theorem": "DARC.triad_move", "module": "DARC.Shell", "uses": []}
+{"theorem": "DARCIV.Acquisition.calibrated", "module": "DARCIV.Initial", "uses": ["DARC.Optics.Signed.front_pd", "DARC.Optics.area_of_peaks", "DARC.Optics.height_from_signals", "DARC.Optics.precision_change", "DARC.Optics.precision_eq", "DARC.Optics.roughness_pd", "DARC.Optics.spatial_eq", "DARC.Optics.spread_pd", "DARC.Optics.update_eq", "DARCIV.Acquisition.recorded"]}
+{"theorem": "DARCIV.Acquisition.energy_correct", "module": "DARCIV.Controller", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARCIV.Acquisition.lift_correct", "DARCIV.Acquisition.process_valid", "DARCIV.Front.budget_allowed", "DARCIV.Front.budget_correct", "DARCIV.Side.plan_correct", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Acquisition.exposed", "module": "DARCIV.Initial", "uses": ["DARC.Optics.Signed.local_world", "DARC.Optics.Signed.sample_ideal", "DARC.Optics.carry_pd"]}
+{"theorem": "DARCIV.Acquisition.known_correct", "module": "DARCIV.Controller", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_advance", "DARCIV.Acquisition.process_valid", "DARCIV.Record.depth_known", "DARCIV.capture_tilt"]}
+{"theorem": "DARCIV.Acquisition.lift_correct", "module": "DARCIV.Controller", "uses": []}
+{"theorem": "DARCIV.Acquisition.motion_correct", "module": "DARCIV.Controller", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Acquisition.process_valid", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Front.identify_allowed", "DARCIV.Front.identify_correct", "DARCIV.Front.twoRounds_correct", "DARCIV.Front.two_allowed", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Acquisition.process_valid", "module": "DARCIV.Initial", "uses": ["DARCIV.Acquisition.calibrated", "DARCIV.Acquisition.support", "DARCIV.Acquisition.valid"]}
+{"theorem": "DARCIV.Acquisition.raw_iff", "module": "DARCIV.Initial", "uses": ["DARCIV.Acquisition.calibrated", "DARCIV.Acquisition.recorded", "DARCIV.Acquisition.same_angle", "DARCIV.Acquisition.support"]}
+{"theorem": "DARCIV.Acquisition.recorded", "module": "DARCIV.Initial", "uses": ["DARC.Optics.Signed.front_advance", "DARCIV.Acquisition.exposed", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Acquisition.same_angle", "module": "DARCIV.Initial", "uses": ["DARC.Optics.precision_change", "DARC.Optics.roughness_pd"]}
+{"theorem": "DARCIV.Acquisition.sign_iff", "module": "DARCIV.Initial", "uses": ["DARC.Optics.Signed.front_pd", "DARC.Optics.singular_iff", "DARCIV.Acquisition.raw_iff", "DARCIV.Acquisition.valid", "DARCIV.Sharp.signed_one_iff"]}
+{"theorem": "DARCIV.Acquisition.support", "module": "DARCIV.Initial", "uses": []}
+{"theorem": "DARCIV.Acquisition.threshold_iff", "module": "DARCIV.Initial", "uses": ["DARCIV.Acquisition.calibrated", "DARCIV.Acquisition.raw_iff", "DARCIV.Acquisition.valid", "DARCIV.Side.need_iff", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Acquisition.valid", "module": "DARCIV.Initial", "uses": ["DARC.Optics.Signed.front_pd", "DARCIV.Acquisition.support", "DARCIV.Front.supported_iff"]}
+{"theorem": "DARCIV.Axis.R_det", "module": "DARCIV.Axis", "uses": []}
+{"theorem": "DARCIV.Axis.best", "module": "DARCIV.Axis", "uses": ["DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Axis.bounded", "module": "DARCIV.Axis", "uses": ["DARCIV.len_sq"]}
+{"theorem": "DARCIV.Axis.change_frame", "module": "DARCIV.Axis", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal"]}
+{"theorem": "DARCIV.Axis.channel", "module": "DARCIV.Axis", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal"]}
+{"theorem": "DARCIV.Axis.measured", "module": "DARCIV.Axis", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.Signed.tilted_entries", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.channel", "DARCIV.Axis.orthogonal", "DARCIV.Axis.spatial"]}
+{"theorem": "DARCIV.Axis.optimal_separation", "module": "DARCIV.Axis", "uses": ["DARCIV.Axis.best", "DARCIV.Axis.bounded", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Axis.orthogonal", "module": "DARCIV.Axis", "uses": []}
+{"theorem": "DARCIV.Axis.raw_measured", "module": "DARCIV.Axis", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.oblique_footprint", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.change_frame", "DARCIV.Axis.measured", "DARCIV.Axis.orthogonal", "DARCIV.Detector.exact"]}
+{"theorem": "DARCIV.Axis.spatial", "module": "DARCIV.Axis", "uses": ["DARC.Optics.Signed.front_advance", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal"]}
+{"theorem": "DARCIV.Axis.transported", "module": "DARCIV.Axis", "uses": ["DARC.Optics.Signed.mixed_advance", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.measured", "DARCIV.Axis.orthogonal", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Axis.uniform_iff", "module": "DARCIV.Azimuth", "uses": ["DARC.Optics.Signed.normal_positive", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Axis.view"]}
+{"theorem": "DARCIV.Axis.view", "module": "DARCIV.Azimuth", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.Signed.advance_pd", "DARC.Optics.Signed.front_advance", "DARC.Optics.Signed.mixed_advance", "DARC.Optics.Signed.normal_advance", "DARC.Optics.Signed.symmetric_entry", "DARC.Optics.Signed.tilted_entries", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.channel", "DARCIV.Axis.orthogonal", "DARCIV.Axis.spatial"]}
+{"theorem": "DARCIV.Blind.all_queries", "module": "DARCIV.Blind", "uses": ["DARC.Optics.normal_pos", "DARC.Optics.roughness_pd", "DARCIV.Blind.histories_equal", "DARCIV.Blind.paths_regular"]}
+{"theorem": "DARCIV.Blind.changes", "module": "DARCIV.Limits", "uses": ["DARCIV.Blind.common_start", "DARCIV.Blind.endpoint_costs", "DARCIV.Blind.initial_cost"]}
+{"theorem": "DARCIV.Blind.common_start", "module": "DARCIV.Blind", "uses": []}
+{"theorem": "DARCIV.Blind.continuous_paths", "module": "DARCIV.Blind", "uses": []}
+{"theorem": "DARCIV.Blind.endpoint_costs", "module": "DARCIV.Blind", "uses": []}
+{"theorem": "DARCIV.Blind.histories_equal", "module": "DARCIV.Blind", "uses": ["DARC.Optics.spread_compose", "DARCIV.Blind.indistinct", "DARCIV.Blind.paths_regular", "DARCIV.Blind.spin_round"]}
+{"theorem": "DARCIV.Blind.indistinct", "module": "DARCIV.Blind", "uses": ["DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARC.Optics.roughness_pd", "DARCIV.Blind.slope_identity"]}
+{"theorem": "DARCIV.Blind.initial_cost", "module": "DARCIV.Limits", "uses": ["DARCIV.Blind.common_start"]}
+{"theorem": "DARCIV.Blind.no_threshold_rule", "module": "DARCIV.Blind", "uses": ["DARCIV.Blind.endpoint_costs", "DARCIV.Blind.histories_equal"]}
+{"theorem": "DARCIV.Blind.paths_regular", "module": "DARCIV.Blind", "uses": ["DARCIV.Blind.spin_det"]}
+{"theorem": "DARCIV.Blind.reference_valid", "module": "DARCIV.Blind", "uses": ["DARC.Optics.block_pd", "DARC.Optics.face_view"]}
+{"theorem": "DARCIV.Blind.slope_identity", "module": "DARCIV.Blind", "uses": ["DARC.Optics.precision_change"]}
+{"theorem": "DARCIV.Blind.spin_det", "module": "DARCIV.Blind", "uses": []}
+{"theorem": "DARCIV.Blind.spin_round", "module": "DARCIV.Blind", "uses": []}
+{"theorem": "DARCIV.Continuum.Boundary.all_separated", "module": "DARCIVContinuum.Boundary", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Boundary.eligible", "DARCIV.Continuum.Boundary.plate_energy", "DARCIV.Continuum.Boundary.side_prediction", "DARCIV.Menu.zero_iff", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Boundary.cannot_stop", "module": "DARCIVContinuum.Boundary", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Boundary.energy_arc", "DARCIV.Continuum.Boundary.family_continuous", "DARCIV.Continuum.connected_obstruction"]}
+{"theorem": "DARCIV.Continuum.Boundary.eligible", "module": "DARCIVContinuum.Boundary", "uses": ["DARCIV.Example.all_angles"]}
+{"theorem": "DARCIV.Continuum.Boundary.energy_arc", "module": "DARCIVContinuum.Boundary", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Example.curve"]}
+{"theorem": "DARCIV.Continuum.Boundary.family_continuous", "module": "DARCIVContinuum.Boundary", "uses": ["DARCIV.Continuum.trial_continuous"]}
+{"theorem": "DARCIV.Continuum.Boundary.plate_energy", "module": "DARCIVContinuum.Boundary", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Example.diagonal_energy", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Boundary.side_prediction", "module": "DARCIVContinuum.Boundary", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Boundary.table_only", "module": "DARCIVContinuum.Boundary", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Boundary.all_separated", "DARCIV.Continuum.Boundary.cannot_stop", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Geometry.delta_zero", "module": "DARCIVContinuum.Projection", "uses": ["DARC.Optics.Signed.reassemble"]}
+{"theorem": "DARCIV.Continuum.Geometry.distinct_front", "module": "DARCIVContinuum.Projection", "uses": ["DARCIV.Continuum.Geometry.kernel_iff"]}
+{"theorem": "DARCIV.Continuum.Geometry.distinct_lines", "module": "DARCIVContinuum.Projection", "uses": ["DARCIV.Continuum.Geometry.kernel_iff"]}
+{"theorem": "DARCIV.Continuum.Geometry.dyad_iff", "module": "DARCIVContinuum.Projection", "uses": []}
+{"theorem": "DARCIV.Continuum.Geometry.entry", "module": "DARCIVContinuum.Projection", "uses": []}
+{"theorem": "DARCIV.Continuum.Geometry.footprint_iff", "module": "DARCIVContinuum.Projection", "uses": ["DARC.Optics.Signed.reassemble", "DARCIV.Continuum.Geometry.dyad_iff", "DARCIV.Continuum.Geometry.entry"]}
+{"theorem": "DARCIV.Continuum.Geometry.kernel_iff", "module": "DARCIVContinuum.Projection", "uses": ["DARCIV.Continuum.Geometry.shadow_smul"]}
+{"theorem": "DARCIV.Continuum.Geometry.line_rule", "module": "DARCIVContinuum.Projection", "uses": ["DARCIV.Continuum.Geometry.kernel_iff", "DARCIV.Continuum.Geometry.shadow_smul"]}
+{"theorem": "DARCIV.Continuum.Geometry.rays_to_view", "module": "DARCIVContinuum.Projection", "uses": ["DARCIV.Detector.exact"]}
+{"theorem": "DARCIV.Continuum.Geometry.relative_view", "module": "DARCIVContinuum.Projection", "uses": []}
+{"theorem": "DARCIV.Continuum.Geometry.remaining_line", "module": "DARCIVContinuum.Projection", "uses": ["DARCIV.Continuum.Geometry.delta_zero", "DARCIV.Continuum.Geometry.footprint_iff", "DARCIV.Continuum.Geometry.line_rule"]}
+{"theorem": "DARCIV.Continuum.Geometry.shadow_smul", "module": "DARCIVContinuum.Projection", "uses": []}
+{"theorem": "DARCIV.Continuum.Geometry.three_scans", "module": "DARCIVContinuum.Projection", "uses": ["DARCIV.Continuum.Geometry.rays_to_view", "DARCIV.Continuum.Geometry.three_views"]}
+{"theorem": "DARCIV.Continuum.Geometry.three_views", "module": "DARCIVContinuum.Projection", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.Signed.world_local", "DARCIV.Continuum.Geometry.relative_view", "DARCIV.Continuum.Geometry.two_planes"]}
+{"theorem": "DARCIV.Continuum.Geometry.two_planes", "module": "DARCIVContinuum.Projection", "uses": ["DARCIV.Continuum.Geometry.remaining_line"]}
+{"theorem": "DARCIV.Continuum.Guard.bracket", "module": "DARCIVContinuum.Guard", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Guard.calibrated", "DARCIV.Continuum.Guard.increasing", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Guard.calibrated", "module": "DARCIVContinuum.Guard", "uses": ["DARC.Optics.Signed.normal_advance", "DARCIV.Blind.reference_valid", "DARCIV.Continuum.Boundary.plate_energy", "DARCIV.Side.entries", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Guard.increasing", "module": "DARCIVContinuum.Guard", "uses": []}
+{"theorem": "DARCIV.Continuum.Guard.one_setting", "module": "DARCIVContinuum.Guard", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Boundary.side_prediction", "DARCIV.Continuum.Guard.promised", "DARCIV.Continuum.singleton", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Guard.promised", "module": "DARCIVContinuum.Guard", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Guard.calibrated", "DARCIV.Continuum.Guard.increasing", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Guard.safe", "module": "DARCIVContinuum.Guard", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Guard.bracket", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Guard.zero_impossible", "module": "DARCIVContinuum.Guard", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Boundary.eligible", "DARCIV.Continuum.Boundary.energy_arc", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Optima.costs", "module": "DARCIVContinuum.Optima", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Optima.energy_not_zero", "DARCIV.Continuum.Optima.energy_one", "DARCIV.Continuum.Optima.motion_not_one", "DARCIV.Continuum.Optima.motion_two", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Optima.energy_not_zero", "module": "DARCIVContinuum.Optima", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Guard.zero_impossible", "DARCIV.Continuum.zero_iff", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Optima.energy_one", "module": "DARCIVContinuum.Optima", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Boundary.plate_energy", "DARCIV.Continuum.Optima.prediction", "DARCIV.Continuum.exact_margin", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Optima.motion_not_one", "module": "DARCIVContinuum.Optima", "uses": ["DARCIV.Continuum.Optima.prediction", "DARCIV.Continuum.exact_margin", "DARCIV.Example.initial", "DARCIV.Example.proportional", "DARCIV.Example.valid", "DARCIV.Sharp.every_detector", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Optima.motion_two", "module": "DARCIVContinuum.Optima", "uses": ["DARCIV.Continuum.Optima.right_angles", "DARCIV.Continuum.pair_covers", "DARCIV.Continuum.support_same", "DARCIV.Example.initial", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Optima.prediction", "module": "DARCIVContinuum.Optima", "uses": ["DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Optima.right_angles", "module": "DARCIVContinuum.Optima", "uses": ["DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Precision.away_stable", "module": "DARCIVContinuum.Precision", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Precision.readout_cont", "DARCIV.Continuum.Precision.readout_eq", "DARCIV.Menu.gap_iff", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Precision.finite_at_each_input", "module": "DARCIVContinuum.Precision", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Boundary.side_prediction", "DARCIV.Continuum.Precision.away_stable", "DARCIV.Continuum.Refinement.refine_iff", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Precision.no_finite_menu", "module": "DARCIVContinuum.Precision", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Boundary.eligible", "DARCIV.Continuum.Boundary.energy_arc", "DARCIV.Continuum.collapse_iff", "DARCIV.Continuum.front_free", "DARCIV.Continuum.support_same", "DARCIV.Example.initial", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Precision.pointwise_only", "module": "DARCIVContinuum.Precision", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Precision.finite_at_each_input", "DARCIV.Continuum.Precision.no_finite_menu", "DARCIV.Continuum.Protocol.finite_strategy_iff", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Precision.readout_cont", "module": "DARCIVContinuum.Precision", "uses": ["DARC.Optics.Signed.normal_advance", "DARCIV.Side.entries", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Precision.readout_eq", "module": "DARCIVContinuum.Precision", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Continuum.Boundary.plate_energy", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Continuum.Protocol.centre_fits", "module": "DARCIVContinuum.Protocol", "uses": []}
+{"theorem": "DARCIV.Continuum.Protocol.certifies", "module": "DARCIVContinuum.Enumeration", "uses": ["DARCIV.Continuum.Protocol.centre_fits", "DARCIV.Continuum.Protocol.transcript", "DARCIV.Continuum.Protocol.unique"]}
+{"theorem": "DARCIV.Continuum.Protocol.enumerate_iff", "module": "DARCIVContinuum.Enumeration", "uses": ["DARCIV.Continuum.Protocol.certifies", "DARCIV.Continuum.Protocol.includes", "DARCIV.Continuum.Protocol.run_prefix"]}
+{"theorem": "DARCIV.Continuum.Protocol.exact_strategy_iff", "module": "DARCIVContinuum.Protocol", "uses": ["DARCIV.Continuum.Protocol.from_basis", "DARCIV.Continuum.Protocol.separates", "DARCIV.Continuum.policy_iff", "DARCIV.Continuum.two_iff"]}
+{"theorem": "DARCIV.Continuum.Protocol.finite_strategy_iff", "module": "DARCIVContinuum.Protocol", "uses": ["DARCIV.Continuum.Protocol.from_basis", "DARCIV.Continuum.Protocol.separates"]}
+{"theorem": "DARCIV.Continuum.Protocol.finite_witness", "module": "DARCIVContinuum.Protocol", "uses": ["DARCIV.Continuum.Protocol.centre_fits", "DARCIV.Continuum.Protocol.transcript", "DARCIV.Continuum.Protocol.unique"]}
+{"theorem": "DARCIV.Continuum.Protocol.from_basis", "module": "DARCIVContinuum.Protocol", "uses": ["DARCIV.Continuum.Protocol.sweep_result", "DARCIV.Continuum.table_correct"]}
+{"theorem": "DARCIV.Continuum.Protocol.includes", "module": "DARCIVContinuum.Enumeration", "uses": []}
+{"theorem": "DARCIV.Continuum.Protocol.run_prefix", "module": "DARCIVContinuum.Enumeration", "uses": ["DARCIV.Continuum.report_of_consensus"]}
+{"theorem": "DARCIV.Continuum.Protocol.separates", "module": "DARCIVContinuum.Protocol", "uses": ["DARCIV.Continuum.Protocol.unique", "DARCIV.Menu.shared"]}
+{"theorem": "DARCIV.Continuum.Protocol.sweep_result", "module": "DARCIVContinuum.Protocol", "uses": []}
+{"theorem": "DARCIV.Continuum.Protocol.transcript", "module": "DARCIVContinuum.Protocol", "uses": []}
+{"theorem": "DARCIV.Continuum.Protocol.unique", "module": "DARCIVContinuum.Protocol", "uses": []}
+{"theorem": "DARCIV.Continuum.Refinement.floor_for_list", "module": "DARCIVContinuum.Refinement", "uses": []}
+{"theorem": "DARCIV.Continuum.Refinement.refine_iff", "module": "DARCIVContinuum.Refinement", "uses": ["DARCIV.Continuum.Protocol.enumerate_iff", "DARCIV.Continuum.Refinement.stable_of_attainable", "DARCIV.Menu.triangle"]}
+{"theorem": "DARCIV.Continuum.Refinement.stable_of_attainable", "module": "DARCIVContinuum.Refinement", "uses": ["DARCIV.Continuum.Protocol.finite_witness", "DARCIV.Continuum.Refinement.floor_for_list", "DARCIV.Menu.gap_iff"]}
+{"theorem": "DARCIV.Continuum.Sensor.actual_pool", "module": "DARCIVContinuum.Instrument", "uses": ["DARCIV.Acquisition.calibrated", "DARCIV.Acquisition.raw_iff"]}
+{"theorem": "DARCIV.Continuum.Sensor.from_snapshots", "module": "DARCIVContinuum.Instrument", "uses": ["DARCIV.Acquisition.process_valid", "DARCIV.Continuum.Sensor.actual_pool", "DARCIV.Continuum.Sensor.read_correct", "DARCIV.Continuum.Sensor.schedule_iff", "DARCIV.Continuum.design_spec"]}
+{"theorem": "DARCIV.Continuum.Sensor.read_correct", "module": "DARCIVContinuum.Instrument", "uses": ["DARC.Optics.carry_pd", "DARCIV.Continuum.design_spec", "DARCIV.Continuum.run_correct", "DARCIV.Detector.exact", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Continuum.Sensor.read_local", "module": "DARCIVContinuum.Instrument", "uses": ["DARCIV.Continuum.local_read"]}
+{"theorem": "DARCIV.Continuum.Sensor.schedule_iff", "module": "DARCIVContinuum.Instrument", "uses": ["DARCIV.Continuum.available_iff", "DARCIV.Continuum.support_same"]}
+{"theorem": "DARCIV.Continuum.available_iff", "module": "DARCIVContinuum.Instrument", "uses": ["DARCIV.Continuum.design_spec", "DARCIV.Continuum.mono", "DARCIV.Continuum.policy_iff", "DARCIV.Continuum.two_iff"]}
+{"theorem": "DARCIV.Continuum.basis_covers", "module": "DARCIVContinuum.Separation", "uses": ["DARCIV.Continuum.mono"]}
+{"theorem": "DARCIV.Continuum.basis_iff", "module": "DARCIVContinuum.Adaptive", "uses": ["DARCIV.Continuum.finite_menu_iff"]}
+{"theorem": "DARCIV.Continuum.collapse_iff", "module": "DARCIVContinuum.Collapse", "uses": ["DARCIV.Continuum.Protocol.from_basis", "DARCIV.Continuum.Protocol.separates", "DARCIV.Continuum.near_zero", "DARCIV.Continuum.stretch_invariant", "DARCIV.Continuum.zero_iff"]}
+{"theorem": "DARCIV.Continuum.common_reading", "module": "DARCIVContinuum.Separation", "uses": ["DARCIV.Menu.Rig.no_joint_fit"]}
+{"theorem": "DARCIV.Continuum.compact_conflicts", "module": "DARCIVContinuum.Compact", "uses": ["DARCIV.Continuum.separation_closed"]}
+{"theorem": "DARCIV.Continuum.compact_finite_iff", "module": "DARCIVContinuum.Noise", "uses": ["DARCIV.Continuum.Protocol.from_basis", "DARCIV.Continuum.compact_conflicts", "DARCIV.Continuum.compact_iff", "DARCIV.Continuum.compact_noisy_iff"]}
+{"theorem": "DARCIV.Continuum.compact_iff", "module": "DARCIVContinuum.Compact", "uses": ["DARCIV.Continuum.basis_covers", "DARCIV.Continuum.cover_iff_open", "DARCIV.Continuum.region_open"]}
+{"theorem": "DARCIV.Continuum.compact_noisy_iff", "module": "DARCIVContinuum.Noise", "uses": ["DARCIV.Continuum.Protocol.from_basis", "DARCIV.Continuum.Protocol.separates", "DARCIV.Continuum.compact_conflicts", "DARCIV.Continuum.compact_iff", "DARCIV.Continuum.local_constancy"]}
+{"theorem": "DARCIV.Continuum.compact_run", "module": "DARCIVContinuum.Compact", "uses": ["DARCIV.Continuum.compact_iff", "DARCIV.Continuum.finite_menu_iff"]}
+{"theorem": "DARCIV.Continuum.connected_obstruction", "module": "DARCIVContinuum.Noise", "uses": ["DARCIV.Continuum.local_constancy"]}
+{"theorem": "DARCIV.Continuum.cover_iff_open", "module": "DARCIVContinuum.Compact", "uses": ["DARCIV.Continuum.viewed"]}
+{"theorem": "DARCIV.Continuum.design_minimal", "module": "DARCIVContinuum.Instrument", "uses": ["DARCIV.Continuum.design_spec", "DARCIV.Continuum.zero_iff"]}
+{"theorem": "DARCIV.Continuum.design_spec", "module": "DARCIVContinuum.Instrument", "uses": []}
+{"theorem": "DARCIV.Continuum.exact_margin", "module": "DARCIVContinuum.Separation", "uses": ["DARCIV.Menu.zero_iff"]}
+{"theorem": "DARCIV.Continuum.extend_first", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.exact_margin", "DARCIV.Continuum.informative", "DARCIV.Continuum.missed", "DARCIV.Continuum.pair_covers", "DARCIV.Continuum.second_direction"]}
+{"theorem": "DARCIV.Continuum.finite_menu_iff", "module": "DARCIVContinuum.Adaptive", "uses": ["DARCIV.Continuum.necessary", "DARCIV.Continuum.run_correct"]}
+{"theorem": "DARCIV.Continuum.first_if_possible", "module": "DARCIVContinuum.Adaptive", "uses": ["DARCIV.Continuum.legal"]}
+{"theorem": "DARCIV.Continuum.front_free", "module": "DARCIVContinuum.Collapse", "uses": []}
+{"theorem": "DARCIV.Continuum.full_front_iff", "module": "DARCIVContinuum.Collapse", "uses": ["DARCIV.Continuum.collapse_iff", "DARCIV.Continuum.front_free", "DARCIV.Continuum.support_same"]}
+{"theorem": "DARCIV.Continuum.gap_continuous", "module": "DARCIVContinuum.Compact", "uses": []}
+{"theorem": "DARCIV.Continuum.image_injective", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Reference.inverse_image"]}
+{"theorem": "DARCIV.Continuum.informative", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.Geometry.footprint_iff", "DARCIV.Continuum.viewed", "DARCIV.Menu.zero_iff", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Continuum.legal", "module": "DARCIVContinuum.Adaptive", "uses": ["DARCIV.Menu.pick_correct"]}
+{"theorem": "DARCIV.Continuum.limit_covariance", "module": "DARCIVContinuum.Collapse", "uses": ["DARC.Optics.Signed.front_advance"]}
+{"theorem": "DARCIV.Continuum.local_constancy", "module": "DARCIVContinuum.Noise", "uses": ["DARCIV.Continuum.Protocol.finite_witness", "DARCIV.Continuum.tubes", "DARCIV.Menu.gap_iff", "DARCIV.Menu.zero_iff"]}
+{"theorem": "DARCIV.Continuum.local_read", "module": "DARCIVContinuum.Adaptive", "uses": ["DARCIV.Continuum.legal", "DARCIV.Continuum.run_nil", "DARCIV.Menu.Rig.drop_iff"]}
+{"theorem": "DARCIV.Continuum.measured_continuous", "module": "DARCIVContinuum.Noise", "uses": ["DARCIV.Continuum.projected", "DARCIV.Continuum.viewed"]}
+{"theorem": "DARCIV.Continuum.missed", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.exact_margin"]}
+{"theorem": "DARCIV.Continuum.mono", "module": "DARCIVContinuum.Separation", "uses": []}
+{"theorem": "DARCIV.Continuum.near_zero", "module": "DARCIVContinuum.Collapse", "uses": ["DARCIV.Continuum.limit_covariance", "DARCIV.Continuum.trial_continuous", "DARCIV.Continuum.tubes", "DARCIV.Continuum.viewed", "DARCIV.Menu.zero_iff"]}
+{"theorem": "DARCIV.Continuum.necessary", "module": "DARCIVContinuum.Separation", "uses": ["DARCIV.Menu.shared"]}
+{"theorem": "DARCIV.Continuum.pair_covers", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.exact_margin", "DARCIV.Continuum.two_views_injective"]}
+{"theorem": "DARCIV.Continuum.policy_iff", "module": "DARCIVContinuum.Separation", "uses": ["DARCIV.Continuum.necessary", "DARCIV.Continuum.table_correct"]}
+{"theorem": "DARCIV.Continuum.projected", "module": "DARCIVContinuum.Compact", "uses": []}
+{"theorem": "DARCIV.Continuum.raw_pool_iff", "module": "DARCIVContinuum.Collapse", "uses": ["DARCIV.Acquisition.process_valid", "DARCIV.Continuum.full_front_iff"]}
+{"theorem": "DARCIV.Continuum.region_open", "module": "DARCIVContinuum.Compact", "uses": ["DARCIV.Continuum.gap_continuous", "DARCIV.Continuum.projected"]}
+{"theorem": "DARCIV.Continuum.report_of_consensus", "module": "DARCIVContinuum.Separation", "uses": []}
+{"theorem": "DARCIV.Continuum.report_sound", "module": "DARCIVContinuum.Separation", "uses": []}
+{"theorem": "DARCIV.Continuum.residual_single", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.extend_first", "DARCIV.Menu.Rig.drop_iff", "DARCIV.Menu.Rig.no_joint_fit"]}
+{"theorem": "DARCIV.Continuum.restrict_list", "module": "DARCIVContinuum.Separation", "uses": []}
+{"theorem": "DARCIV.Continuum.retains_cover", "module": "DARCIVContinuum.Adaptive", "uses": ["DARCIV.Menu.Rig.drop_iff", "DARCIV.Menu.Rig.no_joint_fit"]}
+{"theorem": "DARCIV.Continuum.run_cons", "module": "DARCIVContinuum.Adaptive", "uses": []}
+{"theorem": "DARCIV.Continuum.run_correct", "module": "DARCIVContinuum.Adaptive", "uses": ["DARCIV.Continuum.legal", "DARCIV.Continuum.report_of_consensus", "DARCIV.Continuum.retains_cover", "DARCIV.Continuum.useful", "DARCIV.Menu.Rig.consumes", "DARCIV.Menu.Rig.drop_iff"]}
+{"theorem": "DARCIV.Continuum.run_nil", "module": "DARCIVContinuum.Adaptive", "uses": []}
+{"theorem": "DARCIV.Continuum.run_one", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.first_if_possible", "DARCIV.Continuum.legal", "DARCIV.Continuum.mono", "DARCIV.Continuum.report_of_consensus", "DARCIV.Continuum.useful", "DARCIV.Menu.Rig.no_joint_fit"]}
+{"theorem": "DARCIV.Continuum.run_two_iff", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.legal", "DARCIV.Continuum.necessary", "DARCIV.Continuum.report_of_consensus", "DARCIV.Continuum.residual_single", "DARCIV.Continuum.run_correct", "DARCIV.Continuum.run_one", "DARCIV.Continuum.useful", "DARCIV.Menu.Rig.drop_iff"]}
+{"theorem": "DARCIV.Continuum.run_zero", "module": "DARCIVContinuum.Adaptive", "uses": []}
+{"theorem": "DARCIV.Continuum.scan_spec", "module": "DARCIVContinuum.Scan", "uses": ["DARCIV.Continuum.exact_margin", "DARCIV.Continuum.informative", "DARCIV.Continuum.mono", "DARCIV.Continuum.pair_covers", "DARCIV.Continuum.second_direction"]}
+{"theorem": "DARCIV.Continuum.second_direction", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.Geometry.remaining_line", "DARCIV.Continuum.image_injective", "DARCIV.Continuum.viewed", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Continuum.separation_closed", "module": "DARCIVContinuum.Compact", "uses": []}
+{"theorem": "DARCIV.Continuum.singleton", "module": "DARCIVContinuum.Separation", "uses": ["DARCIV.Continuum.policy_iff"]}
+{"theorem": "DARCIV.Continuum.sound", "module": "DARCIVContinuum.Adaptive", "uses": ["DARCIV.Continuum.legal", "DARCIV.Continuum.report_sound", "DARCIV.Continuum.run_nil", "DARCIV.Menu.Rig.drop_iff"]}
+{"theorem": "DARCIV.Continuum.stretch_invariant", "module": "DARCIVContinuum.Collapse", "uses": ["DARCIV.Continuum.connected_obstruction", "DARCIV.Continuum.trial_continuous"]}
+{"theorem": "DARCIV.Continuum.strict_reduction", "module": "DARCIVContinuum.Adaptive", "uses": ["DARCIV.Menu.Rig.no_joint_fit"]}
+{"theorem": "DARCIV.Continuum.support_same", "module": "DARCIVContinuum.Instrument", "uses": ["DARC.Optics.Signed.front_advance"]}
+{"theorem": "DARCIV.Continuum.table_correct", "module": "DARCIVContinuum.Separation", "uses": ["DARCIV.Continuum.common_reading", "DARCIV.Continuum.report_of_consensus"]}
+{"theorem": "DARCIV.Continuum.transverse_pair", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.pair_covers", "DARCIV.Continuum.run_correct"]}
+{"theorem": "DARCIV.Continuum.trial_continuous", "module": "DARCIVContinuum.Noise", "uses": []}
+{"theorem": "DARCIV.Continuum.tubes", "module": "DARCIVContinuum.Noise", "uses": ["DARCIV.Continuum.gap_continuous", "DARCIV.Continuum.measured_continuous"]}
+{"theorem": "DARCIV.Continuum.two_iff", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.basis_covers", "DARCIV.Continuum.extend_first", "DARCIV.Continuum.policy_iff", "DARCIV.Continuum.zero_iff"]}
+{"theorem": "DARCIV.Continuum.two_views_injective", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.Geometry.two_planes", "DARCIV.Continuum.image_injective", "DARCIV.Continuum.viewed", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Continuum.useful", "module": "DARCIVContinuum.Adaptive", "uses": ["DARCIV.Continuum.legal"]}
+{"theorem": "DARCIV.Continuum.viewed", "module": "DARCIVContinuum.Exact", "uses": ["DARCIV.Continuum.Geometry.relative_view"]}
+{"theorem": "DARCIV.Continuum.zero_iff", "module": "DARCIVContinuum.Separation", "uses": []}
+{"theorem": "DARCIV.Detector.arbitrary_frame", "module": "DARCIV.Geometry", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.world_from_rays"]}
+{"theorem": "DARCIV.Detector.exact", "module": "DARCIV.Geometry", "uses": ["DARC.Optics.Signed.sample_decode"]}
+{"theorem": "DARCIV.Detector.exact_tilt", "module": "DARCIV.Geometry", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.oblique_footprint", "DARCIV.Detector.exact"]}
+{"theorem": "DARCIV.Example.all_angles", "module": "DARCIV.Worked", "uses": ["DARCIV.Example.allowed_iff"]}
+{"theorem": "DARCIV.Example.allowed_iff", "module": "DARCIV.Worked", "uses": []}
+{"theorem": "DARCIV.Example.both_fit", "module": "DARCIV.Example", "uses": ["DARCIV.Example.images", "DARCIV.Example.regular", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.budget_diff", "module": "DARCIV.Example", "uses": ["DARCIV.Blind.endpoint_costs"]}
+{"theorem": "DARCIV.Example.component", "module": "DARCIV.Worked", "uses": ["DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.curve", "module": "DARCIV.Worked", "uses": ["DARC.Optics.Symmetry.mat_lift", "DARCIV.Blind.reference_valid"]}
+{"theorem": "DARCIV.Example.diagonal_energy", "module": "DARCIV.Worked", "uses": ["DARC.Optics.Signed.mixed_advance", "DARC.Optics.Signed.normal_advance", "DARCIV.Blind.reference_valid", "DARCIV.Example.allowed_iff", "DARCIV.Example.component", "DARCIV.Example.curve", "DARCIV.Side.entries", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.distinct", "module": "DARCIV.Example", "uses": []}
+{"theorem": "DARCIV.Example.energies", "module": "DARCIV.Demonstration", "uses": ["DARC.Optics.Symmetry.mat_lift", "DARCIV.Blind.endpoint_costs", "DARCIV.Blind.reference_valid"]}
+{"theorem": "DARCIV.Example.fallback_gap", "module": "DARCIV.Example", "uses": ["DARCIV.Example.both_fit", "DARCIV.Example.images", "DARCIV.Record.opposite_contrast", "DARCIV.gain_45", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.fits", "module": "DARCIV.Demonstration", "uses": ["DARC.Optics.spread_compose", "DARCIV.Blind.spin_det", "DARCIV.Blind.spin_round", "DARCIV.Example.regular"]}
+{"theorem": "DARCIV.Example.from_two", "module": "DARCIV.Example", "uses": []}
+{"theorem": "DARCIV.Example.images", "module": "DARCIV.Example", "uses": ["DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.initial", "module": "DARCIV.Example", "uses": ["DARCIV.slab_front", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.inside", "module": "DARCIV.Demonstration", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Example.energies", "DARCIV.Example.fits", "DARCIV.Example.valid", "DARCIV.Front.interval_exact"]}
+{"theorem": "DARCIV.Example.joint_angle", "module": "DARCIV.Example", "uses": ["DARCIV.Blind.histories_equal"]}
+{"theorem": "DARCIV.Example.need_iff", "module": "DARCIV.Example", "uses": ["DARCIV.Example.budget_diff", "DARCIV.Example.possibilities", "DARCIV.Record.ask_iff", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.no_strict_tilt", "module": "DARCIV.Demonstration", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Blind.reference_valid", "DARCIV.Example.initial", "DARCIV.Example.inside", "DARCIV.Example.proportional", "DARCIV.Example.valid", "DARCIV.Oblique.interior", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.possibilities", "module": "DARCIV.Example", "uses": ["DARCIV.Example.both_fit", "DARCIV.Example.distinct", "DARCIV.Example.from_two", "DARCIV.Record.two_lifts", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.proportional", "module": "DARCIV.Demonstration", "uses": ["DARC.Optics.singular_iff", "DARCIV.Example.valid"]}
+{"theorem": "DARCIV.Example.regular", "module": "DARCIV.Example", "uses": ["DARCIV.Blind.paths_regular"]}
+{"theorem": "DARCIV.Example.requires_fallback", "module": "DARCIV.Demonstration", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARCIV.Blind.reference_valid", "DARCIV.Example.both_fit", "DARCIV.Example.energies", "DARCIV.Example.fits", "DARCIV.Record.third_iff", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.same_prefix", "module": "DARCIV.Limits", "uses": ["DARCIV.Blind.spin_det", "DARCIV.Example.both_fit", "DARCIV.Example.joint_angle", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.side_reading", "module": "DARCIV.Demonstration", "uses": ["DARCIV.Blind.reference_valid", "DARCIV.Example.initial", "DARCIV.Example.proportional", "DARCIV.Example.valid", "DARCIV.Sharp.task_gap", "DARCIV.Side.value_eq", "DARCIV.len_pos", "DARCIV.len_sq", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.unlinked_future", "module": "DARCIV.Limits", "uses": ["DARCIV.Example.both_fit", "DARCIV.Example.budget_diff", "DARCIV.Example.same_prefix", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Example.valid", "module": "DARCIV.Demonstration", "uses": ["DARCIV.Example.fits", "DARCIV.Front.supported_iff"]}
+{"theorem": "DARCIV.Example.zero_level", "module": "DARCIV.Worked", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Blind.reference_valid", "DARCIV.Example.allowed_iff", "DARCIV.Example.component", "DARCIV.Example.curve", "DARCIV.Example.initial", "DARCIV.Example.proportional", "DARCIV.Example.valid", "DARCIV.Oblique.even_pass", "DARCIV.Oblique.iff_flat", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Form.live", "module": "DARCIV.Direction", "uses": []}
+{"theorem": "DARCIV.Form.rank", "module": "DARCIV.Direction", "uses": []}
+{"theorem": "DARCIV.Form.reduce", "module": "DARCIV.Direction", "uses": ["DARCIV.Form.rank"]}
+{"theorem": "DARCIV.Front.budget_allowed", "module": "DARCIV.Reach", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARCIV.Front.two_allowed"]}
+{"theorem": "DARCIV.Front.budget_correct", "module": "DARCIV.Protocol", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARCIV.Front.early_sound", "DARCIV.Front.twoRounds_correct"]}
+{"theorem": "DARCIV.Front.canonical", "module": "DARCIV.Gate", "uses": ["DARC.Optics.Symmetry.mat_mul", "DARC.Optics.spread_compose"]}
+{"theorem": "DARCIV.Front.contrast", "module": "DARCIV.Target", "uses": ["DARC.Optics.Signed.front_advance", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Axis.transported", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Front.early_iff", "module": "DARCIV.Gate", "uses": ["DARCIV.Front.early_sound", "DARCIV.Front.interval_exact", "DARCIV.Front.supported_iff"]}
+{"theorem": "DARCIV.Front.early_sound", "module": "DARCIV.Gate", "uses": ["DARCIV.Front.interval_exact"]}
+{"theorem": "DARCIV.Front.first_iff", "module": "DARCIV.Protocol", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARCIV.Front.early_iff"]}
+{"theorem": "DARCIV.Front.guess_pos", "module": "DARCIV.Target", "uses": ["DARCIV.Front.pair"]}
+{"theorem": "DARCIV.Front.identify_allowed", "module": "DARCIV.Reach", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Front.two_allowed", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Front.identify_correct", "module": "DARCIV.Protocol", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Front.one_more_view", "DARCIV.Front.twoRounds_correct", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Front.interval_exact", "module": "DARCIV.Gate", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.mat_lift", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.metric_of_pair", "DARC.Optics.spread_pd", "DARC.Optimisation.Band.point_iff", "DARC.Optimisation.oriented_range", "DARCIV.Front.canonical", "DARCIV.Front.supported_iff", "DARCIV.Front.supported_round"]}
+{"theorem": "DARCIV.Front.norm_correct", "module": "DARCIV.Line", "uses": ["DARC.Optics.metric_of_pair", "DARC.Optics.spread_compose"]}
+{"theorem": "DARCIV.Front.one_more_view", "module": "DARCIV.Target", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.local_world", "DARC.Optics.Signed.oblique_footprint", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARC.Optics.carry_pd", "DARCIV.Axis.R_det", "DARCIV.Axis.change_frame", "DARCIV.Axis.orthogonal", "DARCIV.Detector.exact", "DARCIV.Front.recover_correct", "DARCIV.Trial.pd", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Front.optimal", "module": "DARCIV.Target", "uses": ["DARCIV.Axis.optimal_separation", "DARCIV.Front.guess_pos", "DARCIV.len_pos", "DARCIV.len_sq", "DARCIV.map_nonzero"]}
+{"theorem": "DARCIV.Front.pair", "module": "DARCIV.Target", "uses": ["DARC.Optics.Signed.front_pd", "DARCIV.Front.representative_correct"]}
+{"theorem": "DARCIV.Front.recover_correct", "module": "DARCIV.Target", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Front.contrast", "DARCIV.Front.guess_pos", "DARCIV.Front.pair", "DARCIV.aligned", "DARCIV.len_pos", "DARCIV.len_sq", "DARCIV.map_nonzero"]}
+{"theorem": "DARCIV.Front.representative_correct", "module": "DARCIV.Line", "uses": ["DARC.Optics.Signed.decode_of_fit", "DARCIV.Front.sign_pair", "DARCIV.Front.square_correct"]}
+{"theorem": "DARCIV.Front.sign_pair", "module": "DARCIV.Line", "uses": []}
+{"theorem": "DARCIV.Front.square_correct", "module": "DARCIV.Line", "uses": ["DARC.Optics.stretchAxis_det", "DARCIV.Front.norm_correct"]}
+{"theorem": "DARCIV.Front.supported_iff", "module": "DARCIV.Gate", "uses": ["DARC.Optics.Joint.checks_of_fit", "DARC.Optics.Joint.compatible_iff", "DARC.Optics.spread_pd"]}
+{"theorem": "DARCIV.Front.supported_round", "module": "DARCIV.Gate", "uses": ["DARC.Optics.Joint.determinant", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.singular_iff"]}
+{"theorem": "DARCIV.Front.threshold", "module": "DARCIV.Reach", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARCIV.Front.budget_correct"]}
+{"theorem": "DARCIV.Front.twoRounds_correct", "module": "DARCIV.Protocol", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_advance", "DARCIV.Record.continue_correct", "DARCIV.Record.opposite_ok", "DARCIV.capture_tilt"]}
+{"theorem": "DARCIV.Front.two_allowed", "module": "DARCIV.Reach", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho"]}
+{"theorem": "DARCIV.Intrinsic.budget_split", "module": "DARCIV.Intrinsic", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Evidence.contains_cost", "DARC.Optimisation.Evidence.ordered", "DARC.Optimisation.Evidence.raw_costs_iff"]}
+{"theorem": "DARCIV.Intrinsic.fixed_iff", "module": "DARCIV.Intrinsic", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optimisation.Evidence.validated", "DARCIV.Intrinsic.orbit"]}
+{"theorem": "DARCIV.Intrinsic.impossible", "module": "DARCIV.Intrinsic", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optimisation.Evidence.predicts_readout", "DARC.Optimisation.Evidence.validated", "DARCIV.Intrinsic.orbit"]}
+{"theorem": "DARCIV.Intrinsic.membrane_change", "module": "DARCIV.Intrinsic", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optimisation.Evidence.exists_iff", "DARC.Optimisation.Evidence.unique_cost_iff", "DARC.Optimisation.Evidence.validated", "DARCIV.Intrinsic.residual_change"]}
+{"theorem": "DARCIV.Intrinsic.orbit", "module": "DARCIV.Intrinsic", "uses": ["DARC.Optics.Signed.Validated.optical_fibre", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optimisation.Evidence.validated"]}
+{"theorem": "DARCIV.Intrinsic.reference_matters", "module": "DARCIV.Intrinsic", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Evidence.no_reference_iff"]}
+{"theorem": "DARCIV.Intrinsic.residual_change", "module": "DARCIV.Intrinsic", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optimisation.Evidence.validated", "DARCIV.Intrinsic.fixed_iff"]}
+{"theorem": "DARCIV.Menu.Pair.best_correct", "module": "DARCIV.Menu", "uses": ["DARCIV.Menu.triangle"]}
+{"theorem": "DARCIV.Menu.Pair.no_separation", "module": "DARCIV.Menu", "uses": ["DARCIV.Menu.Pair.selected", "DARCIV.Menu.shared"]}
+{"theorem": "DARCIV.Menu.Pair.normalised", "module": "DARCIV.Menu", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.local_world", "DARC.Optics.Signed.oblique_footprint"]}
+{"theorem": "DARCIV.Menu.Pair.policy_iff", "module": "DARCIV.Menu", "uses": ["DARCIV.Menu.Pair.best_correct", "DARCIV.Menu.Pair.no_separation", "DARCIV.Menu.Pair.selected"]}
+{"theorem": "DARCIV.Menu.Pair.raw_correct", "module": "DARCIV.Menu", "uses": ["DARC.Optics.carry_pd", "DARCIV.Detector.exact", "DARCIV.Menu.Pair.best_correct", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Menu.Pair.selected", "module": "DARCIV.Menu", "uses": ["DARCIV.Menu.pick_correct"]}
+{"theorem": "DARCIV.Menu.Rig.chosen", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.pick_correct"]}
+{"theorem": "DARCIV.Menu.Rig.consumes", "module": "DARCIV.Design", "uses": []}
+{"theorem": "DARCIV.Menu.Rig.count_pos", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.Rig.mem_cuts"]}
+{"theorem": "DARCIV.Menu.Rig.drop_iff", "module": "DARCIV.Design", "uses": []}
+{"theorem": "DARCIV.Menu.Rig.full_count_iff", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.Rig.single_iff"]}
+{"theorem": "DARCIV.Menu.Rig.greedy_iff", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.Rig.necessary", "DARCIV.Menu.Rig.run_correct"]}
+{"theorem": "DARCIV.Menu.Rig.keep_iff", "module": "DARCIV.Design", "uses": []}
+{"theorem": "DARCIV.Menu.Rig.mem_cuts", "module": "DARCIV.Design", "uses": []}
+{"theorem": "DARCIV.Menu.Rig.necessary", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.shared"]}
+{"theorem": "DARCIV.Menu.Rig.no_joint_fit", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.triangle"]}
+{"theorem": "DARCIV.Menu.Rig.one_pose_iff", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.Rig.chosen", "DARCIV.Menu.Rig.full_count_iff"]}
+{"theorem": "DARCIV.Menu.Rig.policy_iff", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.Rig.greedy_iff", "DARCIV.Menu.Rig.necessary"]}
+{"theorem": "DARCIV.Menu.Rig.residual", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.Rig.drop_iff", "DARCIV.Menu.Rig.keep_iff", "DARCIV.Menu.Rig.no_joint_fit"]}
+{"theorem": "DARCIV.Menu.Rig.run_correct", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.Rig.chosen", "DARCIV.Menu.Rig.consumes", "DARCIV.Menu.Rig.count_pos", "DARCIV.Menu.Rig.drop_iff", "DARCIV.Menu.Rig.keep_iff", "DARCIV.Menu.Rig.residual", "DARCIV.Menu.Rig.shrinks"]}
+{"theorem": "DARCIV.Menu.Rig.shrinks", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.Rig.count_pos", "DARCIV.Menu.Rig.no_joint_fit"]}
+{"theorem": "DARCIV.Menu.Rig.single_iff", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.Rig.policy_iff"]}
+{"theorem": "DARCIV.Menu.Rig.sound", "module": "DARCIV.Design", "uses": ["DARCIV.Menu.Rig.chosen", "DARCIV.Menu.Rig.drop_iff", "DARCIV.Menu.Rig.keep_iff"]}
+{"theorem": "DARCIV.Menu.gap_iff", "module": "DARCIV.Menu", "uses": []}
+{"theorem": "DARCIV.Menu.pick_correct", "module": "DARCIV.Menu", "uses": []}
+{"theorem": "DARCIV.Menu.shared", "module": "DARCIV.Menu", "uses": ["DARCIV.Menu.gap_iff"]}
+{"theorem": "DARCIV.Menu.triangle", "module": "DARCIV.Menu", "uses": ["DARCIV.Menu.gap_iff"]}
+{"theorem": "DARCIV.Menu.zero_iff", "module": "DARCIV.Menu", "uses": ["DARCIV.Menu.gap_iff"]}
+{"theorem": "DARCIV.Oblique.axis_line", "module": "DARCIV.Collision", "uses": ["DARCIV.Oblique.det_pos", "DARCIV.Oblique.proportional", "DARCIV.Oblique.separate", "DARCIV.map_nonzero"]}
+{"theorem": "DARCIV.Oblique.coincide", "module": "DARCIV.Collision", "uses": []}
+{"theorem": "DARCIV.Oblique.cross_ne", "module": "DARCIV.Collision", "uses": ["DARCIV.Oblique.proportional", "DARCIV.Oblique.separate"]}
+{"theorem": "DARCIV.Oblique.det_pos", "module": "DARCIV.Collision", "uses": []}
+{"theorem": "DARCIV.Oblique.even_cost", "module": "DARCIV.Threshold", "uses": []}
+{"theorem": "DARCIV.Oblique.even_pass", "module": "DARCIV.Threshold", "uses": ["DARCIV.Oblique.even_cost"]}
+{"theorem": "DARCIV.Oblique.iff_flat", "module": "DARCIV.Oblique", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Oblique.necessary", "DARCIV.Oblique.test_correct"]}
+{"theorem": "DARCIV.Oblique.interior", "module": "DARCIV.Threshold", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Oblique.threshold_exact"]}
+{"theorem": "DARCIV.Oblique.necessary", "module": "DARCIV.Oblique", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Oblique.same_when_different", "DARCIV.Oblique.third"]}
+{"theorem": "DARCIV.Oblique.off_axis", "module": "DARCIV.Threshold", "uses": ["DARCIV.Front.interval_exact", "DARCIV.Oblique.axis_line", "DARCIV.Oblique.even_cost"]}
+{"theorem": "DARCIV.Oblique.on_line", "module": "DARCIV.Oblique", "uses": ["DARC.Optics.Signed.decode_of_fit", "DARC.Optics.Signed.radius_pos", "DARCIV.Oblique.det_pos", "DARCIV.Oblique.radius", "DARCIV.Sharp.place", "DARCIV.Sharp.scaled"]}
+{"theorem": "DARCIV.Oblique.proportional", "module": "DARCIV.Collision", "uses": ["DARC.Optics.Signed.decode_of_fit", "DARC.Optics.Signed.radius_pos", "DARCIV.Oblique.det_pos", "DARCIV.Oblique.radius", "DARCIV.Sharp.reverse_fit", "DARCIV.Sharp.scaled"]}
+{"theorem": "DARCIV.Oblique.radius", "module": "DARCIV.Collision", "uses": ["DARC.Optics.Signed.radius_transport", "DARCIV.Oblique.det_pos"]}
+{"theorem": "DARCIV.Oblique.realised", "module": "DARCIV.Collision", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Axis.view", "DARCIV.Oblique.det_pos", "DARCIV.Sharp.reverse_fit"]}
+{"theorem": "DARCIV.Oblique.same_when_different", "module": "DARCIV.Collision", "uses": ["DARC.Optics.Signed.normal_positive", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Oblique.coincide", "DARCIV.Oblique.cross_ne", "DARCIV.Oblique.realised"]}
+{"theorem": "DARCIV.Oblique.samples_iff", "module": "DARCIV.Threshold", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.oblique_footprint", "DARC.Optics.Signed.sample_decode", "DARC.Optics.Signed.sample_ideal", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Oblique.separate", "module": "DARCIV.Collision", "uses": []}
+{"theorem": "DARCIV.Oblique.some_other", "module": "DARCIV.Oblique", "uses": ["DARC.Optics.Signed.radius_formula", "DARC.Optics.Signed.radius_pos"]}
+{"theorem": "DARCIV.Oblique.strict_tilts", "module": "DARCIV.Threshold", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Front.budget_correct", "DARCIV.Oblique.interior", "DARCIV.Oblique.samples_iff", "DARCIV.Sharp.local_scene"]}
+{"theorem": "DARCIV.Oblique.test_correct", "module": "DARCIV.Oblique", "uses": ["DARC.Optics.Signed.front_advance", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Axis.transported", "DARCIV.Oblique.axis_line", "DARCIV.Oblique.on_line", "DARCIV.Oblique.transverse"]}
+{"theorem": "DARCIV.Oblique.third", "module": "DARCIV.Oblique", "uses": ["DARCIV.Oblique.radius", "DARCIV.Oblique.some_other", "DARCIV.Oblique.transverse", "DARCIV.Sharp.place", "DARCIV.Sharp.scaled"]}
+{"theorem": "DARCIV.Oblique.threshold_exact", "module": "DARCIV.Threshold", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Front.interval_exact", "DARCIV.Oblique.det_pos", "DARCIV.Oblique.even_pass", "DARCIV.Oblique.iff_flat", "DARCIV.Oblique.off_axis"]}
+{"theorem": "DARCIV.Oblique.transverse", "module": "DARCIV.Oblique", "uses": []}
+{"theorem": "DARCIV.Record.ask_iff", "module": "DARCIV.Policy", "uses": ["DARCIV.Record.correct", "DARCIV.Result.need_iff"]}
+{"theorem": "DARCIV.Record.continue_correct", "module": "DARCIV.Protocol", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARCIV.Record.finish_correct", "DARCIV.capture_tilt"]}
+{"theorem": "DARCIV.Record.coordinate_injective", "module": "DARCIV.Policy", "uses": ["DARCIV.Record.lift_recovers"]}
+{"theorem": "DARCIV.Record.correct", "module": "DARCIV.Policy", "uses": ["DARCIV.Record.two_lifts", "DARCIV.Result.decideTwo_correct"]}
+{"theorem": "DARCIV.Record.depth_known", "module": "DARCIV.Controller", "uses": ["DARC.Optics.Signed.reassemble", "DARC.Optics.Signed.tilted_entries", "DARCIV.Record.read_y", "DARCIV.Reference.inverse_image", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Record.distinguishes", "module": "DARCIV.Policy", "uses": ["DARCIV.Record.coordinate_injective", "DARCIV.Record.new_contrast"]}
+{"theorem": "DARCIV.Record.fallback", "module": "DARCIV.Policy", "uses": ["DARCIV.Record.finish_correct", "DARCIV.Record.opposite_ok"]}
+{"theorem": "DARCIV.Record.finish_correct", "module": "DARCIV.Policy", "uses": ["DARCIV.Record.correct", "DARCIV.Record.distinguishes"]}
+{"theorem": "DARCIV.Record.leading_pos", "module": "DARCIV.Quadratic", "uses": ["DARC.Optics.Signed.front_pd", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Record.lift_recovers", "module": "DARCIV.Quadratic", "uses": ["DARC.Optics.Signed.reassemble", "DARCIV.Record.read_depth", "DARCIV.Record.read_y", "DARCIV.Reference.inverse_image", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Record.menu_iff", "module": "DARCIV.Reach", "uses": ["DARCIV.Menu.Pair.policy_iff", "DARCIV.Record.correct"]}
+{"theorem": "DARCIV.Record.menu_pose", "module": "DARCIV.Reach", "uses": ["DARCIV.Menu.Pair.best_correct", "DARCIV.Menu.Pair.selected", "DARCIV.Record.correct"]}
+{"theorem": "DARCIV.Record.new_contrast", "module": "DARCIV.Policy", "uses": ["DARC.Optics.Signed.tilted_entries", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Record.opposite_contrast", "module": "DARCIV.Policy", "uses": ["DARCIV.Record.new_contrast"]}
+{"theorem": "DARCIV.Record.opposite_ok", "module": "DARCIV.Policy", "uses": []}
+{"theorem": "DARCIV.Record.quadratic", "module": "DARCIV.Quadratic", "uses": ["DARCIV.Record.read_depth", "DARCIV.Record.read_y", "DARCIV.Trial.pd", "DARCIV.invariant_radius", "DARCIV.radius_identity3"]}
+{"theorem": "DARCIV.Record.read_depth", "module": "DARCIV.Quadratic", "uses": ["DARC.Optics.Signed.tilted_entries", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Record.read_y", "module": "DARCIV.Quadratic", "uses": ["DARC.Optics.Signed.tilted_entries", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Record.roots", "module": "DARCIV.Quadratic", "uses": ["DARCIV.Record.leading_pos", "DARCIV.Record.square_identity"]}
+{"theorem": "DARCIV.Record.square_identity", "module": "DARCIV.Quadratic", "uses": ["DARCIV.Record.quadratic"]}
+{"theorem": "DARCIV.Record.third_iff", "module": "DARCIV.Protocol", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARCIV.Record.ask_iff"]}
+{"theorem": "DARCIV.Record.two_lifts", "module": "DARCIV.Quadratic", "uses": ["DARCIV.Record.lift_recovers", "DARCIV.Record.roots"]}
+{"theorem": "DARCIV.Reference.inverse_image", "module": "DARCIV.Quadratic", "uses": ["DARC.Optics.Signed.decode_covariance", "DARC.Optics.Signed.stretch_advance"]}
+{"theorem": "DARCIV.Reference.positive", "module": "DARCIV.Quadratic", "uses": ["DARC.Optics.Signed.direction_zero_iff", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.radius_pos"]}
+{"theorem": "DARCIV.Result.decideTwo_correct", "module": "DARCIV.Policy", "uses": []}
+{"theorem": "DARCIV.Result.need_iff", "module": "DARCIV.Policy", "uses": []}
+{"theorem": "DARCIV.Sharp.align", "module": "DARCIV.Sharp", "uses": ["DARC.Optics.Signed.normal_positive", "DARCIV.Front.supported_iff", "DARCIV.Sharp.place"]}
+{"theorem": "DARCIV.Sharp.distinct", "module": "DARCIV.Sharp", "uses": []}
+{"theorem": "DARCIV.Sharp.every_detector", "module": "DARCIV.Sharp", "uses": ["DARCIV.Sharp.align", "DARCIV.Sharp.distinct", "DARCIV.Sharp.invisible", "DARCIV.Sharp.move", "DARCIV.Sharp.reverse_fit"]}
+{"theorem": "DARCIV.Sharp.invisible", "module": "DARCIV.Sharp", "uses": []}
+{"theorem": "DARCIV.Sharp.local_scene", "module": "DARCIV.Reach", "uses": []}
+{"theorem": "DARCIV.Sharp.move", "module": "DARCIV.Sharp", "uses": ["DARC.Optics.Signed.advance_pd", "DARC.Optics.Signed.front_advance", "DARC.Optics.Signed.mixed_advance", "DARC.Optics.Signed.normal_advance", "DARC.Optics.Signed.reassemble"]}
+{"theorem": "DARCIV.Sharp.no_front_sign", "module": "DARCIV.Sharp", "uses": ["DARCIV.Front.supported_iff", "DARCIV.Sharp.distinct", "DARCIV.Sharp.reverse_fit"]}
+{"theorem": "DARCIV.Sharp.one_view_impossible", "module": "DARCIV.Sharp", "uses": ["DARC.Optics.Signed.sample_ideal", "DARCIV.Sharp.every_detector", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Sharp.place", "module": "DARCIV.Sharp", "uses": ["DARC.Optics.Signed.decode_fits", "DARC.Optics.Signed.radius_pos", "DARC.Optics.Symmetry.mat_lift", "DARCIV.Front.supported_iff", "DARCIV.Front.supported_round", "DARCIV.Sharp.scaled"]}
+{"theorem": "DARCIV.Sharp.reverse_fit", "module": "DARCIV.Sharp", "uses": []}
+{"theorem": "DARCIV.Sharp.scaled", "module": "DARCIV.Sharp", "uses": []}
+{"theorem": "DARCIV.Sharp.sharp", "module": "DARCIV.Reach", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Front.identify_correct", "DARCIV.Sharp.local_scene", "DARCIV.Sharp.no_front_sign", "DARCIV.Sharp.signed_one_iff", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Sharp.signed_one_iff", "module": "DARCIV.Reach", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Front.one_more_view", "DARCIV.Sharp.one_view_impossible", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Sharp.task_gap", "module": "DARCIV.Reach", "uses": ["DARC.Optics.Signed.sample_ideal", "DARCIV.Sharp.every_detector", "DARCIV.Sharp.local_scene", "DARCIV.Side.actual", "DARCIV.Trial.pd", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Side.actual", "module": "DARCIV.Side", "uses": ["DARC.Optics.carry_pd", "DARCIV.Detector.exact", "DARCIV.Side.decode_side", "DARCIV.Side.express", "DARCIV.Trial.pd", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Side.aim_ne", "module": "DARCIV.Direction", "uses": ["DARC.Optics.tangent_factor", "DARCIV.Form.live", "DARCIV.map_nonzero"]}
+{"theorem": "DARCIV.Side.component", "module": "DARCIV.Direction", "uses": ["DARCIV.Side.aim_ne", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Side.decode_side", "module": "DARCIV.Side", "uses": ["DARC.Optics.Signed.front_advance", "DARC.Optics.Signed.stretch_advance", "DARCIV.Side.entries", "DARCIV.Side.measured", "DARCIV.Side.read_trace", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Side.entries", "module": "DARCIV.Side", "uses": []}
+{"theorem": "DARCIV.Side.express", "module": "DARCIV.Side", "uses": ["DARC.Optics.Signed.local_world"]}
+{"theorem": "DARCIV.Side.measured", "module": "DARCIV.Side", "uses": ["DARCIV.Side.entries"]}
+{"theorem": "DARCIV.Side.need_iff", "module": "DARCIV.Side", "uses": ["DARCIV.Front.early_iff", "DARCIV.Front.early_sound", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Side.plan_correct", "module": "DARCIV.Side", "uses": ["DARCIV.Front.early_sound", "DARCIV.Side.task", "DARCIV.Side.value_eq", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Side.read_trace", "module": "DARCIV.Direction", "uses": ["DARC.Optics.Signed.front_pd", "DARCIV.Form.reduce", "DARCIV.Side.component", "DARCIV.Side.trace_formula", "DARCIV.Trial.pd", "DARCIV.invariant_radius", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Side.task", "module": "DARCIV.Side", "uses": ["DARCIV.Side.actual", "DARCIV.len_pos", "DARCIV.len_sq"]}
+{"theorem": "DARCIV.Side.trace_expansion", "module": "DARCIV.Direction", "uses": []}
+{"theorem": "DARCIV.Side.trace_formula", "module": "DARCIV.Direction", "uses": ["DARC.Optics.Signed.adapted_chol", "DARC.Optics.Signed.decode_covariance", "DARC.Optics.Signed.front_pd", "DARCIV.Side.trace_expansion", "DARCIV.Side.turn_split", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.Side.turn_split", "module": "DARCIV.Direction", "uses": ["DARC.Optics.Signed.adapted_one"]}
+{"theorem": "DARCIV.Side.value_eq", "module": "DARCIV.Side", "uses": []}
+{"theorem": "DARCIV.Trial.pd", "module": "DARCIV.Quadratic", "uses": ["DARC.Optics.Signed.advance_pd"]}
+{"theorem": "DARCIV.Unknown.admissible", "module": "DARCIV.Unknown", "uses": ["DARCIV.Unknown.offset_ne", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Unknown.commute", "module": "DARCIV.Unknown", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal"]}
+{"theorem": "DARCIV.Unknown.front_history_blind", "module": "DARCIV.Limits", "uses": ["DARC.Optics.Signed.front_advance", "DARCIV.slab_front", "DARCIV.slab_live", "DARCIV.slab_pd"]}
+{"theorem": "DARCIV.Unknown.no_picker", "module": "DARCIV.Limits", "uses": ["DARC.Optics.Signed.advance_pd", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.oblique_footprint", "DARC.Optics.Signed.sample_ideal", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Unknown.repeated_pose_lower_bound", "DARCIV.Unknown.zoom_det"]}
+{"theorem": "DARCIV.Unknown.offset_ne", "module": "DARCIV.Unknown", "uses": []}
+{"theorem": "DARCIV.Unknown.plate_front", "module": "DARCIV.Unknown", "uses": []}
+{"theorem": "DARCIV.Unknown.reference_alias", "module": "DARCIV.Unknown", "uses": ["DARCIV.Unknown.side_plate"]}
+{"theorem": "DARCIV.Unknown.repeated_pose_lower_bound", "module": "DARCIV.Unknown", "uses": ["DARC.Optics.Signed.local_world", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Unknown.admissible", "DARCIV.Unknown.commute", "DARCIV.Unknown.reference_alias", "DARCIV.Unknown.roll_live", "DARCIV.Unknown.roll_pd", "DARCIV.Unknown.start_data", "DARCIV.Unknown.target_alias"]}
+{"theorem": "DARCIV.Unknown.roll_front", "module": "DARCIV.Unknown", "uses": ["DARC.Optics.Signed.front_advance", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal"]}
+{"theorem": "DARCIV.Unknown.roll_live", "module": "DARCIV.Unknown", "uses": ["DARC.Optics.Signed.mixed_advance", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.map_nonzero"]}
+{"theorem": "DARCIV.Unknown.roll_pd", "module": "DARCIV.Unknown", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARC.Optics.carry_pd", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal"]}
+{"theorem": "DARCIV.Unknown.roll_round", "module": "DARCIV.Unknown", "uses": ["DARCIV.Axis.orthogonal"]}
+{"theorem": "DARCIV.Unknown.side_plate", "module": "DARCIV.Unknown", "uses": []}
+{"theorem": "DARCIV.Unknown.start_data", "module": "DARCIV.Unknown", "uses": ["DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARCIV.Axis.R_det", "DARCIV.Axis.orthogonal", "DARCIV.Blind.indistinct", "DARCIV.Unknown.commute", "DARCIV.Unknown.plate_front", "DARCIV.Unknown.roll_front", "DARCIV.Unknown.roll_round", "DARCIV.Unknown.zoom_det", "DARCIV.Unknown.zoom_plate", "DARCIV.slab_front"]}
+{"theorem": "DARCIV.Unknown.target_alias", "module": "DARCIV.Unknown", "uses": ["DARCIV.Unknown.side_plate", "DARCIV.Unknown.zoom_plate"]}
+{"theorem": "DARCIV.Unknown.zoom_det", "module": "DARCIV.Unknown", "uses": []}
+{"theorem": "DARCIV.Unknown.zoom_plate", "module": "DARCIV.Unknown", "uses": []}
+{"theorem": "DARCIV.aligned", "module": "DARCIV.Target", "uses": ["DARCIV.Axis.best", "DARCIV.len_pos", "DARCIV.len_sq", "DARCIV.map_nonzero"]}
+{"theorem": "DARCIV.angle_factor", "module": "DARCIV.Geometry", "uses": []}
+{"theorem": "DARCIV.arbitrary_start_recovery", "module": "DARCIV.Geometry", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.decode_covariance", "DARC.Optics.Signed.stretch_advance", "DARC.Optics.Signed.world_components", "DARC.Optics.Signed.world_positive", "DARC.Optics.carry_pd", "DARCIV.Detector.arbitrary_frame"]}
+{"theorem": "DARCIV.best_diagonal", "module": "DARCIV.Geometry", "uses": ["DARCIV.gain_identity"]}
+{"theorem": "DARCIV.capture_tilt", "module": "DARCIV.Protocol", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.local_world", "DARC.Optics.carry_pd", "DARCIV.Detector.exact_tilt", "DARCIV.Trial.pd"]}
+{"theorem": "DARCIV.diagonal_minimax", "module": "DARCIV.Geometry", "uses": ["DARCIV.best_diagonal", "DARCIV.gain_45", "DARCIV.worst_diagonal"]}
+{"theorem": "DARCIV.gain_45", "module": "DARCIV.Geometry", "uses": []}
+{"theorem": "DARCIV.gain_identity", "module": "DARCIV.Geometry", "uses": []}
+{"theorem": "DARCIV.invariant_radius", "module": "DARCIV.Quadratic", "uses": ["DARC.Optics.Signed.direction_advance", "DARC.Optics.Signed.front_advance", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.radius_transport"]}
+{"theorem": "DARCIV.len_pos", "module": "DARCIV.Axis", "uses": []}
+{"theorem": "DARCIV.len_sq", "module": "DARCIV.Axis", "uses": []}
+{"theorem": "DARCIV.map_nonzero", "module": "DARCIV.Axis", "uses": []}
+{"theorem": "DARCIV.opposite_contrasts", "module": "DARCIV.Geometry", "uses": ["DARC.Optics.Signed.tilted_entries"]}
+{"theorem": "DARCIV.radius_identity3", "module": "DARCIV.Quadratic", "uses": ["DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.normal_positive", "DARC.Optics.Signed.radius_formula"]}
+{"theorem": "DARCIV.slab_front", "module": "DARCIV.Example", "uses": []}
+{"theorem": "DARCIV.slab_live", "module": "DARCIV.Example", "uses": []}
+{"theorem": "DARCIV.slab_pd", "module": "DARCIV.Example", "uses": ["DARC.Optics.block_pd", "DARC.Optics.carry_pd"]}
+{"theorem": "DARCIV.worst_diagonal", "module": "DARCIV.Geometry", "uses": []}

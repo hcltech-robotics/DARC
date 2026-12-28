@@ -339,11 +339,13 @@ details[open]+details{margin-top:1.58em}
 .questions li:nth-child(1)::before{content:'I'}
 .questions li:nth-child(2)::before{content:'II'}
 .questions li:nth-child(3)::before{content:'III'}
+.questions li:nth-child(4)::before{content:'IV'}
 .prose .questions a{color:var(--ink);font-weight:590}
 .prose .questions a:hover{color:var(--accent)}
 .questions span{display:block;color:var(--muted);font-size:.95em;margin-top:.2rem}
 .questions li+li{margin-top:1.05rem}
-.reading-links{display:flex;gap:1rem 2.2rem;margin-top:1.5rem;flex-wrap:wrap;justify-content:center;font-size:.94rem}
+.reading-links{display:grid;grid-template-columns:repeat(4,1fr);margin-top:1.55rem;border-top:1px solid var(--line);text-align:center}
+.reading-links a{padding:.88rem 0 .25rem;font-size:.97rem;white-space:nowrap}
 #prior-work{border-top:1px solid var(--line)}
 #prior-work h3{margin:1.55rem 0 .4rem}
 #prior-work cite{font-style:normal}
@@ -354,7 +356,7 @@ details[open]+details{margin-top:1.58em}
 .levels button{font-size:clamp(.82rem,2.5vw,.98rem);min-height:3.35rem;padding:.61rem .15rem}
 .questions li{padding-left:1.7rem}
 }
-@media(max-width:29rem){.levels{margin:0 -.35rem 1.4rem;grid-template-columns:1fr .87fr 1.18fr}.reading-links{column-gap:1.25rem}.levels button{padding:.5rem .1rem;font-size:.83rem}}
+@media(max-width:29rem){.levels{margin:0 -.35rem 1.4rem;grid-template-columns:1fr .87fr 1.18fr}.levels button{padding:.5rem .1rem;font-size:.83rem}}
 @media(forced-colors:active){.levels [aria-selected=true]{border-color:Highlight;border-width:3px}}
 
 #inference{margin:clamp(1.55rem,3vw,2.25rem) auto 0;padding:0;max-width:min(45rem,calc(100% - 2.75rem));font-size:1.045rem;line-height:1.58}
@@ -365,7 +367,6 @@ details[open]+details{margin-top:1.58em}
 #overview .questions span{line-height:1.58;margin-top:.28rem;color:#403a4b;text-wrap:pretty}
 #overview .questions li+li{margin-top:1.25rem}
 #overview .interval-test{margin-top:1.25rem}
-#overview .reading-links{gap:.65rem 1.6rem}
 #inputs,#strategy,#fidelity{scroll-margin-top:1.6rem}
 #overview .questions a{display:inline}
 #consistency p>strong{font-weight:580}

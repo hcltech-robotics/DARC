@@ -69,8 +69,13 @@ def baseline():
     updated = updated.replace('"DARCII"]', '"DARCII", "DARCIII"]')
     updated += '\n[[lean_lib]]\nname = "DARCIII"\n' + (
         'globs = ["DARCIII", "DARCIII.+"]\nleanOptions = {warningAsError = true}\n')
+    require((saved/"lakefile.part-III.toml").read_text() == updated, "Part III targets changed")
+    updated = updated.replace('"DARCIII"]', '"DARCIII", "DARCIVContinuum", "DARCIV"]')
+    for name in ("DARCIVContinuum", "DARCIV"):
+        updated += f'\n[[lean_lib]]\nname = "{name}"\n' + (
+            f'globs = ["{name}", "{name}.+"]\nleanOptions = {{warningAsError = true}}\n')
     require((ROOT/"lakefile.toml").read_text() == updated, "Unexpected change to Lake targets")
-    print(f"Baseline: {found} hashes OK, including original Lake configuration. Only DARCII and DARCIII added.")
+    print(f"Baseline: {found} hashes OK. Verified the Lake targets through DARC IV.")
 
 
 def rows(index, report):

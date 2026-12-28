@@ -2,7 +2,7 @@
 
 Open [index.html](index.html) in a browser. Drag any of the three [Stanford Bunny views](index.html#lacquer) to rotate all three together. The views show the lacquered surface, its specular reflection and a choice of deformation measures. The overview below them offers three reading levels. The worked examples, README and proof reader work offline. Links to the repository and the literature open external sites.
 
-The 70 Lean modules include three that extend Part III to isotropic plates. The proof reader covers 595 indexed theorems, including 104 in Part III. Each entry shows the source, statement, proof and direct dependencies in the index.
+The contents link directly to Parts I–IV. The proof reader covers 971 indexed theorems across 116 Lean modules, including 104 theorems in Part III and 376 in Part IV. Each entry shows the source, statement, proof and direct dependencies in the index.
 
 In Part II, [position a second camera](index.html#ambiguity) to see which deformations it can distinguish. The camera experiments use a moulded flower, a model racing tyre with and without a painted tread mark, and a monarch butterfly. Click the shaded mount or focus the scene and use the arrow keys. The energy calculations refer to the elastic backing.
 
@@ -16,17 +16,20 @@ The [Poisson’s ratio example](index.html#poisson) keeps the optical readings f
 - [Energy and uniqueness for a calibrated record](../formal/DARCIII/PoissonEvidence.lean)
 - [Pulling a uniformly compressed sheet](../formal/DARCIII/PoissonExamples.lean)
 
+In Part IV, [choose a side view](index.html#next-view). Compare **Opposite answers** with **Same energy**. Both views leave two possible turns. Only the second determines the energy at every turn in this example.
+
 ## Source
 
 Edit [page.html](page.html) for the text, [comparison.html](comparison.html) for the comparison of measured forms, [app.js](app.js) for the interactive figures and proof reader, and [style.css](style.css) for the layout. The build also reads the [programme README](../README.md), [citation](../CITATION.cff), [formal indexes](../formal/data/) and [Lean files](../formal/).
 
-The five interactive figures below each have a matching HTML fragment, stylesheet and script. The build embeds them and their data directly in the page.
+The six interactive figures below each have a matching HTML fragment, stylesheet and script. The build embeds them and their data directly in the page.
 
 - [Bunny](bunny.html) uses the [Stanford Bunny](https://graphics.stanford.edu/data/3Dscanrep/) from the Stanford Computer Graphics Laboratory, the [lacquer shader](lacquer.frag) and [mesh and motion data](assets/bunny-data.bin).
 - [Camera experiments](turns.html) embed the [camera and object renderers](camera/). The comparison uses the rendered pixels of the current hypotheses and observation.
 - [Climbing rope](rope.html) uses three 2632 × 1400 path-traced views of the same 24-strand sheath. [Blender source and rendering instructions](braid/) describe the weave, twisted yarns and filament geometry. The magnifier reads the current image at full resolution.
 - [Copper sheet](copper.html) draws the two articulated Franka Panda arms, die and sheet into a shared depth buffer. [Mesh and trajectory sources](panda/) give the joint limits, mount positions, tab dimensions and wrist transforms. The build reads the [HCLTech wordmark](assets/hcltech-logo.svg) from the [official vector artwork](https://www.hcltech.com/themes/custom/hcltech/images/hcltech-logo.svg). The name and mark belong to HCL Technologies Limited.
 - [Koi](koi.html) uses [mesh and motion data](assets/koi-data.bin) and the [studio and scale textures](assets/koi-studio.bin). The graphs use the original membrane law at zero Poisson’s ratio.
+- [Camera selection](sight.html) draws the detector, compatible rotations and energy curve in SVG. The [script](sight.js) solves the side equations with floating-point arithmetic. The [mathematical result](../formal/DARCIVContinuum/Optima.lean) uses exact reals.
 
 The bunny and koi use WebGL 2 when available and include a software renderer. Their scripts decode the compressed records with the browser’s DecompressionStream API.
 

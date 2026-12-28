@@ -43,15 +43,18 @@ def records(n):
     return [json.loads(x) for x in fetch("formal/data/" + n + ".jsonl").decode().splitlines()]
 
 
-# The Part III verifier checks the complete set of named declarations against
-# the source, including the plate law. Use that same inventory for the page.
+# Use the source inventories from the Part III and Part IV verifiers.
 optimisation = runpy.run_path(str(root / "formal/IIItools/check.py"))["inventory"]()
+views = runpy.run_path(str(root / "formal/IVtools/check.py"))["inventory"]()
 g = {t["theorem"]: t for t in records("theorem-dependencies")}
 db = {}
 byfile = {}
-for ix, f in enumerate(("theorems", "signed-theorems", "optimisation-theorems"), 1):
+indexes = ("theorems", "signed-theorems", "optimisation-theorems", "view-theorems")
+for ix, f in enumerate(indexes, 1):
     batch = records(f)
-    if ix == 3:
+    if ix == 4:
+        assert {t["theorem"] for t in batch} == views.keys()
+    elif ix == 3:
         assert {t["theorem"] for t in batch} == optimisation.keys()
     else:
         assert len(batch) == [352, 139][ix - 1]
@@ -77,7 +80,7 @@ for ix, f in enumerate(("theorems", "signed-theorems", "optimisation-theorems"),
             u=g[n]["uses"],
         )
         byfile.setdefault("formal/" + path, n)
-assert len(db) == 352 + 139 + len(optimisation) and db.keys() == g.keys() and all(ref in db for t in db.values() for ref in t["u"])
+assert len(db) == 352 + 139 + len(optimisation) + len(views) and db.keys() == g.keys() and all(ref in db for t in db.values() for ref in t["u"])
 
 
 def proof(k):
@@ -97,6 +100,8 @@ for path, name in {
     "DARCIII/Poisson": "Poisson.oriented_range",
     "DARCIII/PoissonEvidence": "Evidence.poisson_costs_iff",
     "DARCIII/PoissonExamples": "Poisson.half_compression_ratio",
+    "DARCIVContinuum/Optima": "Continuum.Optima.costs",
+    "DARCIVContinuum/Scan": "Continuum.scan_spec",
 }.items():
     key = "formal/" + path + ".lean"
     assert db[proof(name)]["f"] == path + ".lean"
@@ -170,7 +175,7 @@ def embed(page, name, content):
 
 
 page = get(dev / "page.html").replace("@@COUNT@@", str(len(db)))
-figures = ("bunny", "koi", "turns", "rope", "copper")
+figures = ("bunny", "koi", "turns", "rope", "copper", "sight")
 for name in figures:
     page = embed(page, name, get(dev / (name + ".html")).rstrip())
 page = re.sub(r"\[\[([^|]+)\|([^\]]+)\]\]", ref, page)
