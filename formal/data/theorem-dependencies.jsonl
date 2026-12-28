@@ -1,0 +1,576 @@
+{"theorem": "DARC.Optics.Highlight.fixed_or_attached", "module": "DARCOptics.Material", "uses": ["DARC.Optics.Highlight.flat_basis", "DARC.Optics.Highlight.stretch_basis", "DARC.Optics.double_area_gloss", "DARC.Optics.stretchAxis_det"]}
+{"theorem": "DARC.Optics.Highlight.flat_basis", "module": "DARCOptics.Material", "uses": ["DARC.Optics.block_one", "DARC.Optics.flat_gram"]}
+{"theorem": "DARC.Optics.Highlight.glint_moves", "module": "DARCOptics.Material", "uses": ["DARC.Optics.Highlight.flat_basis", "DARC.Optics.Highlight.tilt_det", "DARC.Optics.Highlight.tilt_ortho", "DARC.Optics.basis_normal", "DARC.Optics.elastic_zero_iff", "DARC.Optics.flat_gram", "DARC.Optics.flat_regular", "DARC.director_move"]}
+{"theorem": "DARC.Optics.Highlight.oblique_dimmer", "module": "DARCOptics.Material", "uses": ["DARC.Optics.stretchAxis_det"]}
+{"theorem": "DARC.Optics.Highlight.stretch_basis", "module": "DARCOptics.Material", "uses": ["DARC.Optics.basis_frame", "DARC.Optics.block_det", "DARC.Optics.flat_gram", "DARC.Optics.regular_of_gram_pos", "DARC.Optics.stretchAxis_det"]}
+{"theorem": "DARC.Optics.Highlight.tilt_det", "module": "DARCOptics.Material", "uses": []}
+{"theorem": "DARC.Optics.Highlight.tilt_ortho", "module": "DARCOptics.Material", "uses": []}
+{"theorem": "DARC.Optics.Joint.checks_of_fit", "module": "DARCOptics.Compatibility", "uses": ["DARC.Optics.Joint.determinant"]}
+{"theorem": "DARC.Optics.Joint.compatible_iff", "module": "DARCOptics.Compatibility", "uses": ["DARC.Optics.Joint.checks_of_fit", "DARC.Optics.Joint.determinant", "DARC.Optics.half_turn", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.Joint.continuum", "module": "DARCOptics.Compatibility", "uses": ["DARC.Optics.spread_compose", "DARC.Optics.turn_det", "DARC.Optics.turn_preserves"]}
+{"theorem": "DARC.Optics.Joint.determinant", "module": "DARCOptics.Compatibility", "uses": []}
+{"theorem": "DARC.Optics.Joint.two_maps", "module": "DARCOptics.Compatibility", "uses": ["DARC.Optics.Joint.compatible_iff", "DARC.Optics.two_signs"]}
+{"theorem": "DARC.Optics.Joint.wrong_axis", "module": "DARCOptics.Compatibility", "uses": ["DARC.Optics.Joint.checks_of_fit"]}
+{"theorem": "DARC.Optics.Law.centre_push", "module": "DARCOptics.Law", "uses": []}
+{"theorem": "DARC.Optics.Law.cov_push", "module": "DARCOptics.Law", "uses": []}
+{"theorem": "DARC.Optics.Law.gaussian_push", "module": "DARCOptics.Law", "uses": []}
+{"theorem": "DARC.Optics.Pose.alpha_eq", "module": "DARCOptics.Camera", "uses": ["DARC.Optics.Pose.line_offset", "DARC.Optics.Pose.rotated_pd", "DARC.Optics.advected", "DARC.Optics.integrate_ray"]}
+{"theorem": "DARC.Optics.Pose.footprint_pd", "module": "DARCOptics.Camera", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.view_pd"]}
+{"theorem": "DARC.Optics.Pose.line_offset", "module": "DARCOptics.Camera", "uses": ["DARC.Optics.ray_rebuild"]}
+{"theorem": "DARC.Optics.Pose.local_covariance", "module": "DARCOptics.Observer", "uses": ["DARC.Optics.Pose.split_frame", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARC.Optics.face_view", "DARC.Optics.transported_frame"]}
+{"theorem": "DARC.Optics.Pose.local_metric", "module": "DARCOptics.Observer", "uses": ["DARC.Optics.Pose.split_frame", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARC.Optics.face_view", "DARC.Optics.frame_det", "DARC.Optics.frame_gram"]}
+{"theorem": "DARC.Optics.Pose.observe_metric", "module": "DARCOptics.Observer", "uses": ["DARC.Optics.Pose.local_metric", "DARC.Optics.Pose.sample_eq", "DARC.Optics.area_pos", "DARC.Optics.joint_recovery"]}
+{"theorem": "DARC.Optics.Pose.peak_eq", "module": "DARCOptics.Camera", "uses": ["DARC.Optics.Pose.alpha_eq"]}
+{"theorem": "DARC.Optics.Pose.rotated_pd", "module": "DARCOptics.Camera", "uses": []}
+{"theorem": "DARC.Optics.Pose.sample_eq", "module": "DARCOptics.Observer", "uses": ["DARC.Optics.Pose.alpha_eq", "DARC.Optics.Pose.local_covariance", "DARC.Optics.Splat.target_pd"]}
+{"theorem": "DARC.Optics.Pose.split_frame", "module": "DARCOptics.Observer", "uses": ["DARC.director_properties"]}
+{"theorem": "DARC.Optics.Pose.tagged_motion", "module": "DARCOptics.Observer", "uses": ["DARC.Optics.Pose.local_metric", "DARC.Optics.Pose.sample_eq", "DARC.Optics.Pose.split_frame", "DARC.Optics.area_pos", "DARC.Optics.same_observation", "DARC.Optics.signed_tag"]}
+{"theorem": "DARC.Optics.Reading.area", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.ratio_exact"]}
+{"theorem": "DARC.Optics.Reading.encloses", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.energy_interval"]}
+{"theorem": "DARC.Optics.Reading.exact", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.exact_of_round"]}
+{"theorem": "DARC.Optics.Signed.OneTilt.distinct", "module": "DARCII.OneTilt", "uses": []}
+{"theorem": "DARC.Optics.Signed.OneTilt.final_alias", "module": "DARCII.OneTilt", "uses": []}
+{"theorem": "DARC.Optics.Signed.OneTilt.images_equal", "module": "DARCII.OneTilt", "uses": ["DARC.Optics.Pose.alpha_eq", "DARC.Optics.Signed.OneTilt.local_origin", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.oblique_footprint"]}
+{"theorem": "DARC.Optics.Signed.OneTilt.initial_alias", "module": "DARCII.OneTilt", "uses": []}
+{"theorem": "DARC.Optics.Signed.OneTilt.left_positive", "module": "DARCII.OneTilt", "uses": ["DARC.Optics.block_pd", "DARC.Optics.carry_pd"]}
+{"theorem": "DARC.Optics.Signed.OneTilt.local_origin", "module": "DARCII.OneTilt", "uses": []}
+{"theorem": "DARC.Optics.Signed.OneTilt.maps", "module": "DARCII.OneTilt", "uses": ["DARC.Optics.stretchAxis_det"]}
+{"theorem": "DARC.Optics.Signed.OneTilt.nonzero", "module": "DARCII.OneTilt", "uses": []}
+{"theorem": "DARC.Optics.Signed.OneTilt.one_tilt_insufficient", "module": "DARCII.OneTilt", "uses": ["DARC.Optics.Signed.OneTilt.final_alias", "DARC.Optics.Signed.OneTilt.images_equal", "DARC.Optics.Signed.OneTilt.initial_alias", "DARC.Optics.Signed.OneTilt.left_positive", "DARC.Optics.Signed.OneTilt.maps", "DARC.Optics.Signed.OneTilt.nonzero", "DARC.Optics.Signed.OneTilt.opposite_detected", "DARC.Optics.Signed.OneTilt.right_positive", "DARC.Optics.Signed.advance_pd", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.roughness_reversal"]}
+{"theorem": "DARC.Optics.Signed.OneTilt.opposite_detected", "module": "DARCII.OneTilt", "uses": ["DARC.Optics.Signed.OneTilt.left_positive", "DARC.Optics.Signed.OneTilt.local_origin", "DARC.Optics.Signed.OneTilt.opposite_separates", "DARC.Optics.Signed.OneTilt.right_positive", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.oblique_footprint", "DARC.Optics.Signed.sample_decode"]}
+{"theorem": "DARC.Optics.Signed.OneTilt.opposite_separates", "module": "DARCII.OneTilt", "uses": ["DARC.Optics.Signed.OneTilt.distinct", "DARC.Optics.Signed.OneTilt.initial_alias", "DARC.Optics.Signed.OneTilt.left_positive", "DARC.Optics.Signed.OneTilt.right_positive", "DARC.Optics.Signed.projections_injective"]}
+{"theorem": "DARC.Optics.Signed.OneTilt.right_positive", "module": "DARCII.OneTilt", "uses": ["DARC.Optics.block_pd", "DARC.Optics.carry_pd"]}
+{"theorem": "DARC.Optics.Signed.Rig.measure_eq", "module": "DARCII.Instrument", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.oblique_footprint", "DARC.Optics.Signed.sample_ideal"]}
+{"theorem": "DARC.Optics.Signed.Rig.project_left_inverse", "module": "DARCII.Instrument", "uses": ["DARC.Optics.Signed.Rig.measure_eq", "DARC.Optics.Signed.Rig.recovered", "DARC.Optics.Signed.Rig.weight_recovered", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.local_world", "DARC.Optics.carry_pd"]}
+{"theorem": "DARC.Optics.Signed.Rig.realise", "module": "DARCII.Instrument", "uses": ["DARC.Optics.Signed.Rig.measure_eq", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.local_world", "DARC.Optics.carry_pd"]}
+{"theorem": "DARC.Optics.Signed.Rig.recovered", "module": "DARCII.Instrument", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.from_rays"]}
+{"theorem": "DARC.Optics.Signed.Rig.valid_iff", "module": "DARCII.Instrument", "uses": ["DARC.Optics.Signed.Rig.realise", "DARC.Optics.Signed.Rig.valid_measure", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho"]}
+{"theorem": "DARC.Optics.Signed.Rig.valid_measure", "module": "DARCII.Instrument", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.Signed.Rig.measure_eq", "DARC.Optics.Signed.Rig.recovered", "DARC.Optics.Signed.Rig.weight_recovered", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho"]}
+{"theorem": "DARC.Optics.Signed.Rig.weight_recovered", "module": "DARCII.Instrument", "uses": ["DARC.Optics.Pose.footprint_pd", "DARC.Optics.Signed.Rig.measure_eq", "DARC.Optics.Signed.Rig.recovered", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.attenuation_eq"]}
+{"theorem": "DARC.Optics.Signed.Validated.exists_iff", "module": "DARCII.Fibre", "uses": ["DARC.Optics.Signed.Validated.fits_iff", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.nonzero_tag_unique", "DARC.Optics.Signed.signed_correspondence", "DARC.Optics.Signed.zero_tag_compatible_iff"]}
+{"theorem": "DARC.Optics.Signed.Validated.fits_iff", "module": "DARCII.Fibre", "uses": ["DARC.Optics.Signed.Validated.target_eq", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.coupled_part_one", "DARC.Optics.Signed.fits_rays_iff", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.precision_change", "DARC.Optics.roughness_pd"]}
+{"theorem": "DARC.Optics.Signed.Validated.optical_fibre", "module": "DARCII.Fibre", "uses": ["DARC.Optics.Signed.Validated.fits_iff", "DARC.Optics.Signed.arrow_eq_iff", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.joint_fibre", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.fits_iff_action", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.Symmetry.reading_stabiliser", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.Validated.rotation_family", "module": "DARCII.Fibre", "uses": ["DARC.Optics.Signed.Validated.untagged_fibre", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.proportional_stabiliser", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.Signed.Validated.target_eq", "module": "DARCII.Fibre", "uses": ["DARC.Optics.Signed.front_pd", "DARC.Optics.update_eq"]}
+{"theorem": "DARC.Optics.Signed.Validated.two_maps", "module": "DARCII.Fibre", "uses": ["DARC.Optics.Signed.Validated.untagged_fibre", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.independent_stabiliser", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.Validated.untagged_fibre", "module": "DARCII.Fibre", "uses": ["DARC.Optics.Signed.Validated.optical_fibre", "DARC.Optics.Signed.arrow_eq_iff", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.accepted_iff_parameters", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Signed.accepted_map", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.bulk_of_explanation", "DARC.Optics.Signed.explains_iff", "DARC.Optics.Signed.map_of_explanation"]}
+{"theorem": "DARC.Optics.Signed.accepted_map", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Signed.advance_iff", "DARC.Optics.Signed.decode_fits", "DARC.Optics.Signed.direction_zero_iff", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.stretch_positive"]}
+{"theorem": "DARC.Optics.Signed.accepts_of_coupled", "module": "DARCII.Specular", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.map_of_explanation", "DARC.Optics.Signed.optical_parameters", "DARC.Optics.Signed.raw_unique_iff", "DARC.Optics.Symmetry.mat_injective"]}
+{"theorem": "DARC.Optics.Signed.adapted_chol", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.adapted_transport", "DARC.Optics.Signed.unwhiten", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.Signed.adapted_det", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.adapted_chol", "DARC.Optics.Signed.adapted_one"]}
+{"theorem": "DARC.Optics.Signed.adapted_factor", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.adapted_chol", "DARC.Optics.Signed.adapted_one", "DARC.Optics.spread_compose", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.Signed.adapted_one", "module": "DARCII.Decoder", "uses": []}
+{"theorem": "DARC.Optics.Signed.adapted_positive", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.adapted_det", "DARC.Optics.Signed.radius_pos", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.Signed.adapted_transport", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.columns_mul", "DARC.Optics.Signed.mate_transport"]}
+{"theorem": "DARC.Optics.Signed.advance_compose", "module": "DARCII.Augmented", "uses": ["DARC.Optics.block_mul"]}
+{"theorem": "DARC.Optics.Signed.advance_iff", "module": "DARCII.Augmented", "uses": ["DARC.Optics.Signed.advance_pd", "DARC.Optics.Signed.covariance_ext", "DARC.Optics.Signed.direction_advance", "DARC.Optics.Signed.front_advance", "DARC.Optics.Signed.normal_advance", "DARC.Optics.Signed.normal_positive", "DARC.Optics.Signed.stretch_advance"]}
+{"theorem": "DARC.Optics.Signed.advance_pd", "module": "DARCII.Correlation", "uses": ["DARC.Optics.block_det", "DARC.Optics.carry_pd"]}
+{"theorem": "DARC.Optics.Signed.aligned_splat_zero", "module": "DARCII.Shell", "uses": ["DARC.Optics.Pose.split_frame", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARC.Optics.transported_frame"]}
+{"theorem": "DARC.Optics.Signed.arrow_eq_iff", "module": "DARCII.Intersection", "uses": ["DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one"]}
+{"theorem": "DARC.Optics.Signed.augmented_equivariance", "module": "DARCII.Augmented", "uses": ["DARC.Optics.Signed.advance_compose", "DARC.Optics.Signed.advance_pd", "DARC.Optics.Signed.direction_advance", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.material_ext", "DARC.Optics.Signed.surface_evolves", "DARC.Optics.Symmetry.calibration_equivariant", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.factor_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.Symmetry.surface_ext", "DARC.Optics.block_one", "DARC.Optics.roughness_compose", "DARC.Optics.roughness_pd", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.augmented_unique_iff", "module": "DARCII.Intersection", "uses": ["DARC.Optics.Signed.joint_unique_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.fits_iff_action", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.Symmetry.reading_stabiliser", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.axes_det", "module": "DARCII.Views", "uses": []}
+{"theorem": "DARC.Optics.Signed.axes_ortho", "module": "DARCII.Views", "uses": []}
+{"theorem": "DARC.Optics.Signed.bulk_of_explanation", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Signed.advance_iff", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.explains_iff", "DARC.Optics.Symmetry.det_pos"]}
+{"theorem": "DARC.Optics.Signed.captured_projections", "module": "DARCII.Rays", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.oblique_footprint", "DARC.Optics.Signed.sample_decode"]}
+{"theorem": "DARC.Optics.Signed.centre_invisible", "module": "DARCII.Rays", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.sample_ideal"]}
+{"theorem": "DARC.Optics.Signed.columns_mul", "module": "DARCII.Decoder", "uses": []}
+{"theorem": "DARC.Optics.Signed.compensated_covariance", "module": "DARCII.Shear", "uses": ["DARC.Optics.Signed.normal_positive", "DARC.Optics.Signed.reassemble"]}
+{"theorem": "DARC.Optics.Signed.coupled_calibration", "module": "DARCII.Specular", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.explains_iff", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.spatial_peaks", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.area_of_peaks", "DARC.Optics.height_from_signals", "DARC.Optics.precision_change", "DARC.Optics.precision_eq", "DARC.Optics.roughness_pd", "DARC.Optics.update_eq"]}
+{"theorem": "DARC.Optics.Signed.coupled_parameters_iff", "module": "DARCII.Specular", "uses": ["DARC.Optics.Signed.accepted_map", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.map_of_explanation", "DARC.Optics.Signed.optical_parameters", "DARC.Optics.Signed.realise_joint", "DARC.Optics.Symmetry.mat_injective"]}
+{"theorem": "DARC.Optics.Signed.coupled_part_one", "module": "DARCII.Specular", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.coupled_calibration", "DARC.Optics.Signed.fits_rays_iff"]}
+{"theorem": "DARC.Optics.Signed.coupled_reversal", "module": "DARCII.Specular", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.reverse_explanation", "DARC.Optics.Signed.roughness_reversal", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.reverse_mat"]}
+{"theorem": "DARC.Optics.Signed.coupled_unique_iff", "module": "DARCII.Specular", "uses": ["DARC.Optics.Signed.accepted_map", "DARC.Optics.Signed.accepts_of_coupled", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.coupled_reversal", "DARC.Optics.Signed.map_of_explanation", "DARC.Optics.Signed.realise_joint", "DARC.Optics.Symmetry.mat_injective"]}
+{"theorem": "DARC.Optics.Signed.covariance_ext", "module": "DARCII.Augmented", "uses": ["DARC.Optics.Signed.mixed_from_direction", "DARC.Optics.Signed.reassemble"]}
+{"theorem": "DARC.Optics.Signed.decode_covariance", "module": "DARCII.Correlation", "uses": ["DARC.Optics.Signed.decode_of_fit", "DARC.Optics.Signed.direction_advance", "DARC.Optics.Signed.direction_zero_iff", "DARC.Optics.Signed.front_advance", "DARC.Optics.Signed.front_pd"]}
+{"theorem": "DARC.Optics.Signed.decode_fits", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.adapted_det", "DARC.Optics.Signed.adapted_factor", "DARC.Optics.Signed.adapted_positive", "DARC.Optics.Signed.decode_frame", "DARC.Optics.Signed.decode_vector", "DARC.Optics.Signed.radius_pos", "DARC.Optics.spread_compose", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.Signed.decode_frame", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.adapted_positive"]}
+{"theorem": "DARC.Optics.Signed.decode_of_fit", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.decode_transport"]}
+{"theorem": "DARC.Optics.Signed.decode_transport", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.adapted_positive", "DARC.Optics.Signed.adapted_transport"]}
+{"theorem": "DARC.Optics.Signed.decode_vector", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.columns_mul", "DARC.Optics.Signed.decode_frame"]}
+{"theorem": "DARC.Optics.Signed.directed_stabiliser_iff", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.arrow_eq_iff", "DARC.Optics.Signed.decode_of_fit", "DARC.Optics.Signed.decode_transport", "DARC.Optics.Signed.half_turn_obstruction", "DARC.Optics.Signed.joint_injective_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_injective", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.direction_advance", "module": "DARCII.Correlation", "uses": ["DARC.Optics.Signed.mixed_advance", "DARC.Optics.Signed.normal_advance"]}
+{"theorem": "DARC.Optics.Signed.direction_zero_iff", "module": "DARCII.Correlation", "uses": ["DARC.Optics.Signed.normal_positive"]}
+{"theorem": "DARC.Optics.Signed.equal_scans", "module": "DARCII.Rays", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.world_from_rays"]}
+{"theorem": "DARC.Optics.Signed.exists_advance_iff", "module": "DARCII.Augmented", "uses": ["DARC.Optics.Signed.advance_iff", "DARC.Optics.Signed.stretch_positive"]}
+{"theorem": "DARC.Optics.Signed.explains_iff", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Signed.Rig.realise", "DARC.Optics.Signed.Rig.recovered", "DARC.Optics.Signed.Rig.valid_measure", "DARC.Optics.Signed.Rig.weight_recovered", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.local_world", "DARC.Optics.Signed.world_carry", "DARC.Optics.Signed.world_components", "DARC.Optics.Signed.world_positive", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.carry_pd"]}
+{"theorem": "DARC.Optics.Signed.fits_rays_iff", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.exists_advance_iff", "DARC.Optics.Signed.explains_iff", "DARC.Optics.Symmetry.det_pos"]}
+{"theorem": "DARC.Optics.Signed.free_shear_obstruction", "module": "DARCII.Shear", "uses": ["DARC.Optics.Signed.compensated_covariance", "DARC.Optics.Signed.roughness_reversal", "DARC.Optics.Signed.shear_det", "DARC.Optics.Signed.shear_nonzero", "DARC.Optics.Symmetry.halfTurn_ne_one", "DARC.Optics.Symmetry.mat_injective", "DARC.Optics.Symmetry.reverse_mat"]}
+{"theorem": "DARC.Optics.Signed.from_rays", "module": "DARCII.Rays", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.captured_projections", "DARC.Optics.Signed.recover_cov"]}
+{"theorem": "DARC.Optics.Signed.front_advance", "module": "DARCII.Correlation", "uses": []}
+{"theorem": "DARC.Optics.Signed.front_pd", "module": "DARCII.Correlation", "uses": ["DARC.Optics.view_pd"]}
+{"theorem": "DARC.Optics.Signed.half_turn_obstruction", "module": "DARCII.Intersection", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.halfTurn_fixes", "DARC.Optics.Symmetry.halfTurn_ne_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.ideal_decode", "module": "DARCII.Rays", "uses": ["DARC.Optics.angularForm_eq", "DARC.Optics.attenuation_eq", "DARC.Optics.peak_pos", "DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.Signed.in_plane_positive", "module": "DARCII.Shell", "uses": ["DARC.Optics.Pose.local_metric", "DARC.Optics.area_pos"]}
+{"theorem": "DARC.Optics.Signed.indistinguishable", "module": "DARCII.Correspondence", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.Signed.roughness_reversal", "DARC.Optics.Signed.world_carry", "DARC.Optics.Signed.zero_mixed_reversal"]}
+{"theorem": "DARC.Optics.Signed.joint_checks", "module": "DARCII.Specular", "uses": ["DARC.Optics.Joint.checks_of_fit", "DARC.Optics.Signed.accepted_map", "DARC.Optics.Signed.coupled_part_one", "DARC.Optics.Signed.realise_joint"]}
+{"theorem": "DARC.Optics.Signed.joint_fibre", "module": "DARCII.Intersection", "uses": []}
+{"theorem": "DARC.Optics.Signed.joint_injective_iff", "module": "DARCII.Intersection", "uses": ["DARC.Optics.Signed.joint_fibre"]}
+{"theorem": "DARC.Optics.Signed.joint_unique_iff", "module": "DARCII.Intersection", "uses": ["DARC.Optics.Signed.joint_fibre", "DARC.Optics.Signed.joint_injective_iff"]}
+{"theorem": "DARC.Optics.Signed.local_world", "module": "DARCII.Rays", "uses": []}
+{"theorem": "DARC.Optics.Signed.map_of_explanation", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.decode_covariance", "DARC.Optics.Signed.explains_iff", "DARC.Optics.Symmetry.det_pos"]}
+{"theorem": "DARC.Optics.Signed.mate_transport", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Joint.determinant", "DARC.Optics.signed_area"]}
+{"theorem": "DARC.Optics.Signed.material_ext", "module": "DARCII.Augmented", "uses": []}
+{"theorem": "DARC.Optics.Signed.material_observable_iff", "module": "DARCII.Augmented", "uses": ["DARC.Optics.Signed.directed_stabiliser_iff", "DARC.Optics.Signed.direction_zero_iff", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.joint_injective_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.mixed_advance", "module": "DARCII.Correlation", "uses": []}
+{"theorem": "DARC.Optics.Signed.mixed_from_direction", "module": "DARCII.Augmented", "uses": ["DARC.Optics.Signed.normal_positive"]}
+{"theorem": "DARC.Optics.Signed.nonzero_tag_unique", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.arrow_eq_iff", "DARC.Optics.Signed.augmented_unique_iff", "DARC.Optics.Signed.directed_stabiliser_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.normal_advance", "module": "DARCII.Correlation", "uses": []}
+{"theorem": "DARC.Optics.Signed.normal_positive", "module": "DARCII.Correlation", "uses": []}
+{"theorem": "DARC.Optics.Signed.oblique_footprint", "module": "DARCII.Views", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho"]}
+{"theorem": "DARC.Optics.Signed.optical_existence_iff", "module": "DARCII.Fibre", "uses": ["DARC.Optics.Signed.Validated.exists_iff", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.validated_of_coupled"]}
+{"theorem": "DARC.Optics.Signed.optical_parameters", "module": "DARCII.Specular", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.bulk_of_explanation", "DARC.Optics.Signed.coupled_calibration"]}
+{"theorem": "DARC.Optics.Signed.optical_reconstruction", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.Signed.Rig.recovered", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.decode_covariance", "DARC.Optics.Signed.stretch_advance", "DARC.Optics.Signed.world_components", "DARC.Optics.Signed.world_positive", "DARC.Optics.carry_pd"]}
+{"theorem": "DARC.Optics.Signed.projections_injective", "module": "DARCII.Views", "uses": ["DARC.Optics.Signed.recover_cov"]}
+{"theorem": "DARC.Optics.Signed.radius_formula", "module": "DARCII.Decoder", "uses": ["DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.Signed.radius_pos", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.radius_formula"]}
+{"theorem": "DARC.Optics.Signed.radius_transport", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.radius_formula", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.raw_unique_iff", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Signed.accepted_map", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.fits_rays_iff", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.map_of_explanation", "DARC.Optics.Signed.radius_transport", "DARC.Optics.Signed.realise_accepted", "DARC.Optics.Signed.reverse_explanation", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.mat_injective"]}
+{"theorem": "DARC.Optics.Signed.realise_accepted", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Signed.accepted_map", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.explains_iff"]}
+{"theorem": "DARC.Optics.Signed.realise_joint", "module": "DARCII.Specular", "uses": ["DARC.Optics.Signed.accepted_map", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.realise_accepted"]}
+{"theorem": "DARC.Optics.Signed.reassemble", "module": "DARCII.Correlation", "uses": ["DARC.Optics.Signed.symmetric_entry"]}
+{"theorem": "DARC.Optics.Signed.recover_cov", "module": "DARCII.Views", "uses": ["DARC.Optics.Signed.reassemble", "DARC.Optics.Signed.recover_mixed", "DARC.Optics.Signed.recover_normal"]}
+{"theorem": "DARC.Optics.Signed.recover_mixed", "module": "DARCII.Views", "uses": ["DARC.Optics.Signed.tilted_entries"]}
+{"theorem": "DARC.Optics.Signed.recover_normal", "module": "DARCII.Views", "uses": ["DARC.Optics.Signed.tilted_entries"]}
+{"theorem": "DARC.Optics.Signed.relative_on_tangents", "module": "DARCII.Shell", "uses": ["DARC.Optics.Signed.in_plane_positive"]}
+{"theorem": "DARC.Optics.Signed.relative_positive", "module": "DARCII.Shell", "uses": ["DARC.Optics.Signed.in_plane_positive"]}
+{"theorem": "DARC.Optics.Signed.reversal_iff", "module": "DARCII.Correlation", "uses": ["DARC.Optics.Signed.direction_advance", "DARC.Optics.Signed.direction_zero_iff", "DARC.Optics.Signed.zero_mixed_reversal", "DARC.Optics.signed_tag"]}
+{"theorem": "DARC.Optics.Signed.reverse_explanation", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.explains_iff", "DARC.Optics.Signed.zero_mixed_reversal", "DARC.Optics.Symmetry.halfTurn_ne_one", "DARC.Optics.Symmetry.reverse_mat"]}
+{"theorem": "DARC.Optics.Signed.roughness_reversal", "module": "DARCII.Specular", "uses": []}
+{"theorem": "DARC.Optics.Signed.sample_decode", "module": "DARCII.Rays", "uses": ["DARC.Optics.Pose.footprint_pd", "DARC.Optics.Signed.ideal_decode", "DARC.Optics.Signed.sample_ideal"]}
+{"theorem": "DARC.Optics.Signed.sample_ideal", "module": "DARCII.Rays", "uses": ["DARC.Optics.Pose.alpha_eq", "DARC.Optics.Pose.peak_eq"]}
+{"theorem": "DARC.Optics.Signed.shear_det", "module": "DARCII.Shear", "uses": []}
+{"theorem": "DARC.Optics.Signed.shear_nonzero", "module": "DARCII.Shear", "uses": ["DARC.Optics.Signed.normal_positive"]}
+{"theorem": "DARC.Optics.Signed.shell_coordinates", "module": "DARCII.Shell", "uses": ["DARC.Optics.Pose.split_frame", "DARC.Optics.Signed.relative_on_tangents", "DARC.Optics.area_pos", "DARC.Optics.block_mul", "DARC.Optics.frame_det", "DARC.Optics.shell_on_frame"]}
+{"theorem": "DARC.Optics.Signed.shell_reconstruction", "module": "DARCII.Shell", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.optical_reconstruction", "DARC.Optics.Signed.relative_positive", "DARC.Optics.Signed.shell_coordinates", "DARC.Optics.Signed.shell_tangent_image", "DARC.Optics.tangent_step_pos"]}
+{"theorem": "DARC.Optics.Signed.shell_tangent_image", "module": "DARCII.Shell", "uses": ["DARC.Optics.shell_on_frame"]}
+{"theorem": "DARC.Optics.Signed.signed_correspondence", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.arrow_eq_iff", "DARC.Optics.Signed.augmented_unique_iff", "DARC.Optics.Signed.decode_fits", "DARC.Optics.Signed.decode_of_fit", "DARC.Optics.Signed.directed_stabiliser_iff", "DARC.Optics.Signed.radius_transport", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.signed_observability", "module": "DARCII.Correspondence", "uses": ["DARC.Optics.Signed.Rig.recovered", "DARC.Optics.Signed.accepts_of_coupled", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.coupled_part_one", "DARC.Optics.Signed.coupled_unique_iff", "DARC.Optics.Signed.optical_parameters", "DARC.Optics.Signed.optical_reconstruction", "DARC.Optics.Symmetry.mat_lift"]}
+{"theorem": "DARC.Optics.Signed.spatial_peaks", "module": "DARCII.Specular", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.fits_rays_iff", "DARC.Optics.Signed.valid_peak"]}
+{"theorem": "DARC.Optics.Signed.spatial_unique_iff", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Signed.decode_fits", "DARC.Optics.Signed.decode_of_fit", "DARC.Optics.Signed.radius_transport"]}
+{"theorem": "DARC.Optics.Signed.stabiliser_intersection", "module": "DARCII.Intersection", "uses": []}
+{"theorem": "DARC.Optics.Signed.stretch_advance", "module": "DARCII.Correlation", "uses": ["DARC.Optics.Signed.normal_advance", "DARC.Optics.Signed.normal_positive"]}
+{"theorem": "DARC.Optics.Signed.stretch_positive", "module": "DARCII.Augmented", "uses": ["DARC.Optics.Signed.normal_positive"]}
+{"theorem": "DARC.Optics.Signed.surface_evolves", "module": "DARCII.Augmented", "uses": ["DARC.Optics.Signed.advance_compose", "DARC.Optics.Signed.advance_pd", "DARC.Optics.Signed.front_advance", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.material_ext", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.factor_pos", "DARC.Optics.Symmetry.surface_ext", "DARC.Optics.block_one", "DARC.Optics.roughness_compose", "DARC.Optics.roughness_pd", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Signed.symmetric_entry", "module": "DARCII.Correlation", "uses": []}
+{"theorem": "DARC.Optics.Signed.tilted_entries", "module": "DARCII.Views", "uses": ["DARC.Optics.Signed.symmetric_entry"]}
+{"theorem": "DARC.Optics.Signed.unwhiten", "module": "DARCII.Decoder", "uses": ["DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.Signed.valid_peak", "module": "DARCII.Specular", "uses": []}
+{"theorem": "DARC.Optics.Signed.validated_of_coupled", "module": "DARCII.Fibre", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.coupled_calibration", "DARC.Optics.Signed.explains_iff", "DARC.Optics.Signed.optical_parameters", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.precision_eq", "DARC.Optics.roughness_pd"]}
+{"theorem": "DARC.Optics.Signed.world_carry", "module": "DARCII.Reconstruction", "uses": []}
+{"theorem": "DARC.Optics.Signed.world_components", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Signed.local_world", "DARC.Optics.Signed.world_carry"]}
+{"theorem": "DARC.Optics.Signed.world_det", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.block_det"]}
+{"theorem": "DARC.Optics.Signed.world_from_rays", "module": "DARCII.Rays", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.from_rays", "DARC.Optics.Signed.world_local"]}
+{"theorem": "DARC.Optics.Signed.world_local", "module": "DARCII.Rays", "uses": []}
+{"theorem": "DARC.Optics.Signed.world_positive", "module": "DARCII.Reconstruction", "uses": ["DARC.Optics.Signed.world_det"]}
+{"theorem": "DARC.Optics.Signed.zero_iff_block", "module": "DARCII.Correlation", "uses": ["DARC.Optics.Signed.reassemble"]}
+{"theorem": "DARC.Optics.Signed.zero_mixed_reversal", "module": "DARCII.Correlation", "uses": ["DARC.Optics.Signed.zero_iff_block", "DARC.Optics.block_mul", "DARC.Optics.block_transpose"]}
+{"theorem": "DARC.Optics.Signed.zero_tag_compatible_iff", "module": "DARCII.Decoder", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.fits_iff_action", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.Symmetry.orbit_iff_checks", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Splat.measure_eq", "module": "DARCOptics.Opacity", "uses": ["DARC.Optics.Splat.source_pd", "DARC.Optics.Splat.target_pd", "DARC.Optics.updatedDet_eq"]}
+{"theorem": "DARC.Optics.Splat.measure_matches", "module": "DARCOptics.Opacity", "uses": ["DARC.Optics.Splat.measure_eq", "DARC.Optics.Splat.read_matches"]}
+{"theorem": "DARC.Optics.Splat.read_matches", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.read_reference", "DARC.Optics.read_transport"]}
+{"theorem": "DARC.Optics.Splat.source_pd", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.reference_pd"]}
+{"theorem": "DARC.Optics.Splat.target_pd", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.transported_pd"]}
+{"theorem": "DARC.Optics.Symmetry.action_eq_iff", "module": "DARCOptics.Equivariance", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.area_unique", "module": "DARCOptics.Orbit", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.relative_invariants", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.calibration_equivariant", "module": "DARCOptics.Equivariance", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.factor_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.surface_ext", "DARC.Optics.precision_change", "DARC.Optics.roughness_compose", "DARC.Optics.roughness_pd", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.circular_metric", "module": "DARCOptics.Identifiability", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.circular_stabiliser", "module": "DARCOptics.Identifiability", "uses": ["DARC.Optics.Symmetry.action_eq_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mem_rotations", "DARC.Optics.Symmetry.stabiliser_det", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.congruence", "module": "DARCOptics.Equivariance", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.conjugate_stabiliser", "module": "DARCOptics.Stabiliser", "uses": ["DARC.Optics.Symmetry.action_eq_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.proportional_fix", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.correspondence", "module": "DARCOptics.Correspondence", "uses": ["DARC.Optics.Symmetry.action_eq_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.fibre_coset", "DARC.Optics.Symmetry.fits_iff_action", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.independent_stabiliser", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.Symmetry.measured_fibre", "DARC.Optics.Symmetry.orbit_iff_checks", "DARC.Optics.Symmetry.proportional_stabiliser", "DARC.Optics.Symmetry.strain_iff", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.Symmetry.det_pos", "module": "DARCOptics.Equivariance", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.determined_iff", "module": "DARCOptics.Identifiability", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.fibre_coset", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.extra_symmetry", "module": "DARCOptics.Identifiability", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.halfTurn_mat", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.Symmetry.mem_rotations", "DARC.Optics.Symmetry.proportional_fix", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optics.symmetric₂", "DARC.Optics.turn_det", "DARC.Optics.turn_preserves"]}
+{"theorem": "DARC.Optics.Symmetry.factor_pos", "module": "DARCOptics.Equivariance", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.fibre_coset", "module": "DARCOptics.Orbit", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.fits_iff_action", "module": "DARCOptics.Orbit", "uses": ["DARC.Optics.Symmetry.action_eq_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.fixes_all_iff", "module": "DARCOptics.Correspondence", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.halfTurn_fixes", "DARC.Optics.Symmetry.independent_stabiliser", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optics.stretchAxis_det"]}
+{"theorem": "DARC.Optics.Symmetry.forms_ext", "module": "DARCOptics.Equivariance", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.frame_covariance", "module": "DARCOptics.Stabiliser", "uses": ["DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.Symmetry.halfTurn_central", "module": "DARCOptics.Stabiliser", "uses": ["DARC.Optics.Symmetry.mat_injective"]}
+{"theorem": "DARC.Optics.Symmetry.halfTurn_fixes", "module": "DARCOptics.Stabiliser", "uses": ["DARC.Optics.Symmetry.action_eq_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.halfTurn_mat", "module": "DARCOptics.Stabiliser", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.halfTurn_ne_one", "module": "DARCOptics.Stabiliser", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.halfTurn_sq", "module": "DARCOptics.Stabiliser", "uses": ["DARC.Optics.Symmetry.mat_injective"]}
+{"theorem": "DARC.Optics.Symmetry.independent_fibre", "module": "DARCOptics.Stabiliser", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.fibre_coset", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.halfTurn_fixes", "DARC.Optics.Symmetry.independent_stabiliser", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.independent_observable", "module": "DARCOptics.Identifiability", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.determined_iff", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.halfTurn_fixes", "DARC.Optics.Symmetry.independent_stabiliser", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.independent_stabiliser", "module": "DARCOptics.Stabiliser", "uses": ["DARC.Optics.Symmetry.action_eq_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.halfTurn_fixes", "DARC.Optics.Symmetry.halfTurn_mat", "DARC.Optics.Symmetry.mat_injective", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.Symmetry.stabiliser_det", "DARC.Optics.singular_iff", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optics.two_signs"]}
+{"theorem": "DARC.Optics.Symmetry.mat_injective", "module": "DARCOptics.Equivariance", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.mat_inv", "module": "DARCOptics.Equivariance", "uses": ["DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one"]}
+{"theorem": "DARC.Optics.Symmetry.mat_lift", "module": "DARCOptics.Equivariance", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.mat_mul", "module": "DARCOptics.Equivariance", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.mat_one", "module": "DARCOptics.Equivariance", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.measured_fibre", "module": "DARCOptics.Orbit", "uses": ["DARC.Optics.Symmetry.action_eq_iff", "DARC.Optics.Symmetry.area_unique", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.fibre_coset", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.mem_rotations", "module": "DARCOptics.Stabiliser", "uses": ["DARC.Optics.Symmetry.action_eq_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.stabiliser_det", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.metric_iff", "module": "DARCOptics.Identifiability", "uses": ["DARC.Optics.Symmetry.circular_stabiliser", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.extra_symmetry", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.independent_observable", "DARC.Optics.Symmetry.metric_stabiliser_iff", "DARC.Optics.Symmetry.proportional_invariant", "DARC.Optics.Symmetry.reverse_mat", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.metric_mul", "module": "DARCOptics.Identifiability", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.metric_stabiliser_iff", "module": "DARCOptics.Identifiability", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mem_rotations", "DARC.Optics.Symmetry.metric_mul", "DARC.Optics.Symmetry.stabiliser_det", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.observed_orbit", "module": "DARCOptics.Correspondence", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.fits_iff_action", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.Symmetry.scan_action", "DARC.Optics.area_pos", "DARC.Optics.observeAt_eq", "DARC.Optics.planar_det", "DARC.Optics.precision_eq", "DARC.Optics.spatial_eq", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.orbit_iff_checks", "module": "DARCOptics.Orbit", "uses": ["DARC.Optics.Joint.checks_of_fit", "DARC.Optics.Joint.compatible_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.fits_iff_action", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.orbit_iff_signature", "module": "DARCOptics.Orbit", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.Symmetry.orbit_iff_checks", "DARC.Optics.Symmetry.signature_invariant", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.pencil_relative", "module": "DARCOptics.Orbit", "uses": ["DARC.Optics.Joint.determinant", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.proportional_fix", "module": "DARCOptics.Stabiliser", "uses": ["DARC.Optics.Symmetry.action_eq_iff", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.proportional_invariant", "module": "DARCOptics.Identifiability", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.proportional_stabiliser", "module": "DARCOptics.Stabiliser", "uses": ["DARC.Optics.Symmetry.conjugate_stabiliser", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.frame_covariance", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.Symmetry.reading_stabiliser", "module": "DARCOptics.Orbit", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.Symmetry.stabiliser_det", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.relative_invariants", "module": "DARCOptics.Orbit", "uses": ["DARC.Optics.Joint.checks_of_fit", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.reverse_mat", "module": "DARCOptics.Stabiliser", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.scan_action", "module": "DARCOptics.Equivariance", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.area_of_peaks", "DARC.Optics.height_from_signals", "DARC.Optics.precision_change", "DARC.Optics.roughness_pd", "DARC.Optics.spatial_eq", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optics.update_eq"]}
+{"theorem": "DARC.Optics.Symmetry.shell_action", "module": "DARCOptics.Correspondence", "uses": ["DARC.Optics.basis_det", "DARC.Optics.basis_ortho", "DARC.Optics.precision_change", "DARC.Optics.tangent_step_det", "DARC.Optics.tangent_step_pos", "DARC.Optics.tracked_footprint"]}
+{"theorem": "DARC.Optics.Symmetry.signature_invariant", "module": "DARCOptics.Orbit", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.relative_invariants", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.stabiliser_det", "module": "DARCOptics.Orbit", "uses": ["DARC.Optics.Symmetry.area_unique", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mat_one", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.stabiliser_dichotomy", "module": "DARCOptics.Identifiability", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.extra_symmetry", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.independent_stabiliser", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.stabiliser_iff_rotation", "module": "DARCOptics.Stabiliser", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.mem_rotations", "DARC.Optics.Symmetry.proportional_stabiliser", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.Symmetry.strain_eq_iff", "module": "DARCOptics.Identifiability", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.strain_iff", "module": "DARCOptics.Identifiability", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.metric_iff", "DARC.Optics.Symmetry.strain_eq_iff", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.Symmetry.surface_ext", "module": "DARCOptics.Equivariance", "uses": []}
+{"theorem": "DARC.Optics.Symmetry.uniform_strain_iff", "module": "DARCOptics.Correspondence", "uses": ["DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.forms_ext", "DARC.Optics.Symmetry.frame_covariance", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.Symmetry.strain_iff", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optics.stretchAxis_det", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.System.accepted_bounds", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.System.armijo_sandwich", "DARC.Optics.System.read_matches"]}
+{"theorem": "DARC.Optics.System.armijo_iff", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.System.exact_total"]}
+{"theorem": "DARC.Optics.System.armijo_sandwich", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.System.enclosure"]}
+{"theorem": "DARC.Optics.System.decompose", "module": "DARCOptics.Certificate", "uses": []}
+{"theorem": "DARC.Optics.System.enclosure", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.Reading.encloses", "DARC.Optics.System.decompose"]}
+{"theorem": "DARC.Optics.System.exact_total", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.Reading.exact", "DARC.Optics.System.enclosure"]}
+{"theorem": "DARC.Optics.System.exists_certified_step", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.System.accepted_bounds", "DARC.shell_step"]}
+{"theorem": "DARC.Optics.System.read_matches", "module": "DARCOptics.Certificate", "uses": ["DARC.Optics.Splat.read_matches", "DARC.Patch.quality_tangents"]}
+{"theorem": "DARC.Optics.advected", "module": "DARCOptics.Rays", "uses": []}
+{"theorem": "DARC.Optics.alternative_regular", "module": "DARCOptics.Ambiguity", "uses": ["DARC.Optics.regular_of_gram_pos"]}
+{"theorem": "DARC.Optics.alternative_target", "module": "DARCOptics.Ambiguity", "uses": ["DARC.Optics.same_target"]}
+{"theorem": "DARC.Optics.ambiguity", "module": "DARCOptics.Ambiguity", "uses": ["DARC.Optics.alternative_regular", "DARC.Optics.alternative_target", "DARC.Optics.elastic_zero_iff", "DARC.Optics.flat_gram", "DARC.Optics.flat_regular", "DARC.Optics.strain_identity", "DARC.affine_exact"]}
+{"theorem": "DARC.Optics.angularForm_eq", "module": "DARCOptics.Angular", "uses": []}
+{"theorem": "DARC.Optics.angular_law", "module": "DARCOptics.JointLaws", "uses": ["DARC.Optics.Law.centre_push", "DARC.Optics.Law.cov_push", "DARC.Optics.Law.gaussian_push", "DARC.Optics.camera_rows", "DARC.Optics.centred_one", "DARC.Optics.slope_marginal", "DARC.Optics.slope_push", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.anisotropic_pd", "module": "DARCOptics.Ambiguity", "uses": []}
+{"theorem": "DARC.Optics.area_from_rays", "module": "DARCOptics.Coupling", "uses": ["DARC.Optics.area_of_peaks", "DARC.Optics.area_pos", "DARC.Optics.face_peak_eq", "DARC.Optics.planar_det"]}
+{"theorem": "DARC.Optics.area_of_peaks", "module": "DARCOptics.Coupling", "uses": ["DARC.Optics.attenuation_eq", "DARC.Optics.depth_area", "DARC.Optics.peak_pos", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.area_pos", "module": "DARCOptics.Tangent", "uses": ["DARC.Optics.gram_pos"]}
+{"theorem": "DARC.Optics.areas", "module": "DARCOptics.Geometry", "uses": []}
+{"theorem": "DARC.Optics.attenuation_eq", "module": "DARCOptics.Coupling", "uses": ["DARC.Optics.log_transmission"]}
+{"theorem": "DARC.Optics.axis_precision", "module": "DARCOptics.Rays", "uses": []}
+{"theorem": "DARC.Optics.axis_zero", "module": "DARCOptics.Rays", "uses": []}
+{"theorem": "DARC.Optics.basis_det", "module": "DARCOptics.Tangent", "uses": ["DARC.Optics.area_pos", "DARC.Optics.block_det", "DARC.Optics.frame_det", "DARC.Optics.planar_det"]}
+{"theorem": "DARC.Optics.basis_frame", "module": "DARCOptics.Tangent", "uses": ["DARC.Optics.area_pos", "DARC.Optics.block_mul", "DARC.Optics.planar_det"]}
+{"theorem": "DARC.Optics.basis_normal", "module": "DARCOptics.Tangent", "uses": ["DARC.Optics.basis_frame"]}
+{"theorem": "DARC.Optics.basis_ortho", "module": "DARCOptics.Tangent", "uses": ["DARC.Optics.area_pos", "DARC.Optics.block_mul", "DARC.Optics.block_one", "DARC.Optics.block_transpose", "DARC.Optics.frame_gram", "DARC.Optics.planar_det", "DARC.Optics.planar_metric"]}
+{"theorem": "DARC.Optics.basis_rotates", "module": "DARCOptics.Material", "uses": ["DARC.director_move", "DARC.triad_move"]}
+{"theorem": "DARC.Optics.block_det", "module": "DARCOptics.Tangent", "uses": []}
+{"theorem": "DARC.Optics.block_mul", "module": "DARCOptics.Geometry", "uses": []}
+{"theorem": "DARC.Optics.block_one", "module": "DARCOptics.Tangent", "uses": []}
+{"theorem": "DARC.Optics.block_pd", "module": "DARCOptics.Geometry", "uses": ["DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.block_transpose", "module": "DARCOptics.Tangent", "uses": []}
+{"theorem": "DARC.Optics.brighter_iff", "module": "DARCOptics.Specular", "uses": []}
+{"theorem": "DARC.Optics.broaden_pd", "module": "DARCOptics.Probes", "uses": []}
+{"theorem": "DARC.Optics.camera_rows", "module": "DARCOptics.Geometry", "uses": ["DARC.Optics.project"]}
+{"theorem": "DARC.Optics.camera_transfer", "module": "DARCOptics.Camera", "uses": ["DARC.Optics.Pose.alpha_eq", "DARC.Optics.Pose.footprint_pd"]}
+{"theorem": "DARC.Optics.capture_eq", "module": "DARCOptics.Probes", "uses": ["DARC.Optics.broaden_pd", "DARC.Optics.signal_eq"]}
+{"theorem": "DARC.Optics.carry_pd", "module": "DARCOptics.Forward", "uses": []}
+{"theorem": "DARC.Optics.centred_map", "module": "DARCOptics.Density", "uses": ["DARC.Optics.advected", "DARC.Optics.map_density"]}
+{"theorem": "DARC.Optics.centred_one", "module": "DARCOptics.Density", "uses": ["DARC.Optics.map_density"]}
+{"theorem": "DARC.Optics.corrected_eq", "module": "DARCOptics.Angular", "uses": ["DARC.Optics.pair_ratio", "DARC.Optics.tilt_pos"]}
+{"theorem": "DARC.Optics.cosine_pos", "module": "DARCOptics.Angular", "uses": ["DARC.Optics.tilt_pos"]}
+{"theorem": "DARC.Optics.cubic_invariant", "module": "DARCOptics.Coupling", "uses": ["DARC.Optics.attenuation_eq", "DARC.Optics.depth_area", "DARC.Optics.normal_change"]}
+{"theorem": "DARC.Optics.decode_linear", "module": "DARCOptics.Probes", "uses": ["DARC.Optics.polarise_eq", "DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.depth_area", "module": "DARCOptics.Coupling", "uses": ["DARC.Optics.spread_density"]}
+{"theorem": "DARC.Optics.depth_mass", "module": "DARCOptics.Rays", "uses": ["DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.double_area", "module": "DARCOptics.Opacity", "uses": ["DARC.Optics.peak_formula"]}
+{"theorem": "DARC.Optics.double_area_gloss", "module": "DARCOptics.Specular", "uses": ["DARC.Optics.normal_change"]}
+{"theorem": "DARC.Optics.dual_covariance", "module": "DARCOptics.Coupling", "uses": []}
+{"theorem": "DARC.Optics.elastic_zero_iff", "module": "DARCOptics.Minimal", "uses": []}
+{"theorem": "DARC.Optics.energy_interval", "module": "DARCOptics.Bounds", "uses": ["DARC.Optics.gram_symm", "DARC.Optics.ratio_exact", "DARC.Optics.strain_identity", "DARC.Optics.trace_interval", "DARC.elastic_nonneg"]}
+{"theorem": "DARC.Optics.exact_of_round", "module": "DARCOptics.Bounds", "uses": ["DARC.Optics.energy_interval"]}
+{"theorem": "DARC.Optics.face_peak_eq", "module": "DARCOptics.Camera", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.Splat.target_pd", "DARC.Optics.basis_det", "DARC.Optics.basis_ortho", "DARC.Optics.face_view", "DARC.Optics.facing_covariance", "DARC.Optics.peak_formula"]}
+{"theorem": "DARC.Optics.face_peak_ray", "module": "DARCOptics.Camera", "uses": ["DARC.Optics.Pose.peak_eq", "DARC.Optics.Pose.rotated_pd", "DARC.Optics.Splat.target_pd", "DARC.Optics.basis_det", "DARC.Optics.basis_ortho", "DARC.Optics.peak_formula"]}
+{"theorem": "DARC.Optics.face_view", "module": "DARCOptics.Camera", "uses": []}
+{"theorem": "DARC.Optics.facing_cosine", "module": "DARCOptics.Specular", "uses": ["DARC.Optics.basis_normal"]}
+{"theorem": "DARC.Optics.facing_covariance", "module": "DARCOptics.Tangent", "uses": ["DARC.Optics.basis_frame", "DARC.Optics.basis_ortho", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARC.Optics.transported_frame"]}
+{"theorem": "DARC.Optics.fit_delta", "module": "DARCOptics.Tangent", "uses": []}
+{"theorem": "DARC.Optics.fixed_corotation", "module": "DARCOptics.Material", "uses": ["DARC.Optics.fixed_rotation"]}
+{"theorem": "DARC.Optics.fixed_rotation", "module": "DARCOptics.Material", "uses": ["DARC.Optics.basis_rotates"]}
+{"theorem": "DARC.Optics.flat_gram", "module": "DARCOptics.Minimal", "uses": []}
+{"theorem": "DARC.Optics.flat_regular", "module": "DARCOptics.Minimal", "uses": ["DARC.Optics.flat_gram", "DARC.Optics.regular_of_gram_pos"]}
+{"theorem": "DARC.Optics.frame_det", "module": "DARCOptics.Tangent", "uses": ["DARC.Optics.area_pos", "DARC.Optics.gram_det", "DARC.Optics.gram_pos", "DARC.triad_det"]}
+{"theorem": "DARC.Optics.frame_gram", "module": "DARCOptics.Geometry", "uses": ["DARC.director_properties"]}
+{"theorem": "DARC.Optics.frame_turn", "module": "DARCOptics.Fibre", "uses": ["DARC.Optics.same_cross"]}
+{"theorem": "DARC.Optics.gap_identity", "module": "DARCOptics.Bounds", "uses": []}
+{"theorem": "DARC.Optics.gloss_from_rays", "module": "DARCOptics.Forward", "uses": ["DARC.Optics.Pose.footprint_pd", "DARC.Optics.Pose.peak_eq", "DARC.Optics.basis_det", "DARC.Optics.basis_ortho", "DARC.Optics.carry_pd", "DARC.Optics.normal_from_opacity", "DARC.Optics.shell_det", "DARC.Optics.tangent_step_pos", "DARC.Optics.tracked_footprint"]}
+{"theorem": "DARC.Optics.gram_det", "module": "DARCOptics.Probes", "uses": []}
+{"theorem": "DARC.Optics.gram_pd", "module": "DARCOptics.Tangent", "uses": ["DARC.Optics.gram_pos"]}
+{"theorem": "DARC.Optics.gram_pos", "module": "DARCOptics.Probes", "uses": ["DARC.Optics.gram_det", "DARC.cross_sq_pos"]}
+{"theorem": "DARC.Optics.gram_symm", "module": "DARCOptics.Bounds", "uses": []}
+{"theorem": "DARC.Optics.half_turn", "module": "DARCOptics.Fibre", "uses": []}
+{"theorem": "DARC.Optics.half_turn_invisible", "module": "DARCOptics.Orientation", "uses": []}
+{"theorem": "DARC.Optics.height_chain", "module": "DARCOptics.Forward", "uses": ["DARC.Optics.tangent_chain"]}
+{"theorem": "DARC.Optics.height_from_signals", "module": "DARCOptics.Coupling", "uses": ["DARC.Optics.area_of_peaks", "DARC.Optics.normal_change", "DARC.Optics.normal_pos"]}
+{"theorem": "DARC.Optics.height_matters", "module": "DARCOptics.Coupling", "uses": ["DARC.Optics.double_area_gloss", "DARC.Optics.normal_change", "DARC.Optics.normal_pos"]}
+{"theorem": "DARC.Optics.identifiable_iff", "module": "DARCOptics.Fibre", "uses": ["DARC.Optics.exact_of_round", "DARC.Optics.gap_identity", "DARC.Optics.gram_symm", "DARC.Optics.ratio_exact", "DARC.Optics.realise_trace", "DARC.Optics.same_stats", "DARC.Optics.strain_identity", "DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.identifies_iff", "module": "DARCOptics.Orientation", "uses": ["DARC.Optics.redundant", "DARC.Optics.same_observation", "DARC.Optics.singular_iff", "DARC.Optics.spread_compose", "DARC.Optics.stretchAxis_det", "DARC.Optics.turn_det", "DARC.Optics.turn_preserves"]}
+{"theorem": "DARC.Optics.incline_unit", "module": "DARCOptics.Angular", "uses": ["DARC.Optics.tilt_pos"]}
+{"theorem": "DARC.Optics.instrument_det", "module": "DARCOptics.Dual", "uses": []}
+{"theorem": "DARC.Optics.integrate_ray", "module": "DARCOptics.Rays", "uses": ["DARC.Optics.ray_square", "DARC.Optics.view_pd"]}
+{"theorem": "DARC.Optics.joint_recovery", "module": "DARCOptics.Joint", "uses": ["DARC.Optics.area_of_peaks", "DARC.Optics.height_from_signals", "DARC.Optics.metric_of_pair", "DARC.Optics.precision_change", "DARC.Optics.roughness_pd", "DARC.Optics.spatial_eq", "DARC.Optics.spread_pd", "DARC.Optics.update_eq"]}
+{"theorem": "DARC.Optics.log_transmission", "module": "DARCOptics.Opacity", "uses": []}
+{"theorem": "DARC.Optics.map_density", "module": "DARCOptics.Density", "uses": []}
+{"theorem": "DARC.Optics.mesh_free_optics", "module": "DARCOptics.Forward", "uses": ["DARC.Optics.Pose.alpha_eq", "DARC.Optics.Pose.footprint_pd", "DARC.Optics.advected", "DARC.Optics.camera_transfer", "DARC.Optics.carry_pd", "DARC.Optics.centred_map", "DARC.Optics.fit_delta", "DARC.Optics.normal_change", "DARC.Optics.opacity_range", "DARC.Optics.peak_pos", "DARC.Optics.roughness_pd", "DARC.Optics.shell_det", "DARC.Optics.shell_on_frame", "DARC.Optics.slope_push", "DARC.Optics.tangent_step_det", "DARC.Optics.tangent_step_pos", "DARC.least_squares"]}
+{"theorem": "DARC.Optics.metric_of_pair", "module": "DARCOptics.Dual", "uses": ["DARC.Optics.pair_system"]}
+{"theorem": "DARC.Optics.mirror_law", "module": "DARCOptics.Material", "uses": ["DARC.director_properties"]}
+{"theorem": "DARC.Optics.mixed_change", "module": "DARCOptics.Dual", "uses": ["DARC.Optics.signed_area"]}
+{"theorem": "DARC.Optics.mixed_symm", "module": "DARCOptics.Dual", "uses": []}
+{"theorem": "DARC.Optics.normal_change", "module": "DARCOptics.Specular", "uses": ["DARC.Optics.normal_eq", "DARC.Optics.slope_transfer"]}
+{"theorem": "DARC.Optics.normal_direction", "module": "DARCOptics.Specular", "uses": ["DARC.Optics.basis_normal", "DARC.Optics.basis_ortho"]}
+{"theorem": "DARC.Optics.normal_eq", "module": "DARCOptics.Specular", "uses": ["DARC.Optics.specular_factor"]}
+{"theorem": "DARC.Optics.normal_from_opacity", "module": "DARCOptics.Coupling", "uses": ["DARC.Optics.area_of_peaks", "DARC.Optics.normal_change"]}
+{"theorem": "DARC.Optics.normal_pos", "module": "DARCOptics.Specular", "uses": ["DARC.Optics.normal_eq", "DARC.Optics.slope_pos"]}
+{"theorem": "DARC.Optics.observeAt_eq", "module": "DARCOptics.Joint", "uses": ["DARC.Optics.Pose.rotated_pd", "DARC.Optics.Splat.target_pd", "DARC.Optics.basis_det", "DARC.Optics.basis_ortho", "DARC.Optics.face_peak_eq", "DARC.Optics.face_view", "DARC.Optics.facing_covariance", "DARC.Optics.pixel_formula"]}
+{"theorem": "DARC.Optics.observe_eq", "module": "DARCOptics.Law", "uses": ["DARC.Optics.Law.cov_push", "DARC.Optics.project"]}
+{"theorem": "DARC.Optics.observed_matches", "module": "DARCOptics.Law", "uses": ["DARC.Optics.Splat.read_matches", "DARC.Optics.observe_eq", "DARC.Optics.pushforward"]}
+{"theorem": "DARC.Optics.opacity_range", "module": "DARCOptics.Opacity", "uses": []}
+{"theorem": "DARC.Optics.pair_change", "module": "DARCOptics.Angular", "uses": ["DARC.Optics.pair_ratio", "DARC.Optics.tilt_pos"]}
+{"theorem": "DARC.Optics.pair_ratio", "module": "DARCOptics.Angular", "uses": ["DARC.Optics.cosine_pos", "DARC.Optics.paired_directions", "DARC.Optics.peak_pos"]}
+{"theorem": "DARC.Optics.pair_system", "module": "DARCOptics.Dual", "uses": ["DARC.Optics.mixed_change", "DARC.Optics.mixed_symm", "DARC.Optics.symmetric₂", "DARC.Optics.trace_form"]}
+{"theorem": "DARC.Optics.paired_directions", "module": "DARCOptics.Angular", "uses": ["DARC.Optics.cosine_pos"]}
+{"theorem": "DARC.Optics.peak_change", "module": "DARCOptics.Opacity", "uses": ["DARC.Optics.peak_formula", "DARC.Optics.view_pd"]}
+{"theorem": "DARC.Optics.peak_formula", "module": "DARCOptics.Opacity", "uses": ["DARC.Optics.pixel_formula"]}
+{"theorem": "DARC.Optics.peak_pos", "module": "DARCOptics.Coupling", "uses": []}
+{"theorem": "DARC.Optics.peak_range", "module": "DARCOptics.Opacity", "uses": ["DARC.Optics.opacity_range", "DARC.Optics.peak_formula", "DARC.Optics.view_pd"]}
+{"theorem": "DARC.Optics.pixel_formula", "module": "DARCOptics.Opacity", "uses": ["DARC.Optics.integrate_ray"]}
+{"theorem": "DARC.Optics.planar_det", "module": "DARCOptics.Tangent", "uses": ["DARC.Optics.gram_pd", "DARC.Optics.planar_metric", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.planar_metric", "module": "DARCOptics.Tangent", "uses": ["DARC.Optics.gram_pd", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.polarise_eq", "module": "DARCOptics.Probes", "uses": []}
+{"theorem": "DARC.Optics.precision_change", "module": "DARCOptics.Joint", "uses": []}
+{"theorem": "DARC.Optics.precision_eq", "module": "DARCOptics.Angular", "uses": ["DARC.Optics.angularForm_eq", "DARC.Optics.corrected_eq", "DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.project", "module": "DARCOptics.Geometry", "uses": []}
+{"theorem": "DARC.Optics.pushforward", "module": "DARCOptics.Law", "uses": ["DARC.Optics.Law.centre_push", "DARC.Optics.Law.cov_push", "DARC.Optics.Law.gaussian_push", "DARC.Optics.Splat.target_pd", "DARC.Optics.project", "DARC.Optics.view_pd"]}
+{"theorem": "DARC.Optics.radius_identity", "module": "DARCOptics.Fibre", "uses": ["DARC.Optics.gap_identity", "DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.ratio_exact", "module": "DARCOptics.Bounds", "uses": []}
+{"theorem": "DARC.Optics.ray_law", "module": "DARCOptics.Density", "uses": ["DARC.Optics.Splat.source_pd", "DARC.Optics.Splat.target_pd", "DARC.Optics.centred_map", "DARC.Optics.integrate_ray", "DARC.Optics.observe_eq", "DARC.Optics.pushforward", "DARC.Optics.source_law", "DARC.completion_positive"]}
+{"theorem": "DARC.Optics.ray_rebuild", "module": "DARCOptics.Rays", "uses": []}
+{"theorem": "DARC.Optics.ray_square", "module": "DARCOptics.Rays", "uses": ["DARC.Optics.axis_precision", "DARC.Optics.axis_zero", "DARC.Optics.project", "DARC.Optics.ray_rebuild", "DARC.Optics.view_pd"]}
+{"theorem": "DARC.Optics.read_block", "module": "DARCOptics.Geometry", "uses": []}
+{"theorem": "DARC.Optics.read_reference", "module": "DARCOptics.Geometry", "uses": ["DARC.Optics.areas", "DARC.Optics.read_block", "DARC.Optics.traces"]}
+{"theorem": "DARC.Optics.read_transport", "module": "DARCOptics.Geometry", "uses": ["DARC.Optics.areas", "DARC.Optics.block_mul", "DARC.Optics.frame_gram", "DARC.Optics.read_block", "DARC.Optics.traces", "DARC.Optics.transported_frame"]}
+{"theorem": "DARC.Optics.realise_latent", "module": "DARCOptics.Minimal", "uses": ["DARC.Optics.realise_metric"]}
+{"theorem": "DARC.Optics.realise_metric", "module": "DARCOptics.Minimal", "uses": ["DARC.Optics.regular_of_gram_pos"]}
+{"theorem": "DARC.Optics.realise_trace", "module": "DARCOptics.Fibre", "uses": ["DARC.Optics.gram_symm", "DARC.Optics.half_turn", "DARC.Optics.radius_identity", "DARC.Optics.same_target", "DARC.Optics.turn_det", "DARC.Optics.turn_preserves", "DARC.Optics.turn_regular", "DARC.Optics.turn_trace"]}
+{"theorem": "DARC.Optics.recover", "module": "DARCOptics.Probes", "uses": ["DARC.Optics.broaden_pd", "DARC.Optics.capture_eq", "DARC.Optics.decode_linear", "DARC.Optics.gram_pos", "DARC.Optics.gram_symm", "DARC.Optics.strain_identity"]}
+{"theorem": "DARC.Optics.redundant", "module": "DARCOptics.Orientation", "uses": ["DARC.Optics.precision_change", "DARC.Optics.roughness_pd"]}
+{"theorem": "DARC.Optics.reference_pd", "module": "DARCOptics.Geometry", "uses": ["DARC.Optics.block_pd"]}
+{"theorem": "DARC.Optics.regular_of_gram_pos", "module": "DARCOptics.Minimal", "uses": ["DARC.Optics.gram_det"]}
+{"theorem": "DARC.Optics.roughness_compose", "module": "DARCOptics.Microfacet", "uses": ["DARC.Optics.spread_compose"]}
+{"theorem": "DARC.Optics.roughness_pd", "module": "DARCOptics.Microfacet", "uses": ["DARC.Optics.slope_det", "DARC.Optics.spread_pd"]}
+{"theorem": "DARC.Optics.same_cross", "module": "DARCOptics.Fibre", "uses": []}
+{"theorem": "DARC.Optics.same_observation", "module": "DARCOptics.Orientation", "uses": ["DARC.Optics.joint_recovery", "DARC.Optics.precision_change", "DARC.Optics.roughness_pd", "DARC.Optics.spatial_eq", "DARC.Optics.spread_pd", "DARC.Optics.two_signs", "DARC.Optics.update_eq"]}
+{"theorem": "DARC.Optics.same_stats", "module": "DARCOptics.Fibre", "uses": ["DARC.Optics.read_transport"]}
+{"theorem": "DARC.Optics.same_target", "module": "DARCOptics.Fibre", "uses": ["DARC.Optics.block_mul", "DARC.Optics.frame_turn", "DARC.Optics.transported_frame"]}
+{"theorem": "DARC.Optics.sharp_interval", "module": "DARCOptics.Fibre", "uses": ["DARC.Optics.energy_interval", "DARC.Optics.ratio_exact", "DARC.Optics.realise_trace", "DARC.Optics.same_stats", "DARC.Optics.strain_identity"]}
+{"theorem": "DARC.Optics.shell_carry", "module": "DARCOptics.Forward", "uses": ["DARC.Optics.shell_on_frame", "DARC.Optics.transported_frame"]}
+{"theorem": "DARC.Optics.shell_det", "module": "DARCOptics.Forward", "uses": ["DARC.Optics.basis_det", "DARC.Optics.block_det", "DARC.Optics.tangent_step_pos"]}
+{"theorem": "DARC.Optics.shell_on_frame", "module": "DARCOptics.Forward", "uses": ["DARC.Optics.area_pos", "DARC.Optics.basis_frame", "DARC.Optics.basis_ortho", "DARC.Optics.block_mul", "DARC.Optics.planar_det"]}
+{"theorem": "DARC.Optics.signal_eq", "module": "DARCOptics.Probes", "uses": ["DARC.Optics.Splat.source_pd", "DARC.Optics.Splat.target_pd", "DARC.Optics.read_transport", "DARC.Optics.updatedDet_eq"]}
+{"theorem": "DARC.Optics.signed_area", "module": "DARCOptics.Dual", "uses": []}
+{"theorem": "DARC.Optics.signed_tag", "module": "DARCOptics.Orientation", "uses": []}
+{"theorem": "DARC.Optics.single_splat", "module": "DARCOptics.Joint", "uses": ["DARC.Optics.area_pos", "DARC.Optics.joint_recovery", "DARC.Optics.observeAt_eq", "DARC.Optics.planar_det", "DARC.Optics.planar_metric", "DARC.Optics.precision_eq", "DARC.Optics.strain_identity"]}
+{"theorem": "DARC.Optics.singular_iff", "module": "DARCOptics.Dual", "uses": ["DARC.Optics.instrument_det", "DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.slope_det", "module": "DARCOptics.Microfacet", "uses": []}
+{"theorem": "DARC.Optics.slope_forced", "module": "DARCOptics.Microfacet", "uses": []}
+{"theorem": "DARC.Optics.slope_inverse", "module": "DARCOptics.Microfacet", "uses": []}
+{"theorem": "DARC.Optics.slope_marginal", "module": "DARCOptics.JointLaws", "uses": ["DARC.Optics.map_density", "DARC.Optics.standard_product"]}
+{"theorem": "DARC.Optics.slope_mass", "module": "DARCOptics.Microfacet", "uses": ["DARC.Optics.depth_mass"]}
+{"theorem": "DARC.Optics.slope_pos", "module": "DARCOptics.Microfacet", "uses": []}
+{"theorem": "DARC.Optics.slope_push", "module": "DARCOptics.Microfacet", "uses": ["DARC.Optics.map_density", "DARC.Optics.slope_det", "DARC.Optics.spread_density"]}
+{"theorem": "DARC.Optics.slope_transfer", "module": "DARCOptics.Microfacet", "uses": ["DARC.Optics.slope_det", "DARC.Optics.slope_inverse", "DARC.Optics.spread_density"]}
+{"theorem": "DARC.Optics.source_law", "module": "DARCOptics.Density", "uses": ["DARC.Optics.Law.centre_push", "DARC.Optics.Law.cov_push", "DARC.Optics.Law.gaussian_push", "DARC.Optics.block_mul", "DARC.Optics.centred_map", "DARC.Optics.centred_one", "DARC.Optics.tangent_factor"]}
+{"theorem": "DARC.Optics.spatial_eq", "module": "DARCOptics.Joint", "uses": ["DARC.Optics.angularForm_eq", "DARC.Optics.attenuation_eq", "DARC.Optics.peak_pos", "DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.spatial_law", "module": "DARCOptics.JointLaws", "uses": ["DARC.Optics.Law.centre_push", "DARC.Optics.Law.cov_push", "DARC.Optics.Law.gaussian_push", "DARC.Optics.block_det", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARC.Optics.centred_map", "DARC.Optics.centred_one", "DARC.Optics.tangent_factor", "DARC.Optics.view_pd"]}
+{"theorem": "DARC.Optics.specular_change", "module": "DARCOptics.Specular", "uses": ["DARC.Optics.slope_transfer", "DARC.Optics.specular_factor"]}
+{"theorem": "DARC.Optics.specular_factor", "module": "DARCOptics.Specular", "uses": []}
+{"theorem": "DARC.Optics.splat_to_splat", "module": "DARCOptics.Opacity", "uses": ["DARC.Optics.Reading.area", "DARC.Optics.Reading.encloses", "DARC.Optics.Splat.measure_matches", "DARC.Optics.Splat.source_pd", "DARC.Optics.Splat.target_pd", "DARC.Optics.advected", "DARC.Optics.pixel_formula", "DARC.completion_positive"]}
+{"theorem": "DARC.Optics.split_pixels", "module": "DARCOptics.Opacity", "uses": ["DARC.Optics.Splat.target_pd", "DARC.Optics.split_transmission", "DARC.split_fit"]}
+{"theorem": "DARC.Optics.split_transmission", "module": "DARCOptics.Opacity", "uses": ["DARC.Optics.pixel_formula"]}
+{"theorem": "DARC.Optics.spread_compose", "module": "DARCOptics.Microfacet", "uses": []}
+{"theorem": "DARC.Optics.spread_density", "module": "DARCOptics.Microfacet", "uses": []}
+{"theorem": "DARC.Optics.spread_pd", "module": "DARCOptics.Microfacet", "uses": []}
+{"theorem": "DARC.Optics.standard_product", "module": "DARCOptics.Density", "uses": ["DARC.Optics.map_density"]}
+{"theorem": "DARC.Optics.strain_identity", "module": "DARCOptics.Bounds", "uses": ["DARC.Optics.gram_symm"]}
+{"theorem": "DARC.Optics.stretchAxis_det", "module": "DARCOptics.Orientation", "uses": []}
+{"theorem": "DARC.Optics.symmetric₂", "module": "DARCOptics.Geometry", "uses": []}
+{"theorem": "DARC.Optics.tangent_chain", "module": "DARCOptics.Forward", "uses": ["DARC.Optics.area_pos", "DARC.Optics.planar_det"]}
+{"theorem": "DARC.Optics.tangent_factor", "module": "DARCOptics.Density", "uses": ["DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.tangent_step_det", "module": "DARCOptics.Forward", "uses": ["DARC.Optics.planar_det"]}
+{"theorem": "DARC.Optics.tangent_step_pos", "module": "DARCOptics.Forward", "uses": ["DARC.Optics.area_pos", "DARC.Optics.tangent_step_det"]}
+{"theorem": "DARC.Optics.three_insufficient", "module": "DARCOptics.Minimal", "uses": ["DARC.Optics.elastic_zero_iff", "DARC.Optics.flat_gram", "DARC.Optics.flat_regular", "DARC.Optics.realise_latent", "DARC.Optics.signal_eq", "DARC.Optics.symmetric₂", "DARC.elastic_nonneg"]}
+{"theorem": "DARC.Optics.tilt_pos", "module": "DARCOptics.Angular", "uses": []}
+{"theorem": "DARC.Optics.trace_form", "module": "DARCOptics.Dual", "uses": []}
+{"theorem": "DARC.Optics.trace_interval", "module": "DARCOptics.Bounds", "uses": ["DARC.Optics.gap_identity", "DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.traces", "module": "DARCOptics.Geometry", "uses": []}
+{"theorem": "DARC.Optics.tracked_footprint", "module": "DARCOptics.Forward", "uses": ["DARC.Optics.basis_det", "DARC.Optics.basis_ortho"]}
+{"theorem": "DARC.Optics.transport_chain", "module": "DARCOptics.Forward", "uses": ["DARC.Optics.basis_ortho", "DARC.Optics.block_mul", "DARC.Optics.height_chain", "DARC.Optics.roughness_compose", "DARC.Optics.tangent_chain"]}
+{"theorem": "DARC.Optics.transported_frame", "module": "DARCOptics.Geometry", "uses": ["DARC.completion_columns"]}
+{"theorem": "DARC.Optics.transported_pd", "module": "DARCOptics.Geometry", "uses": ["DARC.Optics.reference_pd", "DARC.shell_covariance_pd"]}
+{"theorem": "DARC.Optics.turn_det", "module": "DARCOptics.Fibre", "uses": ["DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.turn_preserves", "module": "DARCOptics.Fibre", "uses": ["DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.turn_regular", "module": "DARCOptics.Fibre", "uses": ["DARC.Optics.same_cross"]}
+{"theorem": "DARC.Optics.turn_trace", "module": "DARCOptics.Fibre", "uses": ["DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.two_signs", "module": "DARCOptics.Orientation", "uses": ["DARC.Optics.metric_of_pair", "DARC.Optics.spread_compose", "DARC.Optics.stretchAxis_det"]}
+{"theorem": "DARC.Optics.update_eq", "module": "DARCOptics.Angular", "uses": ["DARC.Optics.angularForm_eq", "DARC.Optics.pair_change", "DARC.Optics.symmetric₂"]}
+{"theorem": "DARC.Optics.updatedDet_eq", "module": "DARCOptics.Opacity", "uses": ["DARC.Optics.log_transmission", "DARC.Optics.peak_formula", "DARC.Optics.view_pd"]}
+{"theorem": "DARC.Optics.view_pd", "module": "DARCOptics.Geometry", "uses": ["DARC.Optics.camera_rows", "DARC.Optics.project"]}
+{"theorem": "DARC.Optimisation.Acquisition.bulk_match", "module": "DARCIII.Contract", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.bulk_of_explanation", "DARC.Optics.Signed.relative_positive", "DARC.Optics.Signed.shell_coordinates", "DARC.Optics.tangent_step_pos"]}
+{"theorem": "DARC.Optimisation.Acquisition.can_observe", "module": "DARCIII.Experiment", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.in_plane_positive", "DARC.Optics.basis_det", "DARC.Optics.basis_normal", "DARC.Optics.basis_ortho"]}
+{"theorem": "DARC.Optimisation.Acquisition.measured", "module": "DARCIII.Experiment", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.in_plane_positive", "DARC.Optics.Symmetry.mat_injective", "DARC.Optimisation.Acquisition.precise", "DARC.Optimisation.Acquisition.registered"]}
+{"theorem": "DARC.Optimisation.Acquisition.precise", "module": "DARCIII.Registration", "uses": ["DARC.Optics.Signed.Rig.recovered", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.in_plane_positive", "DARC.Optics.precision_eq"]}
+{"theorem": "DARC.Optimisation.Acquisition.registered", "module": "DARCIII.Registration", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.in_plane_positive", "DARC.Optics.Signed.relative_on_tangents", "DARC.Optics.Signed.relative_positive", "DARC.Optics.Signed.shell_coordinates", "DARC.Optics.tangent_step_pos"]}
+{"theorem": "DARC.Optimisation.Band.point_iff", "module": "DARCIII.Evidence", "uses": []}
+{"theorem": "DARC.Optimisation.Batch.divided_iff", "module": "DARCIII.Assembly", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Batch.ordered", "DARC.Optimisation.Batch.possible_iff", "DARC.Optimisation.Batch.totals_iff"]}
+{"theorem": "DARC.Optimisation.Batch.exact_iff", "module": "DARCIII.Assembly", "uses": ["DARC.Optics.Signed.front_pd", "DARC.Optimisation.Batch.width", "DARC.Optimisation.Evidence.exact_iff", "DARC.Optimisation.Evidence.ordered"]}
+{"theorem": "DARC.Optimisation.Batch.ordered", "module": "DARCIII.Assembly", "uses": ["DARC.Optics.Signed.front_pd", "DARC.Optimisation.Evidence.ordered"]}
+{"theorem": "DARC.Optimisation.Batch.possible_iff", "module": "DARCIII.Assembly", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Batch.ordered", "DARC.Optimisation.Batch.totals_iff"]}
+{"theorem": "DARC.Optimisation.Batch.robust_iff", "module": "DARCIII.Assembly", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Batch.ordered", "DARC.Optimisation.Batch.totals_iff"]}
+{"theorem": "DARC.Optimisation.Batch.totals_iff", "module": "DARCIII.Assembly", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Evidence.contains_cost", "DARC.Optimisation.Evidence.exists_iff", "DARC.Optimisation.Evidence.ordered", "DARC.Optimisation.Evidence.raw_costs_iff"]}
+{"theorem": "DARC.Optimisation.Batch.width", "module": "DARCIII.Assembly", "uses": []}
+{"theorem": "DARC.Optimisation.Blind.common_start", "module": "DARCIII.Blind", "uses": ["DARC.Optics.Symmetry.mat_injective", "DARC.Optics.Symmetry.mat_lift", "DARC.Optics.Symmetry.mat_one", "DARC.Optimisation.Blind.oriented"]}
+{"theorem": "DARC.Optimisation.Blind.determinant", "module": "DARCIII.Blind", "uses": []}
+{"theorem": "DARC.Optimisation.Blind.formula", "module": "DARCIII.Blind", "uses": ["DARC.Optimisation.Blind.determinant", "DARC.Optimisation.Blind.oriented"]}
+{"theorem": "DARC.Optimisation.Blind.genuine", "module": "DARCIII.Blind", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.anisotropic_pd", "DARC.Optics.block_pd", "DARC.Optimisation.Blind.oriented"]}
+{"theorem": "DARC.Optimisation.Blind.identical_laws", "module": "DARCIII.Blind", "uses": ["DARC.Optics.anisotropic_pd", "DARC.Optics.block_mul", "DARC.Optics.block_transpose", "DARC.Optics.precision_change", "DARC.Optics.roughness_pd", "DARC.Optimisation.Blind.oriented"]}
+{"theorem": "DARC.Optimisation.Blind.identical_records", "module": "DARCIII.Blind", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Blind.identical_laws"]}
+{"theorem": "DARC.Optimisation.Blind.no_slope_reader", "module": "DARCIII.Blind", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Blind.identical_records"]}
+{"theorem": "DARC.Optimisation.Blind.opposite_slopes", "module": "DARCIII.Blind", "uses": ["DARC.Optimisation.Blind.formula", "DARC.Optimisation.Blind.oriented"]}
+{"theorem": "DARC.Optimisation.Blind.oriented", "module": "DARCIII.Blind", "uses": ["DARC.Optimisation.Blind.determinant"]}
+{"theorem": "DARC.Optimisation.Blind.persistent_ambiguity", "module": "DARCIII.Blind", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Blind.genuine", "DARC.Optimisation.Blind.identical_records", "DARC.Optimisation.Blind.opposite_slopes", "DARC.Optimisation.Blind.oriented", "DARC.Optimisation.Evidence.contains_cost", "DARC.Optimisation.eventual_shortfall", "DARC.armijo"]}
+{"theorem": "DARC.Optimisation.Blind.straight", "module": "DARCIII.Blind", "uses": ["DARC.Optimisation.Blind.oriented"]}
+{"theorem": "DARC.Optimisation.Evidence.checks_iff", "module": "DARCIII.Response", "uses": ["DARC.Optics.Signed.Validated.fits_iff", "DARC.Optics.Signed.Validated.target_eq", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Evidence.predicts_iff", "DARC.Optimisation.Evidence.projected", "DARC.Optimisation.Evidence.validated"]}
+{"theorem": "DARC.Optimisation.Evidence.contains_cost", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Evidence.raw_costs_iff"]}
+{"theorem": "DARC.Optimisation.Evidence.decoded_cost", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.map_of_explanation", "DARC.Optics.Symmetry.mat_mul"]}
+{"theorem": "DARC.Optimisation.Evidence.exact_iff", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optimisation.Evidence.exists_iff", "DARC.Optimisation.Evidence.material_pd", "DARC.Optimisation.Evidence.projected", "DARC.Optimisation.Evidence.pulled", "DARC.Optimisation.endpoints_eq_iff"]}
+{"theorem": "DARC.Optimisation.Evidence.exists_iff", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Signed.optical_existence_iff"]}
+{"theorem": "DARC.Optimisation.Evidence.material_pd", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.spread_pd", "DARC.Optimisation.Evidence.validated"]}
+{"theorem": "DARC.Optimisation.Evidence.no_reference_iff", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Symmetry.mat_lift", "DARC.Optimisation.cost_nonneg", "DARC.Optimisation.cost_range"]}
+{"theorem": "DARC.Optimisation.Evidence.ordered", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Evidence.contains_cost", "DARC.Optimisation.Evidence.exists_iff"]}
+{"theorem": "DARC.Optimisation.Evidence.pair_cost", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.metric_mul", "DARC.Optics.metric_of_pair", "DARC.Optimisation.Evidence.projected", "DARC.Optimisation.Evidence.validated"]}
+{"theorem": "DARC.Optimisation.Evidence.predicts_iff", "module": "DARCIII.Response", "uses": ["DARC.Optics.Signed.Rig.project_left_inverse", "DARC.Optics.Signed.advance_pd", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.explains_iff", "DARC.Optics.Signed.optical_parameters", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.precision_eq", "DARC.Optics.roughness_pd", "DARC.Optimisation.Evidence.predicts_readout"]}
+{"theorem": "DARC.Optimisation.Evidence.predicts_readout", "module": "DARCIII.Response", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.explains_iff", "DARC.Optics.Signed.optical_parameters", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.precision_eq", "DARC.Optics.roughness_pd"]}
+{"theorem": "DARC.Optimisation.Evidence.projected", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.coupled_part_one"]}
+{"theorem": "DARC.Optimisation.Evidence.pulled", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Symmetry.mat_mul", "DARC.Optics.spread_compose"]}
+{"theorem": "DARC.Optimisation.Evidence.raw_costs_iff", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.Symmetry.mat_lift", "DARC.Optimisation.Band.point_iff", "DARC.Optimisation.Evidence.decoded_cost", "DARC.Optimisation.Evidence.exists_iff", "DARC.Optimisation.Evidence.material_pd", "DARC.Optimisation.Evidence.pair_cost", "DARC.Optimisation.Evidence.projected", "DARC.Optimisation.Evidence.pulled", "DARC.Optimisation.Evidence.residual_fits_iff", "DARC.Optimisation.oriented_range"]}
+{"theorem": "DARC.Optimisation.Evidence.residual_fits_iff", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Joint.determinant", "DARC.Optics.Signed.Validated.fits_iff", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.direction_zero_iff", "DARC.Optics.Signed.front_pd", "DARC.Optics.Symmetry.det_pos", "DARC.Optics.singular_iff", "DARC.Optimisation.Evidence.projected", "DARC.Optimisation.Evidence.validated"]}
+{"theorem": "DARC.Optimisation.Evidence.unique_cost_iff", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Evidence.exact_iff", "DARC.Optimisation.Evidence.ordered", "DARC.Optimisation.Evidence.raw_costs_iff"]}
+{"theorem": "DARC.Optimisation.Evidence.unique_response_iff", "module": "DARCIII.Response", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Evidence.exists_iff", "DARC.Optimisation.Evidence.predicts_iff", "DARC.Optimisation.Evidence.predicts_readout"]}
+{"theorem": "DARC.Optimisation.Evidence.validated", "module": "DARCIII.Evidence", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.validated_of_coupled"]}
+{"theorem": "DARC.Optimisation.Proposal.assembled", "module": "DARCIII.Decision", "uses": ["DARC.Optics.System.decompose"]}
+{"theorem": "DARC.Optimisation.Proposal.backtracking_iff", "module": "DARCIII.Search", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Proposal.budget_eq", "DARC.Optimisation.Proposal.enclosed", "DARC.Optimisation.Proposal.mechanical_tail", "DARC.Optimisation.Proposal.start_of_pass", "DARC.Optimisation.Proposal.valid_of_registered", "DARC.Optimisation.eventual_margin"]}
+{"theorem": "DARC.Optimisation.Proposal.budget_eq", "module": "DARCIII.Decision", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Proposal.assembled", "DARC.Optimisation.Proposal.initial", "DARC.Optimisation.Sample.Registered.baseline"]}
+{"theorem": "DARC.Optimisation.Proposal.candidate_backtracking_iff", "module": "DARCIII.Contract", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Proposal.candidate_iff", "DARC.Optimisation.Proposal.mechanical_tail", "DARC.Optimisation.Proposal.must_start"]}
+{"theorem": "DARC.Optimisation.Proposal.candidate_iff", "module": "DARCIII.Contract", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Acquisition.bulk_match", "DARC.Optimisation.Acquisition.can_observe", "DARC.Optimisation.Acquisition.measured", "DARC.Optimisation.Proposal.output_iff", "DARC.Patch.quality_tangents"]}
+{"theorem": "DARC.Optimisation.Proposal.certifies_iff", "module": "DARCIII.Decision", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Batch.robust_iff"]}
+{"theorem": "DARC.Optimisation.Proposal.check_iff", "module": "DARCIII.Filter", "uses": ["DARC.Optics.Pose.local_metric", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Evidence.checks_iff", "DARC.Optimisation.Evidence.predicts_iff", "DARC.Optimisation.Proposal.assembled", "DARC.Optimisation.Proposal.budget_eq", "DARC.Optimisation.Proposal.initial", "DARC.Optimisation.cost_eq", "DARC.Patch.quality_tangents"]}
+{"theorem": "DARC.Optimisation.Proposal.comparison", "module": "DARCIII.Filter", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Evidence.predicts_iff", "DARC.Optimisation.Proposal.check_iff", "DARC.Optimisation.Proposal.exact_decision", "DARC.Optimisation.Proposal.registered_of_check", "DARC.Optimisation.Proposal.sound", "DARC.Patch.quality_tangents"]}
+{"theorem": "DARC.Optimisation.Proposal.decrease", "module": "DARCIII.Filter", "uses": ["DARC.Optimisation.Proposal.check_iff", "DARC.Optimisation.Proposal.initial"]}
+{"theorem": "DARC.Optimisation.Proposal.enclosed", "module": "DARCIII.Decision", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Batch.totals_iff", "DARC.Optimisation.Proposal.realised"]}
+{"theorem": "DARC.Optimisation.Proposal.entire_segment", "module": "DARCIII.Decision", "uses": ["DARC.Optics.Signed.front_pd", "DARC.Patch.quality_tangents"]}
+{"theorem": "DARC.Optimisation.Proposal.eventual_refusal", "module": "DARCIII.Search", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Proposal.budget_eq", "DARC.Optimisation.eventual_shortfall"]}
+{"theorem": "DARC.Optimisation.Proposal.exact_decision", "module": "DARCIII.Decision", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Proposal.exact_iff", "DARC.Optimisation.Proposal.necessary", "DARC.Optimisation.Proposal.sound", "DARC.Optimisation.Proposal.valid_of_registered"]}
+{"theorem": "DARC.Optimisation.Proposal.exact_iff", "module": "DARCIII.Decision", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Batch.exact_iff", "DARC.Optimisation.Proposal.valid_of_registered"]}
+{"theorem": "DARC.Optimisation.Proposal.initial", "module": "DARCIII.Decision", "uses": []}
+{"theorem": "DARC.Optimisation.Proposal.mechanical_tail", "module": "DARCIII.Search", "uses": ["DARC.Optimisation.Proposal.initial", "DARC.armijo", "DARC.shell_step"]}
+{"theorem": "DARC.Optimisation.Proposal.must_start", "module": "DARCIII.Search", "uses": ["DARC.Optimisation.admissible_iff_segment"]}
+{"theorem": "DARC.Optimisation.Proposal.necessary", "module": "DARCIII.Decision", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Proposal.budget_eq", "DARC.Optimisation.Proposal.enclosed", "DARC.Optimisation.Proposal.initial"]}
+{"theorem": "DARC.Optimisation.Proposal.observations", "module": "DARCIII.Experiment", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Acquisition.can_observe", "DARC.Optimisation.Acquisition.measured", "DARC.Patch.quality_tangents"]}
+{"theorem": "DARC.Optimisation.Proposal.observed_backtracking_iff", "module": "DARCIII.Experiment", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Proposal.exact_decision", "DARC.Optimisation.Proposal.mechanical_tail", "DARC.Optimisation.Proposal.observations", "DARC.Optimisation.Proposal.start_of_pass"]}
+{"theorem": "DARC.Optimisation.Proposal.output_iff", "module": "DARCIII.Filter", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Evidence.predicts_iff", "DARC.Optimisation.Evidence.predicts_readout", "DARC.Optimisation.Proposal.check_iff", "DARC.Optimisation.Proposal.output_unique", "DARC.Optimisation.Proposal.registered_of_check"]}
+{"theorem": "DARC.Optimisation.Proposal.output_unique", "module": "DARCIII.Filter", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Symmetry.mat_injective", "DARC.Optimisation.Evidence.predicts_iff", "DARC.Optimisation.Proposal.check_iff"]}
+{"theorem": "DARC.Optimisation.Proposal.precise_backtracking", "module": "DARCIII.Search", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Proposal.backtracking_iff", "DARC.Optimisation.Proposal.exact_iff"]}
+{"theorem": "DARC.Optimisation.Proposal.realised", "module": "DARCIII.Decision", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Proposal.assembled", "DARC.Optimisation.Sample.Registered.realised"]}
+{"theorem": "DARC.Optimisation.Proposal.registered_of_check", "module": "DARCIII.Filter", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.Evidence.predicts_iff", "DARC.Optimisation.Proposal.check_iff", "DARC.Patch.quality_tangents"]}
+{"theorem": "DARC.Optimisation.Proposal.run_bound", "module": "DARCIII.Contract", "uses": ["DARC.Optimisation.Proposal.decrease"]}
+{"theorem": "DARC.Optimisation.Proposal.sound", "module": "DARCIII.Decision", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Proposal.budget_eq", "DARC.Optimisation.Proposal.enclosed", "DARC.Optimisation.Proposal.initial"]}
+{"theorem": "DARC.Optimisation.Proposal.start_of_pass", "module": "DARCIII.Search", "uses": ["DARC.Optics.Signed.front_pd", "DARC.Optimisation.Proposal.must_start"]}
+{"theorem": "DARC.Optimisation.Proposal.transfer", "module": "DARCIII.Filter", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.in_plane_positive", "DARC.Optics.Signed.shell_coordinates", "DARC.Optics.Symmetry.mat_mul", "DARC.Optics.tangent_step_pos", "DARC.Optimisation.Proposal.check_iff", "DARC.Optimisation.Proposal.registered_of_check"]}
+{"theorem": "DARC.Optimisation.Proposal.valid_of_registered", "module": "DARCIII.Decision", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Sample.Registered.valid"]}
+{"theorem": "DARC.Optimisation.Sample.Registered.baseline", "module": "DARCIII.Registration", "uses": ["DARC.Optics.Pose.local_metric", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.cost_eq"]}
+{"theorem": "DARC.Optimisation.Sample.Registered.encloses", "module": "DARCIII.Registration", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Evidence.raw_costs_iff", "DARC.Optimisation.Sample.Registered.realised"]}
+{"theorem": "DARC.Optimisation.Sample.Registered.realised", "module": "DARCIII.Registration", "uses": ["DARC.Optics.Pose.local_metric", "DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optimisation.cost_eq"]}
+{"theorem": "DARC.Optimisation.Sample.Registered.valid", "module": "DARCIII.Registration", "uses": ["DARC.Optics.Signed.axes_det", "DARC.Optics.Signed.axes_ortho", "DARC.Optics.Signed.front_pd", "DARC.Optimisation.Evidence.exists_iff"]}
+{"theorem": "DARC.Optimisation.admissible_iff_segment", "module": "DARCIII.Path", "uses": ["DARC.pair_cap"]}
+{"theorem": "DARC.Optimisation.cost_eq", "module": "DARCIII.Range", "uses": ["DARC.Optics.strain_identity"]}
+{"theorem": "DARC.Optimisation.cost_nonneg", "module": "DARCIII.Range", "uses": ["DARC.Optics.flat_gram", "DARC.Optimisation.cost_eq", "DARC.elastic_nonneg"]}
+{"theorem": "DARC.Optimisation.cost_range", "module": "DARCIII.Range", "uses": ["DARC.Optimisation.cost_nonneg"]}
+{"theorem": "DARC.Optimisation.endpoints_eq_iff", "module": "DARCIII.Range", "uses": ["DARC.Optics.block_one", "DARC.Optics.energy_interval", "DARC.Optics.exact_of_round", "DARC.Optics.flat_gram", "DARC.Optics.flat_regular", "DARC.Optics.frame_det", "DARC.Optics.frame_gram", "DARC.Optics.identifiable_iff", "DARC.Optics.regular_of_gram_pos", "DARC.Optics.same_stats", "DARC.Optimisation.spectrum"]}
+{"theorem": "DARC.Optimisation.eventual_margin", "module": "DARCIII.Path", "uses": []}
+{"theorem": "DARC.Optimisation.eventual_shortfall", "module": "DARCIII.Path", "uses": []}
+{"theorem": "DARC.Optimisation.oriented_range", "module": "DARCIII.Range", "uses": ["DARC.Optics.Joint.compatible_iff", "DARC.Optics.area_pos", "DARC.Optics.block_one", "DARC.Optics.energy_interval", "DARC.Optics.flat_gram", "DARC.Optics.flat_regular", "DARC.Optics.frame_det", "DARC.Optics.frame_gram", "DARC.Optics.planar_det", "DARC.Optics.planar_metric", "DARC.Optics.regular_of_gram_pos", "DARC.Optics.same_stats", "DARC.Optics.sharp_interval", "DARC.Optics.spread_compose", "DARC.Optics.spread_pd", "DARC.Optimisation.cost_eq", "DARC.Optimisation.spectrum"]}
+{"theorem": "DARC.Optimisation.spectrum", "module": "DARCIII.Range", "uses": []}
+{"theorem": "DARC.Patch.axis_cont", "module": "DARC.Mechanics", "uses": ["DARC.Patch.jet_entry"]}
+{"theorem": "DARC.Patch.density_cont", "module": "DARC.Mechanics", "uses": ["DARC.Patch.axis_cont", "DARC.Patch.jac_cont", "DARC.Patch.jet_entry"]}
+{"theorem": "DARC.Patch.density_nonneg", "module": "DARC.Mechanics", "uses": ["DARC.bend_nonneg", "DARC.elastic_nonneg", "DARC.stabilise_nonneg"]}
+{"theorem": "DARC.Patch.jac_cont", "module": "DARC.Mechanics", "uses": ["DARC.Patch.axis_cont"]}
+{"theorem": "DARC.Patch.jet_cont", "module": "DARC.Mechanics", "uses": []}
+{"theorem": "DARC.Patch.jet_entry", "module": "DARC.Mechanics", "uses": ["DARC.Patch.jet_cont"]}
+{"theorem": "DARC.Patch.quality_cont", "module": "DARC.Mechanics", "uses": ["DARC.Patch.jac_cont"]}
+{"theorem": "DARC.Patch.quality_tangents", "module": "DARC.Mechanics", "uses": []}
+{"theorem": "DARC.affine_exact", "module": "DARC", "uses": []}
+{"theorem": "DARC.affine_of_det", "module": "DARC", "uses": ["DARC.affine_exact"]}
+{"theorem": "DARC.armijo", "module": "DARC.Dynamics", "uses": []}
+{"theorem": "DARC.bend_nonneg", "module": "DARC.Bending", "uses": []}
+{"theorem": "DARC.bend_objective", "module": "DARC.Bending", "uses": ["DARC.curvature_frame"]}
+{"theorem": "DARC.bend_rest", "module": "DARC.Bending", "uses": []}
+{"theorem": "DARC.bend_split", "module": "DARC.Bending", "uses": ["DARC.curvature_split"]}
+{"theorem": "DARC.bend_thickness", "module": "DARC.Bending", "uses": []}
+{"theorem": "DARC.completion_columns", "module": "DARC.Shell", "uses": []}
+{"theorem": "DARC.completion_positive", "module": "DARC.Shell", "uses": ["DARC.cross_sq_pos", "DARC.triad_det"]}
+{"theorem": "DARC.completion_rigid", "module": "DARC.Shell", "uses": ["DARC.director_move", "DARC.triad_move"]}
+{"theorem": "DARC.completion_tangents", "module": "DARC.Shell", "uses": ["DARC.completion_columns"]}
+{"theorem": "DARC.contact_minimum", "module": "DARC.Contact", "uses": ["DARC.feasible_closed", "DARC.step_exists"]}
+{"theorem": "DARC.cross_move", "module": "DARC.Shell", "uses": ["DARC.orth_dot", "DARC.triad_det", "DARC.triad_move"]}
+{"theorem": "DARC.cross_sq_pos", "module": "DARC.Shell", "uses": []}
+{"theorem": "DARC.curvature_frame", "module": "DARC.Bending", "uses": ["DARC.director_move", "DARC.orth_dot"]}
+{"theorem": "DARC.curvature_split", "module": "DARC.Bending", "uses": ["DARC.split_fit"]}
+{"theorem": "DARC.director_move", "module": "DARC.Shell", "uses": ["DARC.cross_move", "DARC.orth_dot"]}
+{"theorem": "DARC.director_properties", "module": "DARC.Shell", "uses": ["DARC.cross_sq_pos"]}
+{"theorem": "DARC.elastic_nonneg", "module": "DARC", "uses": []}
+{"theorem": "DARC.eventual_safe_backtracking", "module": "DARC.Contact", "uses": ["DARC.armijo", "DARC.pair_cap"]}
+{"theorem": "DARC.exists_lower", "module": "DARC.Conditioning", "uses": ["DARC.gram_response", "DARC.moment_pd"]}
+{"theorem": "DARC.feasible_closed", "module": "DARC.Contact", "uses": []}
+{"theorem": "DARC.fit_noise", "module": "DARC.Conditioning", "uses": ["DARC.normal_equation", "DARC.pythagoras", "DARC.residual_nonneg"]}
+{"theorem": "DARC.frame_energy", "module": "DARC", "uses": ["DARC.objective"]}
+{"theorem": "DARC.gram_response", "module": "DARC.Conditioning", "uses": []}
+{"theorem": "DARC.inertial_bound", "module": "DARC", "uses": []}
+{"theorem": "DARC.integrate_nonneg", "module": "DARC", "uses": []}
+{"theorem": "DARC.invisible_mode", "module": "DARC.Residual", "uses": ["DARC.affine_exact"]}
+{"theorem": "DARC.least_squares", "module": "DARC", "uses": ["DARC.normal_equation", "DARC.pythagoras", "DARC.residual_nonneg"]}
+{"theorem": "DARC.mass_pos", "module": "DARC", "uses": []}
+{"theorem": "DARC.moment_pd", "module": "DARC.Conditioning", "uses": ["DARC.gram_response"]}
+{"theorem": "DARC.normal_equation", "module": "DARC", "uses": []}
+{"theorem": "DARC.objective", "module": "DARC", "uses": []}
+{"theorem": "DARC.orth_dot", "module": "DARC.Shell", "uses": []}
+{"theorem": "DARC.orthogonal_row", "module": "DARC", "uses": []}
+{"theorem": "DARC.pair_cap", "module": "DARC.Contact", "uses": ["DARC.swept_clearance", "DARC.touching_safe"]}
+{"theorem": "DARC.pythagoras", "module": "DARC", "uses": ["DARC.orthogonal_row"]}
+{"theorem": "DARC.quadratic_exact", "module": "DARC.Bending", "uses": ["DARC.affine_exact"]}
+{"theorem": "DARC.rank_det", "module": "DARC.Conditioning", "uses": ["DARC.moment_pd"]}
+{"theorem": "DARC.residual_frame", "module": "DARC.Residual", "uses": []}
+{"theorem": "DARC.residual_nonneg", "module": "DARC", "uses": []}
+{"theorem": "DARC.rigid_zero", "module": "DARC", "uses": []}
+{"theorem": "DARC.shellMass_pos", "module": "DARC", "uses": ["DARC.mass_pos"]}
+{"theorem": "DARC.shell_covariance_pd", "module": "DARC.Shell", "uses": ["DARC.completion_positive"]}
+{"theorem": "DARC.shell_minimum", "module": "DARC.Mechanics", "uses": ["DARC.Patch.density_cont", "DARC.Patch.density_nonneg", "DARC.Patch.quality_cont", "DARC.feasible_closed", "DARC.integrate_nonneg", "DARC.step_exists"]}
+{"theorem": "DARC.shell_step", "module": "DARC.Mechanics", "uses": ["DARC.Patch.quality_cont", "DARC.eventual_safe_backtracking"]}
+{"theorem": "DARC.split_cross", "module": "DARC", "uses": ["DARC.split_integral"]}
+{"theorem": "DARC.split_fit", "module": "DARC", "uses": ["DARC.split_cross"]}
+{"theorem": "DARC.split_integral", "module": "DARC", "uses": []}
+{"theorem": "DARC.split_mass", "module": "DARC", "uses": ["DARC.split_integral"]}
+{"theorem": "DARC.split_moment", "module": "DARC", "uses": ["DARC.split_cross"]}
+{"theorem": "DARC.stabilise_affine", "module": "DARC.Residual", "uses": ["DARC.affine_exact"]}
+{"theorem": "DARC.stabilise_detect", "module": "DARC.Residual", "uses": []}
+{"theorem": "DARC.stabilise_frame", "module": "DARC.Residual", "uses": ["DARC.residual_frame"]}
+{"theorem": "DARC.stabilise_nonneg", "module": "DARC.Residual", "uses": ["DARC.residual_nonneg"]}
+{"theorem": "DARC.stabilise_split", "module": "DARC.Residual", "uses": ["DARC.split_fit", "DARC.split_integral"]}
+{"theorem": "DARC.step_bound", "module": "DARC.Dynamics", "uses": ["DARC.inertial_bound"]}
+{"theorem": "DARC.step_exists", "module": "DARC.Dynamics", "uses": ["DARC.step_bound"]}
+{"theorem": "DARC.swept_clearance", "module": "DARC.Contact", "uses": []}
+{"theorem": "DARC.total_nonneg", "module": "DARC", "uses": ["DARC.elastic_nonneg", "DARC.integrate_nonneg"]}
+{"theorem": "DARC.touching_safe", "module": "DARC.Contact", "uses": []}
+{"theorem": "DARC.translated_exact", "module": "DARC", "uses": ["DARC.affine_exact"]}
+{"theorem": "DARC.transport_psd", "module": "DARC", "uses": []}
+{"theorem": "DARC.triad_det", "module": "DARC.Shell", "uses": []}
+{"theorem": "DARC.triad_move", "module": "DARC.Shell", "uses": []}

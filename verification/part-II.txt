@@ -1,0 +1,58 @@
+Checking DARCII.lean
+Checking DARCII/Augmented.lean
+Checking DARCII/Correlation.lean
+Checking DARCII/Correspondence.lean
+Checking DARCII/Decoder.lean
+Checking DARCII/Fibre.lean
+Checking DARCII/Instrument.lean
+Checking DARCII/Intersection.lean
+Checking DARCII/OneTilt.lean
+Checking DARCII/Rays.lean
+Checking DARCII/Reconstruction.lean
+Checking DARCII/Shear.lean
+Checking DARCII/Shell.lean
+Checking DARCII/Specular.lean
+Checking DARCII/Views.lean
+Checking IItools/Consumer.lean
+DARC II external calibration and sampling checks
+'DARC.Optics.Signed.CalibrationChecks.swap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.CalibrationChecks.reject_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.SamplingChecks.from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.SamplingChecks.same_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.SamplingChecks.signed_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.SamplingChecks.seventh_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+DARC II transitive axiom audit
+CHECKED II 530 declarations (including private and generated)
+AXIOMS II [propext, Classical.choice, Quot.sound]
+CHECKED I+II 1803 declarations (including private and generated)
+AXIOMS I+II [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.stabiliser_intersection' depends on axioms: [propext, Quot.sound]
+'DARC.Optics.Signed.joint_unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.directed_stabiliser_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.augmented_equivariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.from_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.optical_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.shell_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.optical_existence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.Validated.optical_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.coupled_unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.signed_observability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.OneTilt.one_tilt_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.free_shear_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Baseline: 58 hashes OK, including original Lake configuration. Only DARCII added.
+DARC II: 139 named public theorems in 14 modules.
+  Augmented 10, Correlation 15, Correspondence 2, Decoder 22, Fibre 9, Instrument 7, Intersection 7, OneTilt 12, Rays 10, Reconstruction 14, Shear 4, Shell 7, Specular 12, Views 8
+Signed theorem index matches the audited Lean names, types, source ranges and hashes.
+Replaying both parts in the Lean kernel
+Lean kernel replay passed for 1803 local declarations, including 530 in DARC II.
+Determinant wrapper: identity accepted, 4 invalid areas and 16 invalid forms rejected.
+One-tilt alias at 45 degrees: 21/16, 39/16. Opposite projections differ.
+8-bit example: largest raw opacity difference 0.00013574, all 12 codes agree.
+Eight fixed readings per state: 512/512 covariance, weight and signed motion checks passed.
+BRDF: 512/512 corrupt targets rejected, smallest residual 8.865e-04.
+opacity: 512/512 corrupt targets rejected, smallest residual 4.154e-02.
+Tilt swap: 512/512 targets still fit all readings and decode the opposite map.
+512 deterministic round trips (128 proportional). Absolute tolerance 1e-9.
+Worst absolute entry errors: BRDF=1.006e-16 aligned=0.000e+00 angular=8.082e-14 area=1.332e-15 bulk=4.174e-14 conserved weight=2.220e-15 covariance=6.017e-14 eight covariance=1.443e-14 eight motion=3.730e-14 eight weight=1.776e-15 opacity=4.441e-16 relief=6.661e-16 shear=8.882e-16 slopes=1.243e-14 swap glints=1.096e-15 swap rays=0.000e+00 swap sign=2.087e-14 swap slopes=7.327e-14 tangent=2.087e-14 weight=2.220e-15 world=2.243e-14
+DARC II verification passed.

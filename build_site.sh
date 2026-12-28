@@ -1,10 +1,12 @@
 #!/bin/sh
-# Stage only the public page and its media for the gh-pages branch.
+# Stage only the verified single-page site and its citation.
 set -eu
 cd "$(dirname "$0")"
-site=.build/site
+sha256sum --strict --quiet --check SHA256SUMS
+(cd formal && sha256sum --strict --quiet --check SHA256SUMS)
+
+site=.cache/site
 mkdir -p "$site/assets"
-cp -R docs/. "$site/"
+cp docs/index.html "$site/"
+cp CITATION.cff "$site/assets/"
 touch "$site/.nojekyll"
-cp CITATION.cff DARC-I-figures.pdf film/DARC-I-introduction.png \
-  film/DARC-I-introduction.mp4 film/DARC-I-film.mp4 "$site/assets/"

@@ -1,0 +1,6 @@
+'DARC.Optics.Signed.CalibrationChecks.swap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.CalibrationChecks.reject_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.SamplingChecks.from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.SamplingChecks.same_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.SamplingChecks.signed_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optics.Signed.SamplingChecks.seventh_alias' depends on axioms: [propext, Classical.choice, Quot.sound]

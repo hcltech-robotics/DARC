@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DARC | Deformation–Appearance Reciprocity and Consistency</title>
+  <meta name="author" content="Chris von Csefalvay">
+  <meta name="description" content="Which deformations of a material patch account for a change in its specular reflection, and when do they imply the same change in elastic energy?">
+  <link rel="canonical" href="https://hcltech-robotics.github.io/DARC/">
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DARC | Deformation–Appearance Reciprocity and Consistency">
+  <meta property="og:description" content="Deformation, specular reflection and the limits of geometric inference. A worked example and the Lean proofs for DARC I–III.">
+  <meta property="og:url" content="https://hcltech-robotics.github.io/DARC/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "DARC: Deformation–Appearance Reciprocity and Consistency",
+      "alternateName": "Deformation–Appearance Reciprocity and Consistency",
+      "url": "https://hcltech-robotics.github.io/DARC/",
+      "codeRepository": "https://github.com/hcltech-robotics/DARC",
+      "programmingLanguage": ["Lean 4", "Python"],
+      "license": "https://github.com/hcltech-robotics/DARC/blob/main/LICENSE",
+      "author": {"@type": "Person", "name": "Chris von Csefalvay", "url": "https://chrisvoncsefalvay.com/"}
+    }
+  </script>
+
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to overview</a>
+  <main>
+    <header class="publication">
+      <h1>DARC</h1>
+      <p class="subtitle">Deformation–Appearance Reciprocity and Consistency</p>
+      <p class="author"><a href="https://chrisvoncsefalvay.com/">Chris von Csefalvay</a></p>
+      <p class="affiliation">HCLTech</p>
+      <nav aria-label="Project resources">
+        <a href="https://github.com/hcltech-robotics/DARC">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.8-.25.8-.56v-2.16c-3.25.71-3.93-1.37-3.93-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.05 1.79 2.74 1.27 3.41.97.11-.76.41-1.27.74-1.56-2.59-.29-5.32-1.3-5.32-5.76 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.49.12-3.09 0 0 .98-.31 3.2 1.19a11.22 11.22 0 0 1 5.82 0c2.23-1.5 3.21-1.19 3.21-1.19.64 1.6.24 2.79.12 3.09.75.81 1.2 1.85 1.2 3.12 0 4.47-2.73 5.46-5.33 5.75.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+          Code
+        </a>
+        <a href="#readme" data-show="readme" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"/></svg>
+          README
+        </a>
+        <a href="#proofs" data-show="proofs" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>
+          Lean proofs
+        </a>
+        <a href="#citation">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M3 12c0-5 2.7-7.8 7.4-8.5V7C8 7.5 7 8.9 7 11h3.5v8H3zm11 0c0-5 2.7-7.8 7.4-8.5V7C19 7.5 18 8.9 18 11h3.5v8H14z"/></svg>
+          Cite
+        </a>
+      </nav>
+    </header>
+
+    <div class="prose preface" id="inference">
+      <p><strong>TL;DR</strong> We can sometimes prove physical properties of a deformation without ever reconstructing it. Even when infinitely many deformations fit the same optical measurements, they can all agree on the physical quantity we care about. <strong>If you’re asking the right question, reconstruction might not be necessary (and if you’re asking the wrong one, it might not be sufficient). For robotics, this means efficient off ramps may exist short of reconstruction.</strong></p>
+      <p>Imagine you’re looking at a small patch of material. If you know how the patch deforms and how its surface relief changes, you can simulate how light bounces off it. Now try working backwards. Infinitely many deformations can produce the same measured footprint and reflection. Could they all agree on whether the patch lost some of its stored energy?</p>
+      <p><strong>We can sometimes prove that the patch released elastic energy without reconstructing the deformation.</strong> This requires a material law and knowledge of how the patch was deformed from its relaxed state at the first observation.</p>
+      <hr>
+    </div>
+
+    <figure class="turn-lab" id="turn-lab" data-intro aria-labelledby="turn-prompt">
+  <p id="turn-prompt">A circular patch doubles in width. How far could it have turned first?</p>
+  <p class="fc-hint">Every angle gives the same outline. Choose a set of readings and try a turn.</p>
+  <div class="fc-options" role="group" aria-label="Four sets of measurements">
+    <button type="button" data-case="zero" aria-pressed="false" aria-label="Zero explanations. Incompatible readings."><b>0</b><span>No fit</span></button>
+    <button type="button" data-case="two" aria-pressed="true" aria-label="Two explanations. A half-turn apart."><b>2</b><span>Half a turn apart</span></button>
+    <button type="button" data-case="many" aria-pressed="false" aria-label="Infinitely many explanations. Every angle."><b>∞</b><span>Any turn</span></button>
+    <button type="button" data-case="one" aria-pressed="false" aria-label="One explanation. A signed direction."><b>1</b><span>One direction</span></button>
+  </div>
+  <div class="fc-fields">
+    <div class="fc-material">
+      <div class="fc-lbl"><span>Before</span><span>Turn, then stretch</span></div>
+      <canvas id="fc-cloth" width="1098" height="396" role="img" aria-label="A circular patch and a patch stretched horizontally. A dot and a grid reveal the motion of the material to us alone."></canvas>
+      <div class="fc-key" id="fc-tag">The dot and grid are hidden from the instrument.</div>
+    </div>
+    <div class="fc-optics">
+      <div class="fc-lbl">Reflected light</div>
+      <canvas id="fc-lobe" width="480" height="396" role="img" aria-label="Distribution of reflecting slopes. The dashed contour gives the measured spread. The solid contour gives the prediction."></canvas>
+      <div class="fc-key fc-legend"><span>Measured</span><span>Trial</span></div>
+    </div>
+    <div class="fc-directions">
+      <div class="fc-lbl">Angles that fit</div>
+      <canvas id="fc-angles" width="480" height="396" role="img" aria-label="The pointer follows the trial rotation. Purple marks all the angles that would fit the measurements."></canvas>
+      <div class="fc-key" id="fc-solutions">0° and 180°</div>
+    </div>
+  </div>
+  <div class="fc-controls">
+    <button id="fc-run" type="button" aria-controls="fc-cloth fc-lobe fc-angles">Play</button>
+    <div class="fc-range">
+      <label for="fc-turn">Trial turn</label>
+      <output id="fc-readout" for="fc-turn" aria-live="off">0°</output>
+      <input type="range" id="fc-turn" min="0" max="360" value="0" step="1" aria-label="Trial turn in degrees">
+      <div class="fc-jump" role="group" aria-label="Try an exact quarter turn">
+        <button type="button" data-angle="0">0°</button><button type="button" data-angle="90">90°</button><button type="button" data-angle="180">180°</button><button type="button" data-angle="270">270°</button><button type="button" data-angle="360">360°</button>
+      </div>
+    </div>
+    <div id="fc-result" aria-live="off">Fits both readings</div>
+  </div>
+  <div class="fc-answer" aria-live="polite" aria-atomic="true">
+    <p id="fc-why"><strong>Two turns fit.</strong> The initial reflection is narrower horizontally than vertically. A half-turn swaps the two ends of the patch and leaves both readings unchanged.</p>
+    <p id="fc-conclusion">If the patch was compressed to half its width when first seen, either motion releases all its stored energy.</p>
+  </div>
+  <div class="fc-energies" id="fc-energies" hidden>
+    <table aria-label="Membrane energy for the current trial and for every angle that fits">
+      <caption>Energy after stretching, as a multiple of the starting energy</caption>
+      <thead><tr><th scope="col">Initial size</th><th scope="col">This trial</th><th scope="col">All fits</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Half width</th><td id="fc-cost">0×</td><td>0 to 17×</td></tr>
+        <tr><th scope="row">Half width and half height</th><td>0.5×</td><td>0.5×</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="fc-note">
+    <summary>Measurements and assumptions</summary>
+    <p>The instrument measures a footprint in transmitted light and the distribution of reflecting slopes in calibrated light. Surface shading illustrates the material. The reflection plot compares contours of equal relative response in slope coordinates. A photograph of a highlight alone would not supply the measurements, but that’s a <strong>measurement problem, not an existence problem</strong>.</p>
+    <p>The initial footprint is circular. Every orientation-preserving map that produces the observed ellipse can be written as a turn followed by the same horizontal stretch. Purple marks the turns that also fit the optical measurements. The animation compares possible maps between two observations. It does not establish the path the material took. A turn of 360° gives the same map as 0°.</p>
+    <p>In the examples with zero or infinitely many solutions, the initial footprint covariance and the inverse slope covariance are proportional. One is a positive scalar multiple of the other. They give the same directional information. In the other two cases the initial slope spread is half as wide horizontally as vertically.</p>
+    <p>The last experiment also measures a nonzero correlation between position and signed depth using correctly labelled oblique views. The black arrows give its measured direction. A white arrow shows the direction predicted by a trial when the two disagree. Bulk normal stretch is positive, with no shear, and the microscopic relief height is fixed. All comparisons use the exact model of Parts I and II.</p>
+    <p>The example uses the membrane energy per unit area in Part III. Width and height are measured in the plane, relative to the relaxed patch. The energy ratios are rounded to three significant figures. Forces and material stiffness do not follow from these optical measurements alone.</p>
+  </details>
+</figure>
+
+    <section id="overview" class="tinted">
+      <div class="prose">
+        <h2 id="reading-heading">Overview</h2>
+        <div class="levels" role="tablist" aria-label="Reading level">
+          <button type="button" role="tab" id="tab-plain" aria-controls="plain" aria-selected="false" tabindex="-1">In plain terms</button>
+          <button type="button" role="tab" id="tab-overview" aria-controls="account" aria-selected="true" tabindex="0">Overview</button>
+          <button type="button" role="tab" id="tab-math" aria-controls="abstract" aria-selected="false" tabindex="-1">Mathematical summary</button>
+        </div>
+        <div id="plain" role="tabpanel" aria-labelledby="tab-plain" tabindex="0" hidden>
+          <p>You probably never noticed this, but how light bounces off objects - what we call specularity - is really important for trying to understand where and what they are. You can test this easily. Paint an arrow on a shiny cable. Keep the cable straight and slide it past a lamp. The arrow travels with the cable. The bright spot from the lamp can stay where it was. A different bit of cable is now reflecting the light into your eyes.</p>
+          <p>Suppose the bright spot was all you could see. You might think the cable hadn’t moved. Even if you saw the spot move, how would you know whether the cable had bent or someone had moved the lamp?</p>
+          <p>In the example above, we measure the outline of a little patch and how it reflects light in different directions. Try turning the patch before you stretch it. The outline always comes out the same. The reflected light can rule out some turns, all of them or none of them.</p>
+          <p>Imagine a round patch squeezed to half its usual width and half its usual height. Pull it to twice its present width. However you turn it first, one of the two squeezes has been undone. In our example, half the stored energy is left. We know that even if we cannot tell where the dot went.</p>
+        </div>
+        <div id="account" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+          <p>A robot pulls the edges of a compressed sheet apart. Its job is to reduce the stored elastic energy by at least half. To check whether it succeeded, must we track where each point on the sheet went?</p>
+          <p>Suppose the sheet was initially compressed to half its relaxed width and half its relaxed height. Under the membrane law in Part III, every possible turn leaves exactly half the starting energy. We can certify that the robot met the target without recovering the turn.</p>
+          <p>Now suppose only the width was halved. A straight pull undoes the compression. Turn the sheet through a right angle first and the pull stretches a previously relaxed direction. The energy rises to seventeen times its initial value. The optical readings are the same. To decide whether the robot succeeded, we now need evidence that distinguishes these outcomes.</p>
+          <p>This is an instance of <a href="#fidelity">task-dependent fidelity</a>. Tracking a particular material point and checking an energy limit can require different evidence. Even perfect tracking would leave us with the question of how far the sheet was from its relaxed state at the outset.</p>
+        </div>
+        <div id="abstract" role="tabpanel" aria-labelledby="tab-math" tabindex="0" hidden>
+          <p>When is the transformation of a body’s specular light field equivariant with respect to its mechanical deformation?</p>
+          <p>We give a local answer for Gaussian attenuation and a Gaussian distribution of facet slopes. Let $C,D$ be successive footprint covariances and $P,Q$ the slope covariances, all positive definite. For relief scale $h>0$ put $K=P^{-1}$ and $L=h^2Q^{-1}$. For an orientation-preserving tangent map $M$ the model gives $D=MCM^\top$ and $L=MKM^\top$. At a prescribed area ratio $a>0$, such a map [[Symmetry.correspondence|exists exactly when]] the determinants of $D,L,D+L$ are $a^2$ times those of $C,K,C+K$, respectively.</p>
+          <p>Restrict to $M\in\mathrm{GL}^+(2)$. Make the initial footprint circular and consider $U=C^{-1/2}KC^{-1/2}$. Once the determinant tests pass, a positive eigenvalue gap of $U$ leaves exactly $M$ and $-M$. A zero gap is equivalent to $K=\lambda C$ for $\lambda>0$ and leaves a one-parameter family of rotations in the normalised coordinates. With three ordered, registered views and absolutely calibrated single scattering, conserved integrated attenuation and positive normal stretch without shear, a compatible record determines the signed map [[Signed.signed_observability|exactly when]] the initial tangent–normal covariance vector is nonzero. A zero vector leaves the original ambiguity intact.</p>
+          <p>Fix the initial deformation $A$ from rest. For the membrane law $W(F)=\lVert F^\top F-I\rVert_F^2$, the attainable values of $W(MA)$ form a [[Evidence.raw_costs_iff|closed interval]]. Its upper endpoint gives a sharp test of an energy bound over all explanations. The weighted sum of upper endpoints remains sharp for independent patch choices, non-negative weights and fixed remaining terms. For a [[Proposal.check_iff|specified trial]] we also check the fitted maps, every optical sample, swept clearances, local area and sufficient decrease of the full objective.</p>
+          <p>This is a statement about the calibrated forms. Predicting the light reaching a camera still requires the illumination and viewing geometry.</p>
+        </div>
+        <h3 id="strategy">Proof strategy</h3>
+        <ol class="questions" aria-label="The three parts of DARC">
+          <li><a href="#consistency">Is it the right kind of problem?</a><span>Compare three determinants before and after the movement, one for each calibrated form and one for their sum. The first two test whether each measurement agrees with the change in area. The sum tests whether they agree with one another. Under the assumptions of Part I, the three tests together decide whether a common deformation exists.</span></li>
+          <li><a href="#strain">Do you have the right kind of evidence?</a><span>Change coordinates so the initial footprint is a circle. If the other form still has a long and a short axis, two maps remain, half a turn apart. If it too is circular, every angle is possible. In either case a compatible, nonzero direction recovered from correctly labelled tilted views fixes the map.</span></li>
+          <li><a href="#energy">Do you have the right kind of tool to draw a conclusion from it?</a><span>Fix the initial deformation from rest and the membrane law. The two half-turn alternatives give the same stretches. For a continuous family, the product of the squared stretches is fixed and their sum ranges over a known interval. The energy is a quadratic in that sum. We can therefore find its least and greatest values without recovering the angle.</span></li>
+        </ol>
+        <p class="interval-test">Suppose the final energy must be <strong>at most</strong> a stated limit. If the greatest possible value is within the limit, every explanation passes. If the least exceeds it, all fail. Otherwise the evidence allows both outcomes. A proposed movement still requires separate checks on clearances and local area along the path.</p>
+        <div class="reading-links"><a href="#inputs">Measurement and calibration</a><a href="#prior-work">Prior work</a><a href="#verification">Verification</a><a href="#citation">Citation</a></div>
+      </div>
+    </section>
+    <section id="consistency">
+      <div class="prose">
+        <h2>I. A common deformation</h2>
+        <p>Stretch a corrugated sheet to twice its length, keeping the height of the corrugations fixed. Each corrugation now rises by the same amount over twice the distance. Its slope halves.</p>
+    <figure class="spectral" id="stretch" aria-labelledby="stretch-caption">
+      <div class="experiment-scene">
+        <div class="cloth">
+          <canvas id="foil" width="1120" height="500" role="img" aria-label="An oblique view of a sheet with curved ridges under fixed lights. The sheet stretches horizontally at constant relief height."></canvas>
+        </div>
+        <div class="lobe">
+          <svg id="response-plot" viewBox="0 0 364 236" role="img" aria-labelledby="lobe-title lobe-desc">
+            <title id="lobe-title">Specular response</title><desc id="lobe-desc">The calibrated slope factor narrows and its peak increases as the sheet widens. The dashed curve shows the original profile.</desc>
+            <g class="guides"><path d="M32 31H340 M32 103H340 M186 31V175"/></g>
+            <path d="M32 31V175H340 M83.333 175v5 M186 175v5 M288.667 175v5" class="rule"/>
+            <g class="ticks" text-anchor="middle">
+              <text x="19" y="180">0</text><text x="19" y="108">1</text><text x="19" y="36">2</text>
+              <text x="83.333" y="196">−2</text><text x="186" y="196">0</text><text x="288.667" y="196">2</text>
+              <text class="axis-label" x="186" y="224">Horizontal slope</text>
+            </g>
+            <path id="lobe-fill" fill="#5f1ebe" opacity=".085"/>
+            <path id="lobe-original" fill="none" stroke="#585363" stroke-width="1.55" stroke-dasharray="5 4"/>
+            <path id="lobe-now" fill="none" stroke="#5f1ebe" stroke-width="2.6" stroke-linecap="round"/>
+            <circle id="summit" cx="186" cy="31" r="4" fill="#5f1ebe"/>
+            <text class="axis-label" x="32" y="16">Relative response</text>
+          </svg>
+        </div>
+      </div>
+      <div class="play-line" hidden>
+        <button type="button" id="motion" aria-controls="foil response-plot">Pause</button>
+        <label for="width-ratio">Width</label>
+        <input type="range" id="width-ratio" min="100" max="200" step="1" value="200">
+        <output id="stretch-value" for="width-ratio" aria-live="off">2.00×</output>
+      </div>
+      <figcaption id="stretch-caption">As the sheet widens, its ridges keep their height. At twice the original width, horizontal slopes halve and the peak of the calibrated reflection curve doubles. The dashed line shows the original curve.</figcaption>
+      <details id="profile-note"><summary>Reading the curve</summary>
+        <p>The sheet illustrates the geometry. The curve uses the Gaussian model of Part I. Its horizontal axis gives the slope of a reflecting facet in units of the initial standard deviation. The other slope component is zero. After correcting for the viewing geometry, Fresnel factor and masking, the response relative to the original peak is $w\exp(-w^2p^2/2)$ at slope $p$ and width ratio $w$. The shading on the sheet also depends on the lights and the observer.</p>
+      </details>
+    </figure>
+
+        <p>The same calculation applies to a surface whose microscopic relief stretches with the material. A measurement of the light reflected in different directions gives us information about the slopes of the reflecting facets. We can also measure the patch’s <em>footprint</em> by passing parallel beams through it along the surface normal and recording how much light each loses.</p>
+        <h3 id="inputs">Measurement and calibration</h3>
+        <p><strong>Footprint.</strong> In a head-on view we measure how much light is lost along parallel rays through the patch. The spatial spread of that attenuation gives the footprint. For an isolated Gaussian we can project its covariance into the known tangent frame, provided the Gaussian represents the measured attenuation.</p>
+        <p><strong>Reflection.</strong> With known lighting and viewing directions, we use calibrated measurements of specular reflection to fit a microfacet model. The inverse covariance of the facet slopes is the slope precision. A controlled light stage or a representation that stores the calibrated reflectance parameters could supply these inputs. RGB values or spherical harmonics fitted to outgoing colour alone do not generally determine them.</p>
+        <p><strong>Accuracy.</strong> When the two initial forms are nearly proportional, a small error can move the inferred axes substantially. The accuracy required depends on the task and on how close the possible energies are to the limit. The proofs concern exact data. They give no tolerance for noise or estimate of how often the measurements suffice in practice.</p>
+        <h3>The two transformation laws</h3>
+        <p>We consider an isolated patch with a Gaussian attenuation coefficient and a Gaussian distribution of slopes. Write $C,D$ for the footprint covariances before and after deformation, and $P,Q$ for the corresponding slope covariances. In oriented orthonormal coordinates let $M$ be the orientation-preserving linear map between tangent planes. We assume that the normal stretches without shear.</p>
+        <p>In the example, the variance of horizontal position quadruples and the variance of horizontal slope falls to a quarter of its original value. This suggests taking the <em>inverse</em> of the slope covariance. If the height of the relief changes by a factor $h>0$, put $K=P^{-1}$ and $L=h^2Q^{-1}$. We then have</p>
+        <div class="equations">
+          \begin{equation*}D=MCM^\top\,,\end{equation*}
+          \begin{equation*}L=MKM^\top\,.\end{equation*}
+        </div>
+        <p>The two matrices transform alike. This [[Symmetry.calibration_equivariant|equivariance]] lets us update both covariances from $M$ and $h$. To predict the light reaching a camera we still need the incident light and the viewing direction.</p>
+        <p>Conversely, suppose the four matrices are symmetric positive definite and the measured area ratio is $a>0$. A common map $M$ with $\det\,M=a$ exists [[Symmetry.correspondence|if and only if]]</p>
+        <div class="equations">
+          \begin{equation*}\det\,D=a^2\det\,C\,,\end{equation*}
+          \begin{equation*}\det\,L=a^2\det\,K\,,\end{equation*}
+          \begin{equation*}\det(D+L)=a^2\det(C+K)\,.\end{equation*}
+        </div>
+        <p>Each of the first two equalities tests one measurement against the area change. The third tests whether the measurements agree with one another.</p>
+        @@COMPARE@@
+        <p>Because $C=K$, a common deformation requires $D=L$. After a quarter-turn of the slope distribution we have $D=\operatorname{diag}(4,1)$ and $L=\operatorname{diag}(1,4)$. Each measurement still implies a doubling of the area. They disagree about the direction of stretch, and $\det(D+L)=25$ where the model requires $16$.</p>
+        <details id="joint">
+          <summary>Proof of the three determinant conditions</summary>
+          <p>We use fixed, normalised coordinates for both forms. A surface height function $f$ becomes $x\mapsto h f(M^{-1}x)$. Differentiating gives the slope transformation $p\mapsto hM^{-\top}p$. Hence $Q=h^2 M^{-\top}P M^{-1}$, which gives the [[Optics.precision_change|rule for the precision]] on inversion.</p>
+          <p>Take determinants of the two transformation laws and of their sum $D+L=M(C+K)M^\top$. This proves necessity.</p>
+          <p>For sufficiency, write $C=XX^\top$ and $D=YY^\top$, with $\det\,X,\det\,Y>0$. In coordinates where the footprints are circular, the second forms are</p>
+          <div class="equations">
+            \begin{equation*}U=X^{-1}KX^{-\top}\,,\end{equation*}
+            \begin{equation*}V=Y^{-1}LY^{-\top}\,.\end{equation*}
+          </div>
+          <p>The first equality gives $\det\,Y=a\det\,X$. The second gives $\det\,U=\det\,V$ and the third gives $\det(I+U)=\det(I+V)$. Since $\det(I+U)=1+\operatorname{tr}\,U+\det\,U$ in two dimensions, $U$ and $V$ have the same trace. They therefore have the same eigenvalues. Match their oriented orthonormal eigenbases by a rotation $R$. Then $V=RUR^\top$, so $M=YRX^{-1}$ satisfies both equations and has determinant $a$.</p>
+          <p>In the stretch example $D=\operatorname{diag}(4,1)$. Rotating the measured slopes through $\varphi$ gives $L=R_\varphi D R_\varphi^\top$ and hence $\det(D+L)=16+9\sin^2\,\varphi$.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="strain" class="tinted">
+      <div class="prose">
+        <h2>II. Recovering the deformation</h2>
+        <p>In Part I we turned one of the two measured ellipses. Now turn the material itself <em>before</em> stretching it. Why can this second rotation be invisible?</p>
+        <figure class="teaser example-turn" id="patch">
+      @@STRIP@@
+      <figcaption><strong>Two ways of stretching the same patch.</strong> We double the width of a circular patch, in one case after a quarter-turn. The dot marks a particular point on the material. Hide it and the two final images are indistinguishable.</figcaption>
+      <label class="mark" hidden><input id="show-point" type="checkbox" checked> Show the material point</label>
+    </figure>
+
+
+        <p>Write $H=\operatorname{diag}(2,1)$ for the stretch and $R_\theta$ for a rotation through $\theta$. The two initial forms are circular, $C=K=I$. After the turn and the stretch, each becomes</p>
+        <div class="equations">
+          \begin{equation*}H R_\theta R_\theta^\top H^\top = HH^\top\,.\end{equation*}
+        </div>
+        <p>The angle has disappeared. More generally, if $M$ and $N$ both explain the two forms, then $M^{-1}N$ preserves $C$ and $K$. Conversely, we can precede $M$ by <em>any</em> such orientation-preserving map. These maps form the [[Symmetry.correspondence|stabiliser]] of the initial pair.</p>
+        <p>Choose coordinates in which $C$ is the identity. Its stabiliser consists of rotations. If $K$ now has two distinct eigenvalues, a rotation preserving $K$ must preserve both principal axes. Only the identity and a half-turn do so. The two possible deformations are therefore $M$ and $-M$. They stretch each material line element by the same amount and send it in opposite directions.</p>
+        <p>If $K$ is a positive scalar multiple of $C$, the two forms carry the same directional information. Making $C$ circular makes $K$ circular too. Every rotation in those coordinates then preserves both. The [[Symmetry.stabiliser_dichotomy|distinction]] is between two possible maps and a continuous family.</p>
+        <p>A tilted view can reveal something the two ellipses omit. Suppose the patch attenuates more light above the tangent plane on one side and below it on the other. The covariances between lateral position and signed depth then give us a directed vector $b$.</p>
+        <p>Take a head-on view and two views at equal and opposite tilts. With registered views and compatible readings the signed map is [[Signed.signed_observability|unique if and only if]] $b\ne 0$. In the circular example $b=0$. Even [[Signed.indistinguishable|every ray through the patch]] and the entire angular response together would fail to distinguish $M$ from $-M$.</p>
+        <p>The sign convention matters. Interchange the two tilt labels at the second observation alone. This reverses the sign of the measured depth covariances there. A unique answer $M$ becomes an equally unique, erroneous answer $-M$ which agrees with every reading.</p>
+        <p>Whenever an explanation exists, all solutions predict [[Evidence.unique_response_iff|the same optical response]]. They agree on the spatial and slope covariances, integrated attenuation and changes in bulk thickness and relief height.</p>
+        <details id="direction">
+          <summary>Stretch, direction and the sign of the motion</summary>
+          <p>The forms in Part I determine the squared length $\lVert Mx\rVert^2$ of every deformed tangent vector [[Symmetry.strain_iff|exactly when]] $K$ is not proportional to $C$ or the final footprint is circular. In the latter case $D=dI$ gives $M^\top M=dC^{-1}$. Otherwise the rotations in the proportional case can align a given line with either axis of the final ellipse.</p>
+          <p>In a frame following the normal, let $v>0$ be the variance of signed depth. Stretching the normal by $s>0$ takes $b$ to $b'=sMb$ and $v$ to $v'=s^2v$. The unknown normal stretch cancels in the ratio</p>
+          <div class="equations">
+            \begin{equation*}u=\frac{b}{\sqrt v}\,,\end{equation*}
+            \begin{equation*}u'=\frac{b'}{\sqrt{v'}}=Mu\,.\end{equation*}
+          </div>
+          <p>Make each footprint circular by its own change of coordinates. The spatial map is now a rotation. For $u\ne 0$ we can match the two vectors precisely when $(u')^\top D^{-1}u'=u^\top C^{-1}u$. A rotation taking one nonzero vector to the other is unique. Thus the [[Signed.optical_reconstruction|spatial readings alone]] give $M$. We must still check $\det\,M=a$ and $MKM^\top=L$.</p>
+          <p>For $u=0$ we require $u'=0$ and the three determinant conditions. These two cases [[Signed.optical_existence_iff|exhaust the possibilities]] once the raw readings pass the calibration checks. A Gaussian whose normal is a principal axis has [[Signed.aligned_splat_zero|zero mixed covariance]]. If the normal may [[Signed.free_shear_obstruction|shear freely]], even $u\ne 0$ can fail to determine $M$.</p>
+        </details>
+        <details id="measurements">
+          <summary>From the instrument readings to the two forms</summary>
+          <p>At each observation we know the patch centre, the oriented frame $(e_1,e_2,n)$ and the camera poses. Each view measures opacity $\alpha$ along four complete parallel lines, at the projected centre and at offsets $(d,0),(0,d),(d,d)$ with $d>0$. Write $\tau=-\log(1-\alpha)$ for the optical depth. For a footprint of covariance $G$ we have</p>
+          <div class="equations">
+            \begin{equation*}-2\log\frac{\tau(x)}{\tau(0)}=x^\top G^{-1}x\,.\end{equation*}
+          </div>
+          <p>The first two offsets give the diagonal entries of $G^{-1}$, the third the cross term. Invert each precision to obtain the footprint covariances $C$ head-on and $G_+,G_-$ at opposite tilts. The tilted detectors have axes $(c e_1\pm r n,e_2)$ with $c^2+r^2=1$ and $cr\ne 0$. The [[Signed.tilted_entries|first diagonal and off-diagonal entries]] of $G_+-G_-$ are $4crb_1$ and $2rb_2$. The mean first entry is $c^2 C_{11}+r^2v$. Thus [[Signed.from_rays|twelve opacities]] recover the spatial covariance.</p>
+          <p>For single scattering, use the same pattern of three offsets $x$ in slope space. At each take two readings, first with source and receiver in the same direction, then symmetrically about the normal. Let $\rho$ be their ratio after correction for viewing geometry and Fresnel factors. Then [[Optics.corrected_eq|at each offset]] $-2\log\rho=x^\top P^{-1}x$. The seventh reading is the normal-incidence return.</p>
+          <p>Repeat at the second observation to obtain $D$ and $Q$. With a common positive integrated attenuation and a shared normal-incidence Fresnel factor, the [[Signed.coupled_calibration|area and relief scales]] follow from the central head-on depths $\tau_0,\tau_1$ and the normal returns $R_0,R_1$.</p>
+          <div class="equations">
+            \begin{equation*}a=\frac{\tau_0}{\tau_1}\,,\end{equation*}
+            \begin{equation*}h^2=a\,\frac{R_0}{R_1}\,.\end{equation*}
+          </div>
+          <p>The instrument supplies absolute positive exposure factors, with common masking within each pair and stable Fresnel ratios between observations. We require positive definite covariances, positive scales and agreement with every absolute reading. Doubling both returns of a pair preserves their ratio.</p>
+          <p>These sample counts suffice for exact measurements. Rounding can erase a small nonzero $b$. An ordinary colour photograph does not supply these data.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="energy">
+      <div class="prose">
+        <h2>III. Elastic energy and optimisation</h2>
+        <p>We can now ask whether stretching the patch releases any of its stored energy. The deformation $M$ measures change since we first saw the patch. By then it may already have been stretched or compressed.</p>
+        <p>Let $A$ map the relaxed patch to its state at the first observation, with $\det\,A>0$. At the second observation the deformation from rest is $F=MA$. For the calculation below we assume a membrane with energy per unit reference area at unit stiffness</p>
+        <div class="equations">
+          \begin{equation*}W(F)=(\lambda_1^2-1)^2+(\lambda_2^2-1)^2\,,\end{equation*}
+        </div>
+        <p>where $\lambda_1,\lambda_2$ are the principal stretches, the singular values of $F$. The optical model supplies neither the material law nor the deformation $A$ from rest.</p>
+        <p>Return to the circular patch. Hold the readings fixed and vary the state in which we first encounter it. In the last two columns we double its width, first without a turn and then in a separate trial after a quarter-turn.</p>
+        <figure class="experiment energy-table">
+          <table aria-describedby="energy-caption">
+            <thead><tr><th scope="col">State at first observation</th><th scope="col">Initially</th><th scope="col">Stretch alone</th><th scope="col">Turn, then stretch</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Relaxed</th><td>0</td><td>9</td><td>9</td></tr>
+              <tr><th scope="row">Half width</th><td>9/16</td><td>0</td><td>153/16</td></tr>
+              <tr><th scope="row">Half width and half height</th><td>18/16</td><td>9/16</td><td>9/16</td></tr>
+            </tbody>
+          </table>
+          <figcaption id="energy-caption">The two sets of optical readings are identical across all six experiments. Width and height refer to the two directions in the plane of the patch.</figcaption>
+        </figure>
+        <p>In the second row, doubling the width undoes the compression. Turn the patch through a right angle first and we stretch a previously relaxed direction, leaving the compression in place. The same observations allow a fall in energy or a rise.</p>
+        <p>In the last row, <em>any</em> preliminary rotation leaves the final principal stretches at $1$ and $1/2$. We know the energy has halved. We still have infinitely many possible deformations.</p>
+        <p>More generally, for any compatible record and fixed $A$, the [[Evidence.raw_costs_iff|possible final energies]] form a closed interval. In the second row every value from $0$ to $153/16$ occurs. Leave $A$ entirely free and even a known $M$ is consistent with [[Evidence.no_reference_iff|every non-negative energy]] under this law.</p>
+        <details id="calculation">
+          <summary>The calculation for the circular patch</summary>
+          <p>Take $C=K=I$, $b=0$, unit depth variance and unit integrated attenuation. Keep the calibration, bulk thickness and relief height fixed. The dot in the illustration is excluded from the readings. Every $M=HR_\theta$ gives the same final spatial covariance and the same slope distribution.</p>
+          <p>In the second row $A=\operatorname{diag}(1/2,1)$. The initial compression contributes $(1/4-1)^2=9/16$. With no turn $HA=I$. A quarter-turn gives stretches $1/2$ and $2$, hence $9/16+9=153/16$. For an arbitrary angle, $\det\,F=1$ and $\operatorname{tr}(F^\top F)=2+\tfrac{9}{4}\sin^2\,\theta$, so</p>
+          <div class="equations">
+            \begin{equation*}W(HR_\theta A)=\left(1+\tfrac{9}{4}\sin^2\,\theta\right)^2-1\,.\end{equation*}
+          </div>
+          <p>In the other two rows $A=I$ and $A=I/2$ respectively. Multiplying $H$ on the right by a rotation leaves its singular values unchanged.</p>
+        </details>
+        <details id="criterion">
+          <summary>The range of energies and the condition for uniqueness</summary>
+          <p>Express the initial footprint in relaxed material coordinates, $B=A^{-1}CA^{-\top}$. For compatible readings and the stated law, the final energy is [[Evidence.unique_cost_iff|unique if and only if]] at least one of the following holds.</p>
+          <ul>
+            <li>The mixed covariance $b$ is nonzero.</li>
+            <li>The initial forms $K$ and $C$ are not proportional.</li>
+            <li>Either $B$ or $D$ is circular, that is, a scalar multiple of the identity.</li>
+          </ul>
+          <p>The first condition fixes $M$. The second leaves at most a choice of sign, which disappears in $F^\top F$.</p>
+          <p>If neither holds, the only restriction on $F$ besides positive orientation is $FBF^\top=D$. Thus $F=D^{1/2}RB^{-1/2}$ for an arbitrary rotation $R$. Write $G=F^\top F$. Its determinant is fixed at $\det\,D/\det\,B$. Its trace is $\operatorname{tr}(D R B^{-1} R^\top)$.</p>
+          <p>Let $d_1,d_2$ be the eigenvalues of $D$ and $p_1,p_2$ those of $B^{-1}$. In principal axes the trace is a weighted mean of</p>
+          <div class="equations">
+            \begin{equation*}d_1p_1+d_2p_2\quad\text{and}\quad d_1p_2+d_2p_1\,,\end{equation*}
+          </div>
+          <p>with weights $\cos^2\,\theta$ and $\sin^2\,\theta$ for the angle between the axes. All intermediate values occur. The endpoints agree precisely when $(d_1-d_2)(p_1-p_2)=0$, which gives the circularity condition.</p>
+          <p>Expanding the membrane law gives</p>
+          <div class="equations">
+            \begin{equation*}W(F)=(\operatorname{tr}\,G-1)^2+1-2\det\,G\,.\end{equation*}
+          </div>
+          <p>The least and greatest energies occur at the trace values nearest to and furthest from $1$. The square cannot be constant on an interval of positive length. Only the middle row has a noncircular material footprint, $B=\operatorname{diag}(4,1)$.</p>
+          <p>Finally, given any $e\ge 0$ and fixed compatible $M$, we can choose $A=M^{-1}\operatorname{diag}(\sqrt{1+\sqrt e},1)$. Then $W(MA)=e$. This accounts for the unrestricted range when the relaxed configuration is unknown.</p>
+        </details>
+        <h3>Continuous observation</h3>
+        <p>We have so far taken readings at two instants. Would measuring continuously settle whether the energy rose or fell?</p>
+        <p>Consider a patch which is already sheared. We can move it in two ways from the same starting state, with the same relaxed configuration. The [[Blind.identical_records|readings agree at every instant]]. Yet the membrane energy [[Blind.opposite_slopes|initially rises along one path and falls along the other]]. Increasing the sampling rate cannot resolve this ambiguity.</p>
+        <details id="paths">
+          <summary>Two paths with the same optical history</summary>
+          <p>Here $C=K=\operatorname{diag}(4,1)$ and $b=0$. Take unit depth variance, integrated attenuation, bulk stretch and relief scale. Compare the paths $M(t)A$ and $M(-t)A$ from shear $A$, where</p>
+          <div class="equations">
+            \begin{equation*}A=\begin{pmatrix}1 & 1\\0 & 1\end{pmatrix}\,,\end{equation*}
+            \begin{equation*}M(t)=\begin{pmatrix}1 & 4t\\-t & 1\end{pmatrix}\,.\end{equation*}
+          </div>
+          <p>Both forms become $(1+4t^2)C$. The sign of $t$ disappears from the observations. For the energy we obtain</p>
+          <div class="equations polynomial">
+            \begin{equation*}W(M(t)A)=(2+6t+18t^2)^2\end{equation*}
+            \begin{equation*}{}+1-2(1+4t^2)^2\,.\end{equation*}
+          </div>
+          <p>The first square contributes the linear term $2\cdot 2\cdot 6t=24t$. Only the linear term contributes to the derivative at $t=0$. Both paths start at energy $3$, with initial rates $+24$ and $-24$. A positive rescaling of time would alter their magnitudes. The disagreement in sign would remain.</p>
+        </details>
+        <h3>Acceptance of a step</h3>
+        <p>Suppose an optimiser proposes a displacement and predicts how the reflection will change. For the patch initially compressed to half its width, both the stretch and the turn followed by the stretch reproduce the readings. One releases all the stored energy. The other multiplies it by seventeen. Even a step which lowers the energy could carry two pieces of material through one another.</p>
+        <p>For a specified trial we can [[Proposal.check_iff|check the proposal directly]]. On each patch we use weighted least squares to fit a linear map and a quadratic map from material offsets to spatial offsets, both measured from the patch centre. We require both normal matrices to be invertible.</p>
+        <p>The proposed deformation and optical response must agree with the trial state and the readings. The whole path must respect the prescribed clearances and local area limits. The full mechanical objective must fall by the required amount.</p>
+        <p>Do <em>all</em> compatible deformations meet the bound? If patch motions can be chosen independently and the other mechanical terms are fixed, we can compute the [[Batch.robust_iff|greatest compatible value]] of the objective. If it meets the bound, we have established sufficient decrease without choosing a deformation. We must still check the path.</p>
+        <details id="decision">
+          <summary>The two tests for a proposed displacement</summary>
+          <p>Let $E$ be the mechanical objective along a straight step. Take a step length $t>0$, a target slope $g<0$ and a fraction $0<\sigma<1$. We require</p>
+          <div class="equations">
+            \begin{equation*}E(t)\le J,\qquad J=E(0)+t\sigma g<E(0)\,.\end{equation*}
+          </div>
+          <p>Throughout the step each specified separation must stay at or above its prescribed radius. For each fit the two first derivatives at the patch centre must span a parallelogram of squared area greater than a fixed $\delta>0$.</p>
+          <p>For the direct test, the frames must follow the normals of the linear fits. In those frames the fits must give $A$ and $MA$. Given volume ratio $\nu$, require $s=\nu/\det\,M$, independently of $h$. The same $M$ must predict the proposed optical response and reproduce every reading. Together with the path and objective tests, these conditions are necessary and sufficient for the joint proposal to meet the specification.</p>
+          <p>For the second test, fix the sum $R$ of inertia, bending and stabilisation at the trial state. Let $w_i\ge 0$ be reference area weight times stiffness, and $[\ell_i,u_i]$ the energy interval of patch $i$. Require valid records even on patches of weight zero.</p>
+          <p>If we can choose the explanations independently, their [[Batch.totals_iff|attainable totals]] fill the interval $[E_-,E_+]$, where</p>
+          <div class="equations">
+            \begin{equation*}E_-=R+\sum_i w_i\ell_i\,,\end{equation*}
+            \begin{equation*}E_+=R+\sum_i w_i u_i\,.\end{equation*}
+          </div>
+          <p>Every explanation meets the bound exactly when $E_+\le J$. None does if $J<E_-$. For $E_-\le J<E_+$, [[Batch.divided_iff|both outcomes occur]]. Shared degrees of freedom can make the interval an overestimate. For a trial known to have generated the record, the upper bound [[Proposal.sound|suffices]] for the decrease. A trial may pass the direct test even if this bound fails.</p>
+        </details>
+        <details id="backtracking">
+          <summary>Existence of an acceptable step</summary>
+          <p>Suppose now that $g=E'(0)<0$. Try lengths $t_n=\beta^n$ with $0<\beta<1$. Take finitely many patches and separation tests. Each separation vector has the form $x+tv$. Fix the calibrated experiment and let the initial frames track the linear fits. For each trial we construct observations in target frames tracking its fitted normals.</p>
+          <p>Call the direction admissible if the initial squared areas exceed $\delta$ and, for each separation of prescribed radius $r$,</p>
+          <div class="equations">
+            \begin{equation*}\lVert x\rVert>r\quad\text{or}\end{equation*}
+            \begin{equation*}\big(\lVert x\rVert=r\ \text{and}\ x\cdot v\ge 0\big)\,.\end{equation*}
+          </div>
+          <p>Admissibility is [[Proposal.candidate_backtracking_iff|necessary and sufficient]] for the following assertion. For every sufficiently large $n$ the trial generates at least one such record. For each such record exactly one assignment of a tangent map and optical response to every patch passes the direct test. Here the trial fixes the maps, even where the readings alone leave them ambiguous.</p>
+          <p>To see why, expand $\lVert x+tv\rVert^2$. At contact the linear term $2t\,x\cdot v$ decides whether the path immediately enters the forbidden region. If the term vanishes, the quadratic term is non-negative. Strict area and distance margins persist by continuity. Finally $g<\sigma g$, so the derivative gives the required decrease for all sufficiently small positive $t$.</p>
+          <p>If, in addition, every patch of positive weight has $b\ne 0$ or non-proportional $C,K$, each such patch has a unique energy. Under this hypothesis admissibility is also equivalent to eventual success of the [[Proposal.observed_backtracking_iff|test over all explanations]]. For every sufficiently large $n$ at least one tracked record must exist and each such record must pass. These results concern individual steps. Convergence of a sequence of accepted steps requires a further argument.</p>
+        </details>
+      </div>
+    </section>
+    <section id="prior-work" aria-labelledby="prior-title">
+      <div class="prose">
+        <h2 id="prior-title">Prior work</h2>
+        <h3>Reflection and deformation</h3>
+        <p><a href="https://www.merl.com/publications/TR2005-008" target="_blank" rel="noopener noreferrer">Weyrich, Pfister and Gross</a> showed how to render changes in reflectance as a surface deforms. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7085654/" target="_blank" rel="noopener noreferrer">Hu et al.</a> measured deformation from the reflection of a known pattern. <a href="https://doi.org/10.1145/2614106.2614124" target="_blank" rel="noopener noreferrer">Nagano et al. (2014)</a> measured how microfacet distributions change under controlled stretching and compression.</p>
+        <p>Our starting point is a pair of transformation laws. <a href="https://arxiv.org/abs/2311.12198" target="_blank" rel="noopener noreferrer">Xie et al., equation 8</a> give the transport of a spatial covariance and <a href="https://cgg.mff.cuni.cz/wp-content/uploads/2022/07/Atanasov2022_Microsurface_Transformations.pdf" target="_blank" rel="noopener noreferrer">Atanasov et al., <cite>Microsurface Transformations</cite> (2022), equation 24</a> derive the change in a distribution of surface slopes. In Part I we express both laws in the same coordinates and test whether a single deformation accounts for the two measurements.</p>
+        <h3>Symmetry and reconstruction</h3>
+        <p>The simultaneous reduction of positive definite quadratic forms by congruence is classical. When the forms are diagonalised together, their axes can have undetermined signs or a whole plane of possible orientations. <a href="https://halweb.uc3m.es/esp/personal/personas/dpena/publications/ingles/2009JRSS_tyler_etal_coment_viladomat.pdf" target="_blank" rel="noopener noreferrer">Tyler et al., Theorems 1 and 2</a> describe this freedom for scatter matrices. <a href="https://www.ee.bgu.ac.il/~francos/jmiv_final.pdf" target="_blank" rel="noopener noreferrer">Hagege and Francos</a> use symmetries to characterise ambiguity in affine registration. <a href="https://cmp.felk.cvut.cz/~xobdrzal/publications/obdrzalek02bmvc.pdf" target="_blank" rel="noopener noreferrer">Obdržálek and Matas</a> use a direction to complete a local frame. Part II identifies a direction in the tilted measurements and proves exactly which ambiguities survive when that direction vanishes.</p>
+        <h3>Energy and optimisation</h3>
+        <p><a href="https://doi.org/10.1017/S0305004100051070" target="_blank" rel="noopener noreferrer">Theobald’s trace inequality</a> bounds the trace of a product of symmetric matrices in terms of their eigenvalues. In Part III we show which traces the optical data allow, attain every intervening value and obtain the exact range of the prescribed membrane energy.</p>
+        <p>The practical question arose from work with <a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener noreferrer">NeDO</a>, a learned cloth optimiser. <a href="https://4dqv.mpi-inf.mpg.de/NeuralGarSim/" target="_blank" rel="noopener noreferrer">NeuralGarSim</a> studies quasi-static garment simulation across geometric representations, including Gaussians. For a proposed step we combine <a href="https://doi.org/10.2140/pjm.1966.16.1" target="_blank" rel="noopener noreferrer">Armijo’s sufficient decrease condition</a> with optical agreement and explicit path constraints. <a href="https://cims.nyu.edu/gcl/papers/2020-IPC.pdf" target="_blank" rel="noopener noreferrer">Li et al.</a> treat contact in much greater generality. For a bound that must hold for every compatible explanation, we use the principle of <a href="https://www2.isye.gatech.edu/~nemirovs/MOR_RCO_1998.pdf" target="_blank" rel="noopener noreferrer">robust feasibility</a> and compute the worst attainable value under the independence assumptions above.</p>
+        <h3 id="fidelity">Task-dependent fidelity</h3>
+        <p>In the Theory section of HCLTech Robotics’ <cite>Asset Factory Blueprint</cite>, <a href="https://github.com/hcltech-robotics/asset-factory-blueprint/blob/d394c00dcc2d70efbfe555bbe07b050fdb53b262/docs/theory/task-dependent-fidelity.md#task-dependent-fidelity" target="_blank" rel="noopener noreferrer">Task-dependent fidelity</a> begins, “A simulation asset is adequate only in relation to a stated use.” An asset adequate for recognising an object may be inadequate for grasping it. The distinction has a precise counterpart here. Measurements that leave the movement ambiguous can still settle whether a specified energy bound holds. This result concerns the stated material law and measurements. Assessing the fidelity of a complete simulation requires evidence about the task, robot and sensors.</p>
+      </div>
+    </section>
+
+    <section id="verification" class="tinted">
+      <div class="prose">
+        <h2>Verification</h2>
+        <p>The <a href="#proofs" data-show="proofs" aria-haspopup="dialog">Lean development</a> covers all three parts. It comprises 576 indexed theorems. The proofs assume exact real arithmetic and the measurement and material models set out above.</p>
+        <p>With Lean 4.24.0, Lake, Bash, Git, GNU Coreutils and Python 3.10 or later, run the following command from the root of the combined source archive.</p>
+        <pre><code>bash verify.sh --fetch</code></pre>
+        <p>Omit <code>--fetch</code> if the pinned dependencies are already available. The verifier checks the source manifests, rebuilds the libraries, reruns the numerical examples, audits the axioms and replays the local declarations in the Lean kernel.</p>
+      </div>
+    </section>
+
+    <section id="citation">
+      <div class="prose">
+        <h2>Citation</h2>
+        <div class="citation-links">
+          <a href="assets/CITATION.cff" download>Download CITATION.cff</a>
+          <button id="copy" type="button" aria-live="polite" hidden>Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex">@software{voncsefalvay2026darc,
+  author = {von Csefalvay, Chris},
+  title  = {{DARC}: Deformation–Appearance Reciprocity
+            and Consistency},
+  year   = {2026},
+  url    = {https://github.com/hcltech-robotics/DARC}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 Chris von Csefalvay</span>
+    <a href="https://github.com/hcltech-robotics/DARC/blob/main/LICENSE">MIT licence</a>
+    <a href="https://github.com/hcltech-robotics/DARC">GitHub</a>
+  </footer>
+
+  <dialog id="readme" aria-label="Repository README">
+    <div class="dh"><span>README.md</span><button type="button" data-dismiss>Close</button></div>
+    <div class="paper">
+      @@README@@
+      <p><a id="download-readme" href="@@RAWDOC@@" download="README.md">Download README.md</a></p>
+    </div>
+  </dialog>
+  <dialog id="proofs" aria-label="Lean proofs">
+    <div class="dh"><span>Lean proofs</span><button type="button" data-dismiss>Close</button></div>
+    <div class="paper">
+      <div id="finder">
+        <h2>Theorem index</h2>
+        <div class="searchline">
+          <label>Part<select id="part"><option value="0">All parts</option><option value="1">I. Equivariance</option><option value="2">II. Identifiability</option><option value="3">III. Optimisation</option></select></label>
+          <label>Search by name, module or statement<input id="search" placeholder="e.g. raw_costs_iff" type="search" autocomplete="off"></label>
+        </div>
+        <p id="matches" role="status"></p><div id="statement-list"></div>
+        <div class="paging"><button id="prev">Previous</button><button id="clear">Reset</button><button id="next">Next</button></div>
+      </div>
+      <div id="declaration" hidden></div>
+    </div>
+  </dialog>
+  <script type="application/json" id="index">@@DB@@</script>
+  <script>@@APP@@</script>
+</body>
+</html>

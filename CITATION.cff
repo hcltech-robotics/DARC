@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite DARC as follows."
-title: "DARC I: On the correspondence between mechanical deformation and specular light transport"
+title: "DARC: Deformation–Appearance Reciprocity and Consistency"
 type: software
 authors:
   - given-names: "Chris"

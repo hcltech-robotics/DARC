@@ -1,47 +1,65 @@
-# DARC I · Verification of the equivariance results
+# Verification of the unified development
 
-The DARC and DARCOptics libraries passed a clean project build on Spark, Linux ARM64, with Lean 4.24.0 and the [pinned mathlib revision](formal/lake-manifest.json). The project had no previous local build products. The compiler and compiled external dependencies were already available. Two CPU threads were used. The [build log](verification/verify.txt) and [public interface audit](verification/symmetry.txt) record the results.
+Use the [root verifier](verify.sh) from a clean checkout or an intact extraction. The script in [formal/](formal/verify.sh) is the preserved Part I check only.
 
-## Reproduction
+## Environment
 
-From the repository root, with the [toolchain](formal/lean-toolchain), Lake, Git, Bash and Python 3.10 or later available, run
+- Lean 4.24.0 and Lake, pinned by [lean-toolchain](formal/lean-toolchain). Spark uses the AArch64 Linux release at `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`.
+- mathlib v4.24.0 at `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. One [Lake configuration](formal/lakefile.toml) and [manifest](formal/lake-manifest.json) cover all four library targets and nine pinned external packages.
+- Bash, GNU Coreutils, Git, Python 3.10 or later with the standard library. The reference platform uses Python 3.12.3. The optional drawings do not enter the proof build.
+- The archive contains no compiler, package checkout or build products. Set `LEAN_NUM_THREADS=2` to use the reference thread limit.
 
-```sh
-sha256sum --quiet --check SHA256SUMS
-cd formal
-sha256sum --quiet --check SHA256SUMS
+## Commands
+
+Put the pinned toolchain on `PATH`. From the extracted `DARC/` directory use one of the following routes. The first permits dependency and cache retrieval. The second assumes the pinned dependencies and their compiled imports are already available.
+
+```bash
 export LEAN_NUM_THREADS=2
 bash verify.sh --fetch
-lake env lean -DwarningAsError=true AuditSymmetry.lean
+# or, with prepared external packages
+bash verify.sh
 ```
 
-The first invocation with `--fetch` needs access to the upstream dependencies. On a prepared checkout, use `bash verify.sh`. The last command repeats the interface check with its output visible. The repository contains the proof sources and index. It excludes the toolchain, dependency cache and compiled modules.
+For a clean local build with prepared packages, start from a fresh extraction and link only `formal/.lake/packages` to the existing pinned Lake package directory. Leave `formal/.lake/build` absent. Record the log outside the extracted tree, which is checked for complete manifest coverage. A successful run ends with `DARC I–III verification passed.`
 
-The [additional import check](verification/Consumer.lean) instantiates mathlib’s orbit–stabiliser equivalence and checks the exported criterion against explicit real matrix equations. Run it from the same `formal/` directory. If the quotient module is already cached, omit the first command.
+For an individual mathematical check, run the following in `formal/` after preparing the dependencies.
 
-```sh
-lake exe cache get Mathlib.GroupTheory.GroupAction.Quotient
-lake env lean -DwarningAsError=true ../verification/Consumer.lean
+```bash
+lake build DARCIII
+lake env lean -DwarningAsError=true IIItools/Consumer.lean
+lake env lean -DwarningAsError=true IIItools/Audit.lean
+lake env lean -DwarningAsError=true --run IIItools/Replay.lean
 ```
-
-## Results
-
-| Check | Result |
-|---|---|
-| Lean source index | 74 mechanics and 278 optics theorems, 352 in total |
-| Additions | 55 public theorems in five modules and a separate importing audit |
-| Existing statements | All 297 previous index entries matched field for field, including declarations and file digests. Only the aggregate import file changed among the original 37 Lean files. |
-| Declaration audit | 1,273 local library declarations, including private and generated auxiliaries |
-| Axiom union | `propext`, `Classical.choice` and `Quot.sound` |
-| Interface checks | Three group actions, an equivariant calibration map, a group isomorphism to the special orthogonal group and 20 exported definitions or theorems inspected for axioms |
-| Lean examples | Negative area excluded. A proportional circular target determines strain. A proportional elongated target does not. |
-| Exact arithmetic | 248 positive-determinant integer maps, five evaluations of each determinant polynomial, 33 conjugated rotations giving one metric for a circular target and 32 distinct metrics for an elongated target |
-| Numerical regression | Three joint cases and 256 synthetic three-state trials with seed 1717 passed. Maximum absolute errors for composition, metric and reciprocity were $2.44\times10^{-15}$, $1.09\times10^{-13}$ and $2.78\times10^{-16}$. |
-
-[`AuditOptics.lean`](formal/AuditOptics.lean) traverses the transitive axiom dependencies of the two libraries. [`Index.lean`](formal/Index.lean) reads theorem types and source ranges from the compiled environment. The [verifier](formal/tools/verify_index.py) compares these with the source, including proof text and file hashes, and checks the [theorem index](formal/data/theorems.jsonl) byte for byte.
 
 ## Scope
 
-The [theorem guide](formal/README.md) lists the assumptions. The [correspondence theorem](formal/DARCOptics/Correspondence.lean) concerns exact calibrated, positive definite real forms in dimension two, with positive orientation. Theorems about the optical scan additionally require the specified material and measurement model. Equivariance here concerns calibration and tangent deformation. It makes no claim about raw image intensities.
+Both [release](SHA256SUMS) and [formal](formal/SHA256SUMS) manifests must exist, be nonempty and validate before the toolchain starts. The verifier checks coverage, the import graph, inherited source digests, dependency HEAD revisions, source inventories and the compiler’s theorem types and locations. It tests an intact package control and six incomplete or inconsistent layouts. Checksums detect change relative to the supplied manifests. They are not a signature or independent evidence of origin.
 
-The rational tests illustrate the mathematics. The floating-point estimator can report an inconclusive result near proportionality, including at an exactly circular target. There is no certified noise threshold, real-material validation, proof of an optimiser or independent external review in this package.
+| Library | Public source theorems | Local declarations |
+|---|---:|---:|
+| I · DARC and DARCOptics | 352 | 1,273 |
+| II · DARCII | 139 | 530 |
+| III · DARCIII | 85 | 421 |
+| Total | 576 | 2,224 |
+
+The public counts include named source theorems. The larger counts include definitions, private proofs and generated declarations. [The unified audit](formal/IIItools/Audit.lean) checks every local declaration transitively and rejects local axioms and unsafe or partial declarations. The allowed union is `propext`, `Classical.choice` and `Quot.sound`. The [recorded audit](verification/axioms-III.txt) includes named checks.
+
+[Kernel replay](formal/IIItools/Replay.lean) starts from an environment containing only the external imports. It rejects local collisions and declarations the replay utility would skip, replays all local declarations and compares their types. The trust boundary includes Lean’s kernel and the pinned external libraries. This is a second check using the same kernel. A Git revision check alone does not authenticate installed binaries or local dependency build products.
+
+[The dependency extractor](formal/IIItools/Dependencies.lean) reads local constants in the elaborated types and bodies. [The projection](formal/IIItools/graph.py) follows definitions and private helpers until it reaches another public theorem. The [result](formal/data/theorem-dependencies.jsonl) records 1,761 directed edges for 576 public theorems. A row lists the theorems its subject uses. Seven checks guard specific connections described in the [proof strategy](STRATEGY.md). This graph reports formal dependence, not the historical origin of an idea.
+
+## Regression and external clients
+
+The command reruns the Part I numerical and algebraic tests and the Part II absolute-sample, sign, sampling and finite-precision checks. It compiles the Part II [calibration](formal/IItools/Calibration.lean) and [sampling](formal/IItools/Sampling.lean) clients with warnings as errors and separately replays their 82 declarations against DARCII. These sit outside the 576 public theorems. The [Part III client](formal/IIItools/Consumer.lean) checks the two exact costs, a tampered optical weight, invalid evidence, grazing contact and inward motion. None of these tests uses a trained model or validates a real sensor.
+
+## Repository layout
+
+The root manifest covers the tracked files, including the site, the figures and the retained Part I material. The formal manifest covers the single Lean project. The [site build](docs/README.md) is independent of the Lean toolchain. Its public output contains the three-part page and the citation. The original films remain in the repository for reference.
+
+## Preserved sources
+
+The input was the DARC II revision 2 package with SHA-256 `de5b4eea4e506f52412867804cd4903cc8df435d09d8f75288e9b5f0a0842d55`. It already contains Part I. [The Part I baseline](verification/part-I.sha256) covers 58 inputs, including the [original Lake configuration](verification/lakefile.part-I.toml). [The Part II baseline](verification/part-II.sha256) covers 99 inputs, of which 93 are identical in this tree. These include all inherited Lean files, both earlier theorem indexes and the original numerical tests.
+
+The six revised entries are the root README, this guide, the root verifier, the formal checksum list, the active Lake configuration and the [Part II inventory checker](formal/IItools/check.py). Its Lake comparison now verifies the preserved [Part II configuration](verification/lakefile.part-II.toml) before allowing exactly the additional DARCIII target. The root checksum list is regenerated separately. The two configuration snapshots are provenance files outside the active Lake project.
+
+[build.txt](verification/build.txt) and [part-II.txt](verification/part-II.txt) are historical Part II logs. The current verifier recomputes its own results. The earlier standalone archives are unchanged and are not bundled here.

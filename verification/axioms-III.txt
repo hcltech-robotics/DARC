@@ -1,0 +1,192 @@
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.band.eq_1
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.divided_iff
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.exact_iff
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.mk.inj
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.mk.injEq
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.mk.sizeOf_spec
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.ordered
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.possible_iff
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.robust_iff
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.total.eq_1
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.totals_iff
+THEOREM DARCIII.Assembly DARC.Optimisation.Batch.width
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.M.eq_1
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.cameraPose.eq_1
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.common_start
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.determinant
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.formula
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.genuine
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.identical_laws
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.identical_records
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.motion.eq_1
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.no_slope_reader
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.opposite_slopes
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.oriented
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.persistent_ambiguity
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.record.eq_1
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.slopes.eq_1
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.source.eq_1
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.spatial.eq_1
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.straight
+THEOREM DARCIII.Blind DARC.Optimisation.Blind.velocity.eq_1
+THEOREM DARCIII.Contract DARC.Optimisation.Acquisition.bulk_match
+THEOREM DARCIII.Contract DARC.Optimisation.Proposal.candidate_backtracking_iff
+THEOREM DARCIII.Contract DARC.Optimisation.Proposal.candidate_iff
+THEOREM DARCIII.Contract DARC.Optimisation.Proposal.run_bound
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.assembled
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.batch.eq_1
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.budget.eq_1
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.budget_eq
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.certifies_iff
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.enclosed
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.entire_segment
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.exact_decision
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.exact_iff
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.floor_pos
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.fraction_lt
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.fraction_pos
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.initial
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.mk.inj
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.mk.injEq
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.mk.sizeOf_spec
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.necessary
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.negative
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.objective.eq_1
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.realised
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.sound
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.state.eq_1
+THEOREM DARCIII.Decision DARC.Optimisation.Proposal.valid_of_registered
+THEOREM DARCIII.Evidence DARC.Optimisation.Band.mk.inj
+THEOREM DARCIII.Evidence DARC.Optimisation.Band.mk.injEq
+THEOREM DARCIII.Evidence DARC.Optimisation.Band.mk.sizeOf_spec
+THEOREM DARCIII.Evidence DARC.Optimisation.Band.point.eq_1
+THEOREM DARCIII.Evidence DARC.Optimisation.Band.point_iff
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.bounds.eq_1
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.contains_cost
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.decoded.eq_1
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.decoded_cost
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.exactCost.eq_1
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.exact_iff
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.exists_iff
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.material.eq_1
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.material_pd
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.mk.inj
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.mk.injEq
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.mk.sizeOf_spec
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.no_reference_iff
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.ordered
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.pairCost.eq_1
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.pair_cost
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.projected
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.pulled
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.raw_costs_iff
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.residual_fits_iff
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.unique_cost_iff
+THEOREM DARCIII.Evidence DARC.Optimisation.Evidence.validated
+THEOREM DARCIII.Evidence DARC.Optimisation.work.eq_1
+THEOREM DARCIII.Experiment DARC.Optimisation.Acquisition.can_observe
+THEOREM DARCIII.Experiment DARC.Optimisation.Acquisition.measured
+THEOREM DARCIII.Experiment DARC.Optimisation.Proposal.observations
+THEOREM DARCIII.Experiment DARC.Optimisation.Proposal.observed_backtracking_iff
+THEOREM DARCIII.Filter DARC.Optimisation.Output.ext
+THEOREM DARCIII.Filter DARC.Optimisation.Output.ext_iff
+THEOREM DARCIII.Filter DARC.Optimisation.Output.mk.inj
+THEOREM DARCIII.Filter DARC.Optimisation.Output.mk.injEq
+THEOREM DARCIII.Filter DARC.Optimisation.Output.mk.sizeOf_spec
+THEOREM DARCIII.Filter DARC.Optimisation.Proposal.check.eq_1
+THEOREM DARCIII.Filter DARC.Optimisation.Proposal.check_iff
+THEOREM DARCIII.Filter DARC.Optimisation.Proposal.comparison
+THEOREM DARCIII.Filter DARC.Optimisation.Proposal.conforms.eq_1
+THEOREM DARCIII.Filter DARC.Optimisation.Proposal.decrease
+THEOREM DARCIII.Filter DARC.Optimisation.Proposal.output_iff
+THEOREM DARCIII.Filter DARC.Optimisation.Proposal.output_unique
+THEOREM DARCIII.Filter DARC.Optimisation.Proposal.registered_of_check
+THEOREM DARCIII.Filter DARC.Optimisation.Proposal.transfer
+THEOREM DARCIII.Path DARC.Optimisation.admissible_iff_segment
+THEOREM DARCIII.Path DARC.Optimisation.eventual_margin
+THEOREM DARCIII.Path DARC.Optimisation.eventual_shortfall
+THEOREM DARCIII.Range DARC.Optimisation.cost.eq_1
+THEOREM DARCIII.Range DARC.Optimisation.cost_eq
+THEOREM DARCIII.Range DARC.Optimisation.cost_nonneg
+THEOREM DARCIII.Range DARC.Optimisation.cost_range
+THEOREM DARCIII.Range DARC.Optimisation.density.eq_1
+THEOREM DARCIII.Range DARC.Optimisation.endpoints_eq_iff
+THEOREM DARCIII.Range DARC.Optimisation.oriented_range
+THEOREM DARCIII.Range DARC.Optimisation.spectrum
+THEOREM DARCIII.Registration DARC.Optimisation.Acquisition.angular
+THEOREM DARCIII.Registration DARC.Optimisation.Acquisition.mk.inj
+THEOREM DARCIII.Registration DARC.Optimisation.Acquisition.mk.injEq
+THEOREM DARCIII.Registration DARC.Optimisation.Acquisition.mk.sizeOf_spec
+THEOREM DARCIII.Registration DARC.Optimisation.Acquisition.precise
+THEOREM DARCIII.Registration DARC.Optimisation.Acquisition.registered
+THEOREM DARCIII.Registration DARC.Optimisation.Acquisition.relief_pos
+THEOREM DARCIII.Registration DARC.Optimisation.Acquisition.spatial
+THEOREM DARCIII.Registration DARC.Optimisation.Acquisition.volume_pos
+THEOREM DARCIII.Registration DARC.Optimisation.Acquisition.weight
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.Registered.after
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.Registered.baseline
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.Registered.before
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.Registered.encloses
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.Registered.motion
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.Registered.realised
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.Registered.reference
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.Registered.source
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.Registered.target
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.Registered.valid
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.mk.inj
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.mk.injEq
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.mk.sizeOf_spec
+THEOREM DARCIII.Registration DARC.Optimisation.Sample.trial.eq_1
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.K.eq_1
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.Predicts.angular
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.Predicts.bulk
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.Predicts.carry
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.Predicts.glints₀
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.Predicts.glints₁
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.Predicts.rays₀
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.Predicts.rays₁
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.Predicts.relief
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.Predicts.slopes
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.Predicts.spatial
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.Predicts.weight
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.checks_iff
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.predicts_iff
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.predicts_readout
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.readout.eq_1
+THEOREM DARCIII.Response DARC.Optimisation.Evidence.unique_response_iff
+THEOREM DARCIII.Response DARC.Optimisation.Response.ext
+THEOREM DARCIII.Response DARC.Optimisation.Response.ext_iff
+THEOREM DARCIII.Response DARC.Optimisation.Response.mk.inj
+THEOREM DARCIII.Response DARC.Optimisation.Response.mk.injEq
+THEOREM DARCIII.Response DARC.Optimisation.Response.mk.sizeOf_spec
+THEOREM DARCIII.Search DARC.Optimisation.Proposal.backtracking_iff
+THEOREM DARCIII.Search DARC.Optimisation.Proposal.eventual_refusal
+THEOREM DARCIII.Search DARC.Optimisation.Proposal.mechanical_tail
+THEOREM DARCIII.Search DARC.Optimisation.Proposal.must_start
+THEOREM DARCIII.Search DARC.Optimisation.Proposal.precise_backtracking
+THEOREM DARCIII.Search DARC.Optimisation.Proposal.start_of_pass
+CHECKED III 421 declarations (including private and generated)
+AXIOMS III [propext, Classical.choice, Quot.sound]
+CHECKED I+II+III 2224 declarations (including private and generated)
+AXIOMS I+II+III [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Proposal.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Proposal.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Proposal.output_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Proposal.candidate_backtracking_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Proposal.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Evidence.checks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Evidence.unique_response_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Evidence.raw_costs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Evidence.unique_cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Evidence.no_reference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Batch.totals_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Batch.robust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Batch.divided_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Proposal.certifies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Proposal.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Proposal.backtracking_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Proposal.eventual_refusal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Proposal.observed_backtracking_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Blind.identical_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Blind.opposite_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DARC.Optimisation.Blind.persistent_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,44 @@
+<figure class="experiment">
+          <p class="example">Start with $C=K=I$ and double the width at fixed relief height. Here $L=Q^{-1}$. Inversion interchanges the long and short axes. Turn the slope distribution and compare the two outer plots.</p>
+          <div class="plots">
+            <div>
+              <h3>Footprint $D$</h3>
+              <svg viewBox="0 -60 264 264" role="img" aria-label="The footprint stretches horizontally to twice its original width.">
+                <path class="axes" d="M12 72h240M132 -48v240"/>
+                <ellipse class="current" cx="132" cy="72" rx="108" ry="54"/>
+                <ellipse class="reference" cx="132" cy="72" rx="54" ry="54"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Slopes $Q$</h3>
+              <svg viewBox="0 -60 264 264" role="img" aria-label="The slope distribution is half as wide in the horizontal direction before any rotation.">
+                <path class="axes" d="M12 72h240M132 -48v240"/>
+                <ellipse class="current" id="contour" cx="132" cy="72" rx="27" ry="54"/>
+                <circle class="reference" cx="132" cy="72" r="54"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Precision $L$</h3>
+              <svg viewBox="0 -60 264 264" role="img" aria-label="The inverse slope covariance. Its long axis follows the short axis of the slope distribution.">
+                <path class="axes" d="M12 72h240M132 -48v240"/>
+                <ellipse class="current" id="precision" cx="132" cy="72" rx="108" ry="54"/>
+                <circle class="reference" cx="132" cy="72" r="54"/>
+              </svg>
+            </div>
+          </div>
+          <div class="legend"><span>Before</span><span>After</span></div>
+          <div class="controls" hidden>
+            <label for="angle">Rotate the slope distribution</label>
+            <input type="range" id="angle" min="0" max="90" step="1" value="0">
+            <output for="angle" id="degrees">0°</output>
+          </div>
+          <table>
+            <thead><tr><th>Determinant</th><th>Required</th><th>Calculated</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Footprint $D$</th><td>4</td><td>4</td></tr>
+              <tr><th scope="row">Slope precision $L$</th><td>4</td><td>4</td></tr>
+              <tr><th scope="row">Sum $D+L$</th><td>16</td><td id="joint-value">16</td></tr>
+            </tbody>
+          </table>
+          <figcaption id="result" aria-live="polite">A horizontal stretch accounts for both measurements.</figcaption>
+        </figure>

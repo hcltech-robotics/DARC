@@ -2,51 +2,28 @@
 
 **Deformation–Appearance Reciprocity and Consistency**
 
-**Chris von Csefalvay** · [Project page](https://hcltech-robotics.github.io/DARC/) · [MIT licence](LICENSE)
+[Chris von Csefalvay](https://chrisvoncsefalvay.com/) · HCLTech · [Project page](https://hcltech-robotics.github.io/DARC/) · [MIT licence](LICENSE) · [Citation](CITATION.cff)
 
-DARC studies how deformation changes appearance and what optical evidence can tell us about deformation. Part I concerns a local material patch observed before and after a change of shape.
+When is the transformation of a body’s specular light field equivariant with respect to its mechanical deformation? Our ordinary experience dictates that physical change results in optical change. Yet this does not always have to be the case.
 
-A stretch can widen a footprint and narrow a specular lobe. After calibration, the footprint covariance and the corrected slope precision transform by the same rule. An orientation-preserving tangent map acts on the pair by simultaneous congruence,
+DARC is a broad research programme that originally arose as part of our work to close what is known as the sim-to-real gap. Humans and models alike rely on specularity and its well known connection to deformation to make inferences about the forces acting in and on the body.
 
-$$
-M\cdot(C,K)=(MCM^\top,MKM^\top), \qquad M\in\mathrm{GL}^+(2).
-$$
+A simulator can predict how a patch’s calibrated reflection changes from its deformation and the change in its microscopic relief. In reverse, several deformations may account for the same readings. **We can sometimes check a mechanical requirement without reconstructing which deformation occurred.**
 
-The [correspondence theorem](formal/DARCOptics/Correspondence.lean) gives three determinant tests for whether one map can explain both measurements. The stabiliser describes all remaining solutions. For compatible observations, relative strain is unique exactly when the reference forms are non-proportional or the current footprint is circular. 
+A circular patch that doubles in width illustrates the distinction. Any turn before the stretch gives the same outline. The challenge is to find the turns that also explain the measured reflection and, when available, the signed depth information.
 
-[Lean guide](formal/README.md) · [Verification](VERIFICATION.md) · [A3 poster](DARC-I-figures.pdf) · [Film, 2 min 28 s](film/DARC-I-film.mp4) · [Short version, 2 min 18 s](film/DARC-I-film-short.mp4)
+This repository contains the Lean proofs for all three parts of DARC, worked numerical examples and the scripts you can use to check the proofs and reproduce the examples.
 
-![A stretch, the joint consistency test and two cases for recovering strain](DARC-I-figures.png)
+## Proofs and reproduction
 
-## Reproduction
-
-Run the numerical examples with Python 3.10 or later. These tests use only the standard library.
+The [proof strategy](STRATEGY.md) connects the [Part I guide](formal/README.md), the [Part II reconstruction](THEOREMS.md) and the [Part III optimisation results](PART-III.md). The full development has one [Lake project](formal/lakefile.toml) with Lean and mathlib 4.24.0. From the combined source archive, with Bash, GNU Coreutils, Git, Python 3.10 or later, Lean and Lake available, run
 
 ```sh
-python3 -B formal/tools/test_joint.py
-python3 -B formal/tools/test_symmetry.py
-python3 -B formal/tools/test_transport.py
-```
-
-To check both Lean libraries and the [352 indexed theorems](formal/data/theorems.jsonl), use Lean 4.24.0, Lake, Bash, Git and Python. The [manifest](formal/lake-manifest.json) pins mathlib.
-
-```sh
-cd formal
-sha256sum --quiet --check SHA256SUMS
 bash verify.sh --fetch
 ```
 
-Omit `--fetch` with prepared dependencies. The [verification report](VERIFICATION.md) also describes the separate check of the exported statements.
+With the pinned dependencies already available, use `bash verify.sh`. The [verification record](VERIFICATION.md) covers the three theorem indexes, the numerical examples, the axiom audit and the kernel replay. The script inside `formal/` is the original Part I verifier.
 
-## Figures and animation
+For all three parts use `import DARCIII`. The smaller entry points are `DARC`, `DARCOptics` and `DARCII`.
 
-Run `python3 -B build_figures.py` from the repository root with Typst 0.14.2 and Geist Sans installed. The four figures, the poster and the [transport plots](formal/docs/transport.pdf) use Geist Sans, black, white and purple (`#5F1EBE`). The [Typst sources](figures/) use the same [synthetic example](formal/examples/transport.json) as the numerical tests. The [Manim sources](film/source/) include [rendering instructions](film/source/README.md) and [viewing notes](film/source/NOTES.md).
-
-## Project page
-
-Run `sh build_site.sh` to assemble the page from `docs/`, the poster, the films and the citation file. To preview the page with video seeking, use a server that supports byte ranges, such as `npx http-server .build/site -p 3000`. The [Pages workflow](.github/workflows/pages.yml) copies this directory from `main` to `gh-pages` and requests a GitHub Pages build.
-
-## Attribution and licence
-
-© 2026 Chris von Csefalvay. DARC is available under the [MIT licence](LICENSE). [Citation metadata](CITATION.cff) is included.
-
+© 2026 Chris von Csefalvay. The MIT licence grants no rights to HCLTech marks.
