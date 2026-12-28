@@ -10,8 +10,6 @@ DARC is a broad research programme that originally arose as part of our work to 
 
 A simulator can predict how a patch’s calibrated reflection changes from its deformation and the change in its microscopic relief. In reverse, several deformations may account for the same readings. **We can sometimes check a mechanical requirement without reconstructing which deformation occurred.**
 
-In the [interactive example](https://hcltech-robotics.github.io/DARC/#turn-lab), click either gummy bear to place a model Gaussian at a point of interest. The label A follows the same material point on both bears. Drag the clay bear to stretch it or drag the background to turn both bears under fixed lighting. The first plot shows the selected footprint face on. The trial turn below the bears tests a possible local rotation before the stretch. Try a half-turn and compare the measured and predicted reflections, then add a signed depth measurement.
-
 This repository contains the Lean proofs for all three parts of DARC, worked numerical examples and the scripts you can use to check the proofs and reproduce the examples.
 
 ## Proofs and reproduction

@@ -59,89 +59,7 @@
 
     <div class="prose preface" id="inference">
       <p><strong>TL;DR</strong> We can sometimes prove physical properties of a deformation without ever reconstructing it. Even when infinitely many deformations fit the same optical measurements, they can all agree on the physical quantity we care about. <strong>If you’re asking the right question, reconstruction might not be necessary (and if you’re asking the wrong one, it might not be sufficient). For robotics, this means efficient off ramps may exist short of reconstruction.</strong></p>
-      <p>Imagine pulling a gummy bear by its paws. Look at a small patch on its belly. If you know how the patch deforms and how its surface relief changes, you can simulate how light bounces off it. Now try working backwards. Infinitely many deformations can produce the same measured footprint and reflection. Could they all agree on whether the patch lost some of its stored energy?</p>
-      <p><strong>We can sometimes prove that the patch released elastic energy without reconstructing the deformation.</strong> This requires a material law and knowledge of how the patch was deformed from its relaxed state at the first observation.</p>
-      <hr>
     </div>
-
-    <figure class="turn-lab" id="turn-lab" aria-labelledby="turn-prompt">
-  <p id="turn-prompt">Stretch the gummy bear</p>
-  @@GEL@@
-  <div class="gel-help">
-    <details class="fc-note">
-      <summary>Controls, movement limits and force scale</summary>
-      <p>Click or tap either bear to move A to the point you see. Turn the bears by dragging the background. <em>Front view</em> restores the viewing angle. If A turns out of sight, choose <em>Show A</em>. The model keeps the selected point when you reset the stretch.</p>
-      <p>Drag a ring to move a grip. Drag elsewhere on the clay bear to add one. Double-click or double-tap a ring to release it. You can use up to eight grips and move several with different fingers.</p>
-      <p>With a keyboard, focus the clay bear and use the arrow keys to turn it. Home restores the front view. Focus the blue bear and use the arrows to locate a point, then press Enter to select it. On a ring, arrows move the grip, Enter selects its location and Delete releases it. Hold Shift for larger steps.</p>
-      <p>Each vertex can move up to 10 mm from its original position in three dimensions. The same limit applies to the interior particles. The travel reading shows the largest displacement of any surface vertex. A grip turns amber when the next move would exceed the limit. We chose the limit to keep the demonstration within a useful range. It says nothing about when a real material would break.</p>
-      <p>The blue ghost keeps the original shape. Point to a spot, tap it or use the arrow keys with the ghost in focus to read the local value. Switch on <em>Tension map</em> to see the greatest spring tension through the original front-to-back thickness at each position, in millinewtons. Red starts at 30 mN. The peak reading continues above that value. Compression contributes zero to this scale.</p>
-      <p>The illustration uses 881 particles connected by 8,603 springs. We chose a stiffness of 10 N/m for each spring. A spring stretched by 1 mm therefore carries 10 mN of tension. These values describe the model. Measuring a real force would require a calibrated material law.</p>
-    </details>
-  </div>
-  <div class="fc-controls">
-    <button id="fc-run" type="button" aria-controls="fc-lobe fc-angles">Play</button>
-    <div class="fc-range">
-      <label for="fc-turn">Trial turn</label>
-      <output id="fc-readout" for="fc-turn" aria-live="off">0°</output>
-      <input type="range" id="fc-turn" min="0" max="360" value="0" step="1" aria-label="Trial turn in degrees">
-      <div class="fc-jump" role="group" aria-label="Try an exact quarter turn">
-        <button type="button" data-angle="0">0°</button><button type="button" data-angle="90">90°</button><button type="button" data-angle="180">180°</button><button type="button" data-angle="270">270°</button><button type="button" data-angle="360">360°</button>
-      </div>
-    </div>
-    <div id="fc-result" aria-live="off">Fits both readings</div>
-  </div>
-  <p class="fc-hint">The trial turn tests a possible rotation of the material at A before the stretch. Turning the bears above changes only the view.</p>
-  <p class="fc-question">Which turns fit the readings from splat A?</p>
-  <div class="fc-options" role="group" aria-label="Four sets of measurements">
-    <button type="button" data-case="zero" aria-pressed="false" aria-label="Zero explanations. Incompatible readings."><b>0</b><span>No fit</span></button>
-    <button type="button" data-case="two" aria-pressed="true" aria-label="Two explanations. A half-turn apart."><b>2</b><span>Half a turn apart</span></button>
-    <button type="button" data-case="many" aria-pressed="false" aria-label="Infinitely many explanations. Every angle."><b>∞</b><span>Any turn</span></button>
-    <button type="button" data-case="one" aria-pressed="false" aria-label="One explanation. A signed direction."><b>1</b><span>One direction</span></button>
-  </div>
-  <p id="fc-warning" role="status" hidden>The selected patch has folded or become too narrow for this test. Choose another point or ease the pull.</p>
-  <div id="fc-tests">
-  <div class="fc-fields">
-    <div class="fc-spatial">
-      <div class="fc-lbl"><span class="splat-a">A</span> Splat footprint</div>
-      <canvas id="fc-footprint" width="480" height="396" role="img" aria-label="Splat A before and after the pull, shown in the local tangent plane."></canvas>
-      <div class="fc-key fc-legend"><span>Before</span><span>Now</span></div>
-      <output id="fc-size" aria-live="off"></output>
-    </div>
-    <div class="fc-optics">
-      <div class="fc-lbl">Reflecting slopes</div>
-      <canvas id="fc-lobe" width="480" height="396" role="img" aria-label="Distribution of reflecting slopes. The dashed contour gives the measured spread. The solid contour gives the prediction."></canvas>
-      <div class="fc-key fc-legend"><span>Measured</span><span>Trial</span></div>
-    </div>
-    <div class="fc-directions">
-      <div class="fc-lbl">Angles that fit</div>
-      <canvas id="fc-angles" width="480" height="396" role="img" aria-label="The pointer follows the trial rotation. Purple marks all the angles that would fit the measurements."></canvas>
-      <div class="fc-key" id="fc-solutions">0° and 180°</div>
-    </div>
-  </div>
-  <div class="fc-answer" aria-live="polite" aria-atomic="true">
-    <p id="fc-why">Two turns fit. The reflection distinguishes an axis, but it cannot tell its two ends apart.</p>
-    <p id="fc-conclusion">Compare 0° and 180°.</p>
-  </div>
-  </div>
-  <div class="fc-energies" id="fc-energies" hidden>
-    <table aria-label="Membrane energy for the current trial and for every angle that fits">
-      <caption>Membrane energy after the pull, as a multiple of the initial energy</caption>
-      <thead><tr><th scope="col">Initial size</th><th scope="col">This trial</th><th scope="col">All fits</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Half width</th><td id="fc-cost"></td><td id="fc-bounds"></td></tr>
-        <tr><th scope="row">Half width and half height</th><td id="fc-both"></td><td id="fc-every"></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <details class="fc-note">
-    <summary>Measurements and assumptions</summary>
-    <p>We place a model Gaussian, <strong>A</strong>, on the spot you select. It starts on the belly. Both bears mark the same material point. Its one-standard-deviation contour starts as a circle 2.40 mm across. You see that circle at an angle when you turn the bear. The first plot shows the patch face on, with the long and short diameters after stretching.</p>
-    <p>To predict the change in shape, we measure how nearby points move relative to A. Points nearer the centre carry more weight in the estimate. The reflecting slopes plot compares a synthetic calibrated reading (dashed) with the prediction for the trial angle (solid). The calculation uses neither the rendered highlights nor the force colours.</p>
-    <p>Every orientation-preserving linear map giving the same final footprint consists of a turn followed by the estimated deformation. The slider varies that initial turn. The examples hold the height of the microscopic relief fixed. The two axes of the slope plot use the same scale.</p>
-    <p>In the cases with zero or infinitely many solutions, the reference footprint covariance and the inverse slope covariance are proportional. In the other two examples the initial horizontal slope spread is half the vertical spread. The last example adds an independent nonzero correlation between position and signed depth, measured by correctly labelled oblique views. We assume positive normal stretch and no normal shear.</p>
-    <p>In the example with infinitely many solutions, the table applies the membrane law in Part III to two possible initial compressions. The ratios are rounded to three significant figures. The blue ghost denotes the configuration before the pull. Its appearance cannot establish the relaxed state of a material.</p>
-  </details>
-</figure>
 
     <section id="overview" class="tinted">
       <div class="prose">
@@ -154,12 +72,12 @@
         <div id="plain" role="tabpanel" aria-labelledby="tab-plain" tabindex="0" hidden>
           <p>You probably never noticed this, but how light bounces off objects - what we call specularity - is really important for trying to understand where and what they are. You can test this easily. Paint an arrow on a shiny cable. Keep the cable straight and slide it past a lamp. The arrow travels with the cable. The bright spot from the lamp can stay where it was. A different bit of cable is now reflecting the light into your eyes.</p>
           <p>Suppose the bright spot was all you could see. You might think the cable hadn’t moved. Even if you saw the spot move, how would you know whether the cable had bent or someone had moved the lamp?</p>
-          <p>Choose <em>Half a turn apart</em> and compare 0° with 180°. Imagine drawing a little arrow on the gummy bear’s belly. A half-turn reverses the arrow. The instrument sees only the shape of a tiny region and the way it reflects light. Both readings stay the same.</p>
+          <p>Now draw a small arrow on a sheet. Turn the sheet halfway round. The arrow points the other way. Suppose all we can measure is the shape of a small patch and the spread of the light it reflects. In our example both readings stay the same, so we cannot tell which way the arrow points.</p>
           <p>Now imagine that this little region started out squeezed to half its usual width and half its usual height. Pull it to twice its present width. However you turn it first, one of the two squeezes has been undone. In the example in Part III, half the stored energy is left. We know that even if we cannot tell which way the arrow points.</p>
         </div>
         <div id="account" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
-          <p>A robot pulls the edges of a compressed sheet apart. Its job is to reduce the stored elastic energy by at least half. To check whether it succeeded, must we track where each point on the sheet went?</p>
-          <p>Suppose the sheet was initially compressed to half its relaxed width and half its relaxed height. Under the membrane law in Part III, every possible turn leaves exactly half the starting energy. We can certify that the robot met the target without recovering the turn.</p>
+          <p>A robot stretches a compressed sheet to twice its current width, leaving its height unchanged. Its job is to reduce the stored elastic energy by at least half. To check whether it succeeded, must we track where each point on the sheet went?</p>
+          <p>In this example the optical readings tell us how much the sheet stretched, but leave open how far it turned before the pull. Suppose the sheet was initially compressed to half its relaxed width and half its relaxed height. Under the membrane law in Part III, every possible turn leaves exactly half the starting energy. We can certify that the robot met the target without recovering the turn.</p>
           <p>Now suppose only the width was halved. A straight pull undoes the compression. Turn the sheet through a right angle first and the pull stretches a previously relaxed direction. The energy rises to seventeen times its initial value. The optical readings are the same. To decide whether the robot succeeded, we now need evidence that distinguishes these outcomes.</p>
           <p>This is an instance of <a href="#fidelity">task-dependent fidelity</a>. Tracking a particular material point and checking an energy limit can require different evidence. Even perfect tracking would leave us with the question of how far the sheet was from its relaxed state at the outset.</p>
         </div>
@@ -259,8 +177,8 @@
     <section id="strain" class="tinted">
       <div class="prose">
         <h2>II. Recovering the deformation</h2>
-        <p id="patch">In Part I we turned one of the measured ellipses. Now consider a turn of the material itself <em>before</em> it stretches. Imagine two ink dots side by side on a strip across the belly. A horizontal stretch that doubles the width doubles their separation. A quarter-turn first puts one above the other, so the same stretch leaves their separation unchanged.</p>
-        <p>If the instrument cannot see the ink, can it tell these motions apart? Choose <a href="#fc-turn" data-turn-case="many">Any turn</a> in the experiment and compare 0° with 90°.</p>
+        <p id="patch">In Part I we turned one of the measured ellipses. Now consider a turn of the material itself <em>before</em> it stretches. Imagine two ink dots side by side on the sheet. A horizontal stretch that doubles the width doubles their separation. A quarter-turn first puts one above the other, so the same stretch leaves their separation unchanged.</p>
+        <p>If the instrument cannot see the ink, can it tell these motions apart?</p>
         <p>Write $H=\operatorname{diag}(2,1)$ for the stretch and $R_\theta$ for a rotation through $\theta$. The two initial forms are circular, $C=K=I$. After the turn and the stretch, each becomes</p>
         <div class="equations">
           \begin{equation*}H R_\theta R_\theta^\top H^\top = HH^\top\,.\end{equation*}
@@ -311,7 +229,7 @@
           \begin{equation*}W(F)=(\lambda_1^2-1)^2+(\lambda_2^2-1)^2\,,\end{equation*}
         </div>
         <p>where $\lambda_1,\lambda_2$ are the principal stretches, the singular values of $F$. The optical model supplies neither the material law nor the deformation $A$ from rest.</p>
-        <p>For a fixed example, take the small region on the belly and double its width, leaving its height unchanged. Hold the local measurements fixed and vary the assumed initial deformation from rest. The last two columns show a straight pull and a quarter-turn followed by the same pull.</p>
+        <p>As in Part II, double the width of the patch and leave its height unchanged. Hold the local measurements fixed and vary the assumed initial deformation from rest. The last two columns show a straight pull and a quarter-turn followed by the same pull.</p>
         <figure class="experiment energy-table">
           <table aria-describedby="energy-caption">
             <thead><tr><th scope="col">State at first observation</th><th scope="col">Initially</th><th scope="col">Stretch alone</th><th scope="col">Turn, then stretch</th></tr></thead>

@@ -86,11 +86,6 @@ function showProof(n){
 document.addEventListener('click',evt=>{
  let a=evt.target.closest('a,button'); if(!a)return;
  if(a.hasAttribute('data-dismiss')){a.closest('dialog').close();return}
- if(a.matches('#readme a[href="#turn-lab"]'))$('readme').close();
- if(a.hasAttribute('data-turn-case')){
-  const target=$('turn-lab').querySelector('button[data-case="'+a.dataset.turnCase+'"]');
-  if(target)target.click()
- }
  if(a.hasAttribute('data-show')||a.hasAttribute('data-proof')){
  evt.preventDefault();
  if(a.dataset.proof)showProof(a.dataset.proof);
