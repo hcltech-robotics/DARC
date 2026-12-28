@@ -1,4 +1,4 @@
-// Circular bending in a two-arm feed fixture. Coordinates are millimetres.
+// Circular bending in a two-arm feed fixture. One display unit spans 3.5 mm.
 // x spans the sheet, y points towards the die, z points upwards.
 (() => {
   'use strict';
@@ -29,7 +29,7 @@
   const halfGap=5, sheetGauge=1.4, entry=94, dieDepth=16, leadingY=38;
   const clear = direction => abs(direction-1)*opening(0)+sheetGauge/2 < halfGap;
   const firstContact = entry-leadingY;
-  const wristDistance = direction => 2*(span+23*cos(bend)+direction*29*sin(bend));
+  let flangeX;
 
   // The wordmark is attached to the material coordinates of the sheet.
   const ink = document.createElement('canvas');
@@ -46,7 +46,7 @@
   let W,H,pixels,depth,bytes,unit,cy,scale,S,C,clip;
   function size(quick) {
     const w=canvas.clientWidth, h=canvas.clientHeight;
-    const ratio=quick ? min(1.35,900/w) : min(3.25, max(1.75,devicePixelRatio), 1940/w);
+    const ratio=quick ? min(1.35,900/w) : min(3.25, max(2,devicePixelRatio), 2280/w);
     if (W===Math.round(w*ratio) && H===Math.round(h*ratio)) return;
     W=canvas.width=surface.width=Math.round(w*ratio);
     H=canvas.height=surface.height=Math.round(h*ratio);
@@ -88,10 +88,9 @@
     }
   }
   function quad(a,p,q,d) {triangle(a,p,q);triangle(a,q,d);}
-  const porcelain=[224,228,233,38], snow=[239,240,241,27], alloy=[141,153,167,96];
+  const alloy=[141,153,167,96];
   const rubber=[19,20,25,9], carbon=[43,47,55,26], graphite=[75,82,91,35];
-  const accent=[91,38,180,50], steel=[182,189,201,106], black=[7,9,12,6];
-  const indicator=[59,216,213,70];
+  const steel=[182,189,201,106], black=[7,9,12,6];
   const add=(a,p)=>[a[0]+p[0],a[1]+p[1],a[2]+p[2]];
   const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
   const sub=(a,p)=>[a[0]-p[0],a[1]-p[1],a[2]-p[2]];
@@ -108,16 +107,15 @@
     return vertex(...point,m[0]*l+shine,m[1]*l+shine,m[2]*l+shine+(1-l)*5);
   }
 
-  // A profile of revolution. A straight section between two half circles
-  // produces the rounded castings of the articulated links.
-  function drum(origin,axis,profile,m,steps=32,link=0,dir=X) {
-    const u=axis===Z ? dir : norm(cross(abs(axis[1])>.9?X:Y,axis));
+  // Turned profiles for fasteners.
+  function drum(origin,axis,profile,m,steps=32) {
+    const u=axis===Z ? X : norm(cross(abs(axis[1])>.9?X:Y,axis));
     const v=cross(axis,u);
     const ring=[];
     for (let i=0;i<steps;i++) {
       const a=2*PI*(i+.5)/steps;
       const n=add(mul(u,cos(a)),mul(v,sin(a)));
-      ring.push([n,add(origin,mul(u,cos(a)<0?-link:link))]);
+      ring.push(n);
     }
     for(let j=1;j<profile.length;j++) {
       const [z0,r0]=profile[j-1], [z1,r1,shade=1]=profile[j];
@@ -128,9 +126,9 @@
         let pair;
         if (i===steps) pair=first;
         else {
-          const [n,base]=ring[i], normal=add(mul(n,dz/h),mul(axis,dr/h));
-          pair=[lit(add(base,add(mul(axis,z0),mul(n,r0))),normal,m,shade),
-                lit(add(base,add(mul(axis,z1),mul(n,r1))),normal,m,shade)];
+          const n=ring[i], normal=add(mul(n,dz/h),mul(axis,dr/h));
+          pair=[lit(add(origin,add(mul(axis,z0),mul(n,r0))),normal,m,shade),
+                lit(add(origin,add(mul(axis,z1),mul(n,r1))),normal,m,shade)];
           if (!i) first=pair;
         }
         if (last) quad(last[0],pair[0],pair[1],last[1]);
@@ -156,104 +154,21 @@
     cap(o,axis,r,.52,alloy,12);
     cap(add(o,mul(axis,.52)),axis,.55*r,.14,black,6);
   }
-  function screws(pt,r,n,count=6,size=1.4) {
-    const v=n===Z ? Y : Z;
-    for(let j=0;j<count;j++) {
-      const a=(j+.5)*2*PI/count;
-      screw(add(pt,add(mul(X,r*cos(a)),mul(v,r*sin(a)))),n,size);
-    }
-  }
-  function cable(a,p,q,d,r,m) {
-    let last;
-    for (let i=0;i<=18;i++) {
-      const t=i/18,k=1-t;
-      const centre=add(add(mul(a,k**3),mul(p,3*k*k*t)),add(mul(q,3*k*t*t),mul(d,t**3)));
-      const dir=norm(add(add(mul(sub(p,a),k*k),mul(sub(q,p),2*t*k)),mul(sub(d,q),t*t)));
-      const u=norm(cross(Y,dir)), v=cross(u,dir), ring=[];
-      for (let j=0;j<=10;j++) {
-        const n=add(mul(u,cos(j*PI/5)),mul(v,sin(j*PI/5)));
-        ring.push(lit(add(centre,mul(n,r)),n,m));
-        if (last && j) quad(last[j-1],last[j],ring[j],ring[j-1]);
-      }
-      last=ring;
-    }
-  }
-  function link(a,p,z,r) {
-    const centre=add(mul(add(a,p),.5),[0,0,z]), dir=norm(sub(p,a)), len=hypot(...sub(p,a))/2;
-    const cast=(profile,m)=>drum(centre,Z,profile,m,32,len,dir);
-    cast([[0,0],[0,r-2],[2,r],[5,r],[5,0]],carbon);
-    cast([[5,0],[5,r-1],[6,r],[20,r],[23,r-1],[25,r-4],[25,0]],porcelain);
-    cast([[8,r+.07],[9.1,r+.07]],graphite);
-    // Recess and cable duct along the upper surface.
-    drum(add(centre,[0,0,24.9]),Z,[[0,4],[.5,3],[.5,0]],alloy,12,len*.49,dir);
-    drum(add(centre,[0,0,25.45]),Z,[[0,2.6],[.12,2.6],[.12,0]],carbon,12,len*.49,dir);
-    const normal=cross(Z,dir);
-    for(const side of [-1,1]) for(const k of [-1,1]) {
-      screw(add(add(centre,mul(dir,k*len*.6)),add(mul(normal,side*r*.56),[0,0,25])),Z,1.22);
-    }
-  }
-  function robot(side,angle,sign,feed) {
-    const cs=cos(angle), sn=sign*sin(angle);
-    const tangent=[side*cs,0,-sn], normal=[side*sn,0,cs];
-    const jaw=[side*L*sinc(angle),-56+feed,0];
-    const at=(x,z,y=0)=>add(jaw,add(mul(tangent,x),add(mul(normal,z),[0,y,0])));
-    const stock=(x,z,a,d,c,m)=>box(at(x,z),tangent,Y,normal,a,d,c,m);
-    const pivot=at(23,29);
-    const base=[side*256,-84,0], wrist=[pivot[0],pivot[1],0];
-    const r=sub(wrist,base), distance=hypot(...r);
-    const reach=(106**2-113**2+distance**2)/(2*distance);
-    const perp=mul(cross(Z,norm(r)),-side);
-    const elbow=add(add(base,mul(norm(r),reach)),mul(perp,sqrt(max(0,106**2-reach**2))));
-    const pos=(p,z)=>add(p,[0,0,z]);
-    const cylinder=(p,z,r,h,m)=>cap(pos(p,z),Z,r,h,m);
-    cylinder(base,-70,35,7,carbon);
-    cylinder(base,-63,33,6,alloy);
-    screws(pos(base,-57),29,Z,8,2);
-    cylinder(base,-57,25,16,rubber);
-    drum(base,Z,[[-42,26],[-37,27],[7,23],[15,22],[18,19]],snow);
-    cylinder(base,-31,26.65,3,accent);
-    cylinder(base,14,21,8,carbon);
-    cylinder(base,21,20,4,steel);
-    link(base,elbow,25,22);
-    cylinder(base,50,17,3,graphite);
-    cylinder(base,53,14.8,2,steel);
-    cylinder(base,55,9,1,carbon);
-    screws(pos(base,55),12,Z,6,1.15);
-    cylinder(elbow,50,20,11,rubber);
-    cylinder(elbow,52,20.4,3,accent);
-    cylinder(elbow,59,19,4,steel);
-    link(elbow,wrist,63,18);
-    cylinder(elbow,88,15.7,4,graphite);
-    cylinder(elbow,92,13,3,porcelain);
-    screws(pos(elbow,95),10,Z,6,1);
-    cylinder(wrist,88,15,4,rubber);
-    cylinder(wrist,92,11,6,alloy);
-    cylinder(wrist,98,8,1,carbon);
-    cylinder(wrist,99,6,1,accent);
-    screws(pos(wrist,92),13,Z,6,1);
-    cylinder(wrist,53,15,10,carbon);
-    cylinder(wrist,55,15.4,2,indicator);
-    cylinder(wrist,pivot[2],8.5,54-pivot[2],steel);
-    cylinder(wrist,pivot[2]+6,11,4,graphite);
-    const front=[0,-1,0];
-    cap(add(pivot,[0,11,0]),front,11,22,carbon);
-    cap(add(pivot,[0,-11,0]),front,8.7,1.6,alloy);
-    cap(add(pivot,[0,-12.6,0]),front,5,1,accent);
-    cable(pos(elbow,92),pos(elbow,133),pos(wrist,135),pos(wrist,98),2.4,rubber);
-    const half=mul(add(elbow,wrist),.5);
-    cable(pos(elbow,93),pos(elbow,119),pos(half,141),pos(wrist,97),1.5,graphite);
-    stock(23,15,6,9,14,graphite);
-    stock(20,0,9,13,14,steel);
-    stock(24,0,3.1,13.25,14.05,carbon);
-    for (let i of [-1,1]) {
-      stock(5,6*i,14,12,3.8,graphite);
-      stock(-4,2.1*i,6,11,1.4,rubber);
-      stock(6,10*i,10,10,.75,steel);
-      for (let j of [-1,1]) screw(at(5,10.8*i,j*6.5),mul(normal,i),1.35);
-    }
-  }
+@@PANDA-MODEL@@
   const front=[0,-1,0];
   // Machined through-slot, offset vertically from the specified arch.
+  function supports(amount) {
+    const floor=motion.base[2]/mm-5.5;
+    shadow(0,103,floor,208,48,.19*amount);
+    for (const side of [-1,1]) {
+      const x=side*123;
+      shadow(x,102,floor,56,14,.54*amount);
+      box([x,102,floor+2.5],X,Y,Z,20,21,2.5,carbon);
+      box([x,102,floor+5.5],X,Y,Z,20,21,.5,alloy);
+      box([x,102,(floor+6-64)/2],X,Y,Z,11,7,(-64-floor-6)/2,graphite);
+      for(const dx of [-15,15]) screw([x+dx,87,floor+6],Z,2.3);
+    }
+  }
   function die() {
     const gap=halfGap, width=span+3, lo=-64, hi=74, y0=entry, y1=entry+dieDepth;
     function panel(x0,z0,x1,z1,n,m,offset=0) {
@@ -297,7 +212,7 @@
     const light=(x,h)=>exp(-((x/h)**2));
     const d=a*(1+.16*v);
     const spec=.67*light(d-.63,.12)+.93*light(d-1.27,.21)
-      +.3*light(d,.18)+.27*light(d-.34,.032)+.33*light(d-1.62,.045);
+      +.3*light(d,.18)+.44*light(d-.2,.046)+.58*light(d-.382,.035)+.33*light(d-1.62,.045);
     const broad=.46 + .22*cos(5.6*d+.7)+.1*cos(10*v+.4)
       +.2*light(v-.21,.11) + .43*light(v+.39,.1)+.1*cos(12*d)
       +light(d,.35)*(.38*light(v-.21,.05)-.45*light(v+.06,.19)-.26*light(v+.46,.12));
@@ -422,7 +337,7 @@
     context.drawImage(surface,0,0);
   }
   function dimension() {
-    const d=wristDistance(sign), tick=scale*d/2, y=H/2+224*unit;
+    const d=2*flangeX, tick=scale*flangeX/mm, y=H/2+224*unit;
     context.lineWidth=max(1,1.4*unit);context.strokeStyle='#37343c';
     context.fillStyle='#17151c';context.textAlign='center';context.textBaseline='middle';
     const fs=unit*clamp(14*1120/canvas.clientWidth,15,33);
@@ -463,7 +378,7 @@
     const travel=print?0:ease(t,.53,.655), distance=106*travel;
     const feed=clear(sign)?distance:min(firstContact,distance);
     const small=canvas.clientWidth<640;
-    const zoom=print?(small?6.6:4.85):mix(small?3.45:2.67,1.77,reveal);
+    const zoom=print?(small?6.6:4.85):mix(small?3.45:2.84,1.77,reveal);
     const pitch=mix(PI/2,.34,tilt);
     const centre=mix(small?310:296,307,tilt);
     context.fillStyle='white';context.fillRect(0,0,W,H);
@@ -476,18 +391,16 @@
     }
     camera(pitch,zoom,centre);
     if(tilt>0) {
-      shadow(0,103,-70,197,39,.24*tilt);
+      supports(tilt);
       die();
     }
-    clip=Math.round((1-reveal)*(W/2-(print?71:76)*zoom*unit));
+    clip=Math.round((1-reveal)*(W/2-(print?71:34)*zoom*unit));
     if(print) {
       marked(angle,sign);
     } else {
       if(reveal>0) {
         for (const side of [-1,1]) {
-          shadow(256*side,-84,-70,57,39,.48*reveal);
-          shadow(203*side,-11,-70,108,70,.21*reveal);
-          robot(side,angle,sign,feed);
+          flangeX=abs(robot(side,angle,sign,feed,reveal));
         }
         shadow(0,-18+feed,-70,170,51,.17*reveal);
       }

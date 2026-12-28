@@ -24,13 +24,13 @@ The five interactive figures below each have a matching HTML fragment, styleshee
 
 - [Bunny](bunny.html) uses the [Stanford Bunny](https://graphics.stanford.edu/data/3Dscanrep/) from the Stanford Computer Graphics Laboratory, the [lacquer shader](lacquer.frag) and [mesh and motion data](assets/bunny-data.bin).
 - [Camera experiments](turns.html) embed the [camera and object renderers](camera/). The comparison uses the rendered pixels of the current hypotheses and observation.
-- [Climbing rope](rope.html) generates its woven sheath in a web worker when available. The opening views in `assets/rope-knot.webp` and `assets/rope-detail.webp` are the initial canvas renders at 0° with the tracer on, scaled to 1128 and 520 pixels wide respectively.
-- [Copper sheet](copper.html) uses a depth buffer for the arms, die and sheet. The build reads the [HCLTech wordmark](assets/hcltech-logo.svg) from the [official vector artwork](https://www.hcltech.com/themes/custom/hcltech/images/hcltech-logo.svg). The name and mark belong to HCL Technologies Limited.
+- [Climbing rope](rope.html) uses three 2632 × 1400 path-traced views of the same 24-strand sheath. [Blender source and rendering instructions](braid/) describe the weave, twisted yarns and filament geometry. The magnifier reads the current image at full resolution.
+- [Copper sheet](copper.html) draws the two articulated Franka Panda arms, die and sheet into a shared depth buffer. [Mesh and trajectory sources](panda/) give the joint limits, mount positions, tab dimensions and wrist transforms. The build reads the [HCLTech wordmark](assets/hcltech-logo.svg) from the [official vector artwork](https://www.hcltech.com/themes/custom/hcltech/images/hcltech-logo.svg). The name and mark belong to HCL Technologies Limited.
 - [Koi](koi.html) uses [mesh and motion data](assets/koi-data.bin) and the [studio and scale textures](assets/koi-studio.bin). The graphs use the original membrane law at zero Poisson’s ratio.
 
 The bunny and koi use WebGL 2 when available and include a software renderer. Their scripts decode the compressed records with the browser’s DecompressionStream API.
 
-The embedded [Geist font](assets/geist-LICENSE.txt) retains its SIL Open Font License.
+The Panda meshes are adapted from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435/franka_emika_panda), derived from Franka’s ROS description. The [Apache 2.0 licence](assets/panda-LICENSE.txt) accompanies the simplified meshes. The embedded [Geist font](assets/geist-LICENSE.txt) retains its SIL Open Font License.
 
 ## Reproduction
 

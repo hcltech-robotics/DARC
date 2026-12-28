@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import runpy
+import zlib
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -181,8 +182,9 @@ css = get(dev / "style.css").replace(
 )
 for name in figures:
     css += get(dev / (name + ".css"))
-for name in ("rope-knot", "rope-detail"):
-    css = embed(css, name, uri("image/webp", (base / (name + ".webp")).read_bytes()))
+for name in ("rope-knot", "rope-half", "rope-blue"):
+    page = embed(page, name, uri("image/webp", (base / (name + ".webp")).read_bytes()))
+css += "/* Franka Panda, adapted from MuJoCo Menagerie, link meshes reduced and repacked.\n" + get(base / "panda-LICENSE.txt").replace("*/", "* /") + " */\n"
 css += "/* " + get(base / "geist-LICENSE.txt").replace("*/", "* /") + " */\n"
 page = page.replace('<link rel="stylesheet" href="style.css">', "<style>" + css + "</style>")
 page = page.replace(
@@ -229,6 +231,11 @@ assert logo.getroot().get("viewBox") == "0 0 153 28"
 paths = " ".join(p.attrib["d"] for p in logo.iter("{http://www.w3.org/2000/svg}path"))
 assert re.fullmatch(r"[A-Za-z0-9., +\-]+", paths)
 page = embed(page, "wordmark", paths)
+page = embed(page, "panda-model", get(dev / "panda" / "model.js"))
+page = embed(page, "panda-path", get(dev / "panda" / "path.json").strip())
+# Inline the compact local-frame data without requiring a JS decompressor.
+model = zlib.decompress((base / "panda.bin").read_bytes())
+page = embed(page, "panda-data", b64encode(model).decode("ascii"))
 page = embed(page, "lacquer", get(dev / "lacquer.frag"))
 for name in ("bunny-data", "koi-studio", "koi-data"):
     packed = (base / (name + ".bin")).read_bytes()
