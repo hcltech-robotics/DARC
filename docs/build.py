@@ -106,47 +106,6 @@ def ref(match):
     )
 
 
-def fig(w, rx, hx, hy, label, alt):
-    c = w // 2
-    s = f'<div class="pose"><svg viewBox="0 0 {w} 240" role="img" aria-label="{alt}">'
-    s += f'<ellipse cx="{c}" cy="120" rx="{rx}" ry="100" fill="#f3effb" stroke="#5f1ebe" stroke-width="2.4"/>'
-    s += f'<circle class="point" cx="{c + hx}" cy="{120 - hy}" r="12" fill="#17151c" stroke="#fff" stroke-width="4"/></svg>{label}</div>'
-    return s
-
-
-def strip():
-    return (
-        '<div class="sequence">'
-        + fig(
-            260,
-            100,
-            64,
-            0,
-            "Initial patch",
-            "A circular footprint. The optional mark lies to the right of the centre.",
-        )
-        + '<div class="sep"><svg class="arrow" viewBox="0 0 64 20" aria-hidden="true"><path d="M2 10h59m-9-8 9 8-9 8"/></svg></div>'
-        + fig(
-            460,
-            200,
-            128,
-            0,
-            "Stretch alone",
-            "After stretching, the horizontal distance from the centre doubles.",
-        )
-        + '<div class="sep"><span>or</span></div>'
-        + fig(
-            460,
-            200,
-            0,
-            64,
-            "Turn, then stretch",
-            "The same horizontal ellipse. A preceding quarter-turn places the mark above the centre.",
-        )
-        + "</div>"
-    )
-
-
 def uri(kind, s):
     return "data:" + kind + ";base64," + b64encode(s).decode("ascii")
 
@@ -194,12 +153,15 @@ def make_math(src):
 
 page = get(dev / "page.html")
 page = re.sub(r"\[\[([^|]+)\|([^\]]+)\]\]", ref, page)
-page = page.replace("@@STRIP@@", strip()).replace("@@COMPARE@@", get(dev / "comparison.html"))
-page = make_math(page)
+page = page.replace("@@COMPARE@@", get(dev / "comparison.html"))
+cast = b64encode((base / "gel-3d.bin").read_bytes()).decode("ascii")
+gel = get(dev / "gel.html").replace("@@CAST@@", cast)
+page = make_math(page).replace("@@GEL@@", gel)
 page = re.sub(r'  <link rel="preload"[^>]*>\s*', "\n", page)
 css = get(dev / "style.css").replace(
     "assets/geist-latin.woff2", uri("font/woff2", (base / "geist-latin.woff2").read_bytes())
 )
+css += "\n" + get(dev / "gel.css")
 css += "/* " + get(base / "geist-LICENSE.txt").replace("*/", "* /") + " */\n"
 page = page.replace('<link rel="stylesheet" href="style.css">', "<style>" + css + "</style>")
 page = page.replace(
@@ -221,6 +183,8 @@ for a in body.select("a[href]"):
     elif p == "CITATION.cff":
         a["href"] = uri("text/plain", (root / "CITATION.cff").read_bytes())
         a["download"] = "CITATION.cff"
+    elif p == "https://hcltech-robotics.github.io/DARC/#turn-lab":
+        a["href"] = "#turn-lab"
     elif p.startswith("https:"):
         a["target"] = "_blank"
         a["rel"] = "noreferrer noopener"
@@ -236,7 +200,7 @@ page = page.replace("@@README@@", str(body)).replace(
 page = page.replace(
     "@@DB@@",
     json.dumps(list(db.values()), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
-).replace("@@APP@@", get(dev / "app.js"))
+).replace("@@APP@@", "\n".join(get(dev / name) for name in ("app.js", "gel.js", "turn.js")))
 assert "@@" not in page
 assert not re.search(r"(?i)(<video|\.mp4|/film/|<iframe)", page)
 dest = dev / "index.html"

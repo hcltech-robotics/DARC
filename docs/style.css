@@ -67,7 +67,7 @@ nav a {
   transition: background .15s;
 }
 nav a:hover { background: var(--accent); text-decoration: none; }
-nav svg, .arrow {
+nav svg {
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linejoin: round;
@@ -76,17 +76,6 @@ nav svg, .arrow {
 }
 nav svg { width: 1.17em; height: 1.17em; }
 nav svg[fill] { fill: currentColor; stroke: none; }
-
-.teaser { width: min(95%, 64rem); margin: clamp(1.8rem, 3.5vw, 3rem) auto 3.1rem; text-align: center; }
-.sequence {
-  display: grid;
-  grid-template-columns: 260fr 80fr 460fr 80fr 460fr;
-  align-items: start;
-  container-type: inline-size;
-}
-.pose { font-weight: 550; font-size: clamp(.75rem, 1.6vw, 1rem); }
-.teaser figcaption { max-width: 46rem; margin: 1.7rem auto 0; color: var(--muted); text-wrap: pretty; line-height: 1.55; }
-.teaser strong { color: var(--ink); font-weight: 600; }
 
 section { padding: 3.5rem 1.4rem; }
 .tinted { background: var(--tint); }
@@ -156,8 +145,6 @@ footer { padding: 2rem 1rem; border-top: 1px solid var(--line); justify-content:
   nav { gap: .45rem; margin: 1.15rem auto 0; max-width: 24rem; }
   nav a { padding: .58rem .94rem; font-size: .91rem; }
 
-  .teaser { margin-bottom: 2rem; }
-  .teaser figcaption { margin: 1.3rem 1rem 0; font-size: .94rem; }
   h2 { font-size: 1.7rem; margin-bottom: 1rem; }
   section { padding: 2.2rem 1.25rem; }
 
@@ -176,17 +163,9 @@ footer { padding: 2rem 1rem; border-top: 1px solid var(--line); justify-content:
   nav a { padding-inline: .75rem; font-size: .85rem; }
 }
 
-.teaser .pose svg{display:block;width:100%;height:auto;margin-bottom:.55rem;overflow:visible}
-.teaser .sep {align-self:start;display:flex;height:calc(240 / 1340 * 100cqw);align-items:center;justify-content:center;color:var(--accent);font-weight:470}
-.teaser .sep svg{width:77%}
-.teaser .sep span{font-family:Georgia,serif;font-style:italic;font-size:clamp(.86rem,1.55vw,1.2rem)}
-label.mark:not([hidden]){display:inline-flex;align-items:center;gap:.55rem;font-size:.96rem;color:var(--ink);line-height:1.25;margin-top:1rem;cursor:pointer}
-label.mark input{accent-color:var(--accent);width:1.05rem;height:1.05rem;cursor:pointer;margin:0}
-#patch.plain .point{display:none}
-#patch .sequence{max-width:60rem;margin:0 auto}
 .prose h3{margin:2rem 0 .9rem;font-size:1.32rem}
 .prose h3 + p{margin-top:0}
-.prose p,.teaser figcaption,.experiment figcaption{text-wrap:pretty}
+.prose p,.experiment figcaption{text-wrap:pretty}
 .prose ul{margin-top:.7rem;padding-left:1.25rem}
 .prose li{margin:.2rem 0}
 .prose a[data-proof]{font-weight:470;text-decoration:underline;text-decoration-color:rgb(95 30 190 / 25%);text-underline-offset:.18em}
@@ -246,11 +225,6 @@ dialog .dh{position:sticky;z-index:2;top:0;border-bottom:1px solid var(--line);b
 #readme .paper td:first-child{width:27%}
 #readme .paper li{margin-bottom:.5rem}
 @media (max-width:42rem){
- .teaser .pose{font-size:clamp(.7rem,3.2vw,.88rem);line-height:1.4;text-wrap:balance}
- #patch .sequence{width:99%}
- .teaser .sep svg{width:77%;stroke-width:3}
- .teaser .sep span{font-size:.76rem}
- .teaser .pose svg{margin:0 0 .5rem}
  .prose .example, .energy-table figcaption, details p, details li{font-size:.96rem}
  .energy-table table{font-size:.82rem;table-layout:fixed}
  .energy-table table tr>:first-child{width:31%}
@@ -402,10 +376,10 @@ details[open]+details{margin-top:1.58em}
 #turn-lab .fc-options [data-case="many"] b{font-size:2rem}
 #turn-lab .fc-options [aria-pressed=true]{color:var(--accent);background:#f6f2fc}
 #turn-lab .fc-options [aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:currentColor}
-#turn-lab .fc-fields{display:grid;grid-template-columns:2.28fr 1fr 1fr;gap:1.7%;align-items:start}
+#turn-lab .fc-fields{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:start}
 #turn-lab .fc-fields>div{display:grid;min-width:0;grid-template-rows:1.55em auto 1fr}
 #turn-lab .fc-lbl{font-size:.97rem;line-height:1.35;font-weight:550;letter-spacing:-.018em}
-#turn-lab .fc-material .fc-lbl{display:grid;grid-template-columns:32% 60%;gap:8%}
+
 #turn-lab canvas{display:block;width:100%;height:auto;margin:0 auto;max-width:100%}
 #turn-lab .fc-key{font-size:.862rem;line-height:1.36;color:var(--muted);text-wrap:balance;margin-top:.22rem}
 #turn-lab .fc-legend{display:flex;align-items:flex-start;justify-content:center;gap:.9rem;flex-wrap:wrap}
@@ -446,7 +420,6 @@ details[open]+details{margin-top:1.58em}
  #turn-lab .fc-options button{flex-direction:column;gap:.28rem;justify-content:flex-start;font-size:.835rem;padding:.52rem .14rem .6rem}
  #turn-lab .fc-options b{height:27px;display:flex;align-items:center;justify-content:center}
  #turn-lab .fc-fields{grid-template-columns:1fr 1fr;gap:1.25rem 2%;max-width:30rem;margin:auto}
- #turn-lab .fc-fields>.fc-material{grid-column:1/-1}
  #turn-lab .fc-lbl{font-size:.92rem}
  #turn-lab .fc-key{font-size:.83rem}
  #turn-lab .fc-controls{max-width:32rem;grid-template-columns:5.3rem 1fr;margin-top:.95rem;gap:.5rem 1rem}
@@ -489,7 +462,7 @@ details[open]+details{margin-top:1.58em}
 }
 
 #turn-lab #turn-prompt{margin-bottom:.32rem}
-#turn-lab .fc-hint{color:var(--muted);font-size:.95rem;margin:0 auto 1.15rem;text-wrap:balance}
+#turn-lab .fc-hint{color:var(--muted);font-size:.95rem;margin:0 auto 1.15rem;text-wrap:balance;max-width:45rem}
 #turn-lab .fc-energies{max-width:44rem;margin:1.05rem auto 0}
 #turn-lab [hidden]{display:none!important}
 #turn-lab table{width:100%;font-size:.92rem;font-weight:400;border-collapse:collapse;text-align:right;line-height:1.35;margin:0 auto;table-layout:fixed}
