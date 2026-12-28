@@ -1498,11 +1498,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <p>Sometimes the answer does depend on the turn. Then it matters where we put the camera. In Part IV you can try two positions. Each leaves two possible turns, but only one tells you whether the sheet is below the energy limit.</p>
         </div>
         <div id="account" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
-          <p>A robot stretches a compressed sheet to twice its current width, leaving its height unchanged. Its job is to reduce the stored elastic energy by at least half. To check whether it succeeded, must we track where each point on the sheet went?</p>
-          <p>In this example the optical readings tell us how much the sheet stretched, but leave open how far it turned before the pull. Suppose the sheet was initially compressed to half its relaxed width and half its relaxed height. For <a href="#poisson">zero Poisson’s ratio</a>, every possible turn in the model leaves exactly half the starting energy. We can certify that the robot met the target without recovering the turn.</p>
-          <p>Now suppose only the width was halved. A straight pull undoes the compression. Turn the sheet through a right angle first and the pull stretches a previously relaxed direction. For the same material the energy rises to seventeen times its initial value. The optical readings are the same. To decide whether the robot succeeded, we now need evidence that distinguishes these outcomes. As the <a href="#koi">two koi in Part III</a> illustrate, even continuous readings can leave this question open.</p>
-          <p>This is an instance of <a href="#fidelity">task-dependent fidelity</a>. Tracking a particular material point and checking an energy limit can require different evidence. Even perfect tracking would leave us with the question of how far the sheet was from its relaxed state at the outset.</p>
-          <p>We can use this distinction to choose the next measurement. For one family of sheets, a single side view always settles the energy test. Any single view leaves at least one pair of possible motions indistinguishable.</p>
+          <p>The purpose of physical perception is often to establish whether a particular action or conclusion is justified. Reconstructing the complete physical state is one possible means of achieving that purpose.</p>
+          <p>But it’s not the only one.</p>
+          <p><strong>DARC establishes conditions under which the information required to make a justified mechanical decision is strictly less than the information required to reconstruct the deformation itself.</strong></p>
+          <p>We prove when changes in the observed geometry of a body and its specular reflection can be explained by a common mechanical deformation — and when they cannot. Within the calibrated model studied here, we characterise the complete set of admissible deformations, establish which mechanical conclusions can be drawn from the available evidence and determine when further observations are necessary, sufficient or incapable of resolving the remaining ambiguity.</p>
+          <p>These results have five practical implications for physical intelligence.</p>
+
+          <h3>1. Optical evidence may be insufficient to support mechanical conclusions due to the information limit of single-image physics</h3>
+          <p>Our research proves that observations from a single camera position cannot guarantee correct mechanical inference.</p>
+          <p>We construct <a href="#koi">two deformations of the same material</a>, starting from the same state, which produce identical optical observations throughout their histories. In one, elastic energy initially increases. In the other, it decreases.</p>
+          <p>Even perfect, continuous observation cannot distinguish them. A learned model may have good reasons to favour one explanation over another, but those reasons must come from somewhere beyond the optical evidence available to it.</p>
+
+          <h3>2. Optical evidence cannot supply a missing material model</h3>
+          <p>Even a perfect reconstruction of the deformation may be insufficient to establish its mechanical consequences.</p>
+          <p>Consider a sheet compressed to half its relaxed dimensions. Doubling its width halves its stored elastic energy at a <a href="#poisson">Poisson’s ratio</a> of zero. At a ratio of ¼, it leaves two fifths. Below −½, the same movement increases the stored energy. The mechanical consequences depend on the properties of the material and its reference state.</p>
+
+          <h3>3. Mechanical inference is possible without reconstruction</h3>
+          <p>On the other hand, reconstruction may be altogether unnecessary.</p>
+          <p>For the material laws studied here, we can calculate the <a href="#energy">exact range of energies</a> compatible with the optical observations. If a robot manipulating a deformable object is required to reduce its stored elastic energy below a specified limit, and the upper bound of that range falls below the limit, the robot has met its objective, irrespective of which of the admissible deformations occurred.</p>
+          <p>This conclusion can be established directly in observation space, even when infinitely many deformations remain possible.</p>
+
+          <h3>4. The mechanical question can guide observational design</h3>
+          <p>Where the available evidence is insufficient, we can use the structure of the remaining ambiguity to <a href="#next-view">select the next observation</a>.</p>
+          <p>In one of our examples, a side detector oriented at 60° leaves two possible deformations which give contradictory answers to an energy test. At 135°, two deformations remain possible, but both have exactly the same energy.</p>
+          <p>One appropriately chosen additional observation suffices to determine the energy throughout this family of deformations. Recovering the deformation itself requires two in the worst case.</p>
+          <p>This has direct implications for sensor placement, robotic inspection and active perception.</p>
+
+          <h3>5. A physical optimiser can be taught when to say ‘I don’t know’</h3>
+          <p>An optimiser inferring mechanical state from optical evidence should be capable of distinguishing four circumstances.</p>
+          <ul>
+            <li>The observations are inconsistent with the assumed model.</li>
+            <li>The available evidence establishes the mechanical conclusion.</li>
+            <li>Further observations could resolve the question.</li>
+            <li>No available optical observation could resolve the question.</li>
+          </ul>
+          <p>We provide mathematical criteria for making these distinctions under the assumptions of the model. They can be used to assess the behaviour of a candidate optimiser independently of its architecture or training procedure.</p>
         </div>
         <div id="abstract" role="tabpanel" aria-labelledby="tab-math" tabindex="0" hidden>
           <p>When is the transformation of a body’s specular light field equivariant with respect to its mechanical deformation?</p>
