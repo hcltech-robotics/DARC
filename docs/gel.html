@@ -1,0 +1,42 @@
+<div class="gel-board">
+  <div class="gel-scene">
+    <div class="gel-reference">
+      <div class="gel-heading">Unstretched <span>· reference</span></div>
+      <div id="gel-probe">
+        <canvas id="gel-ghost" tabindex="0" role="img" aria-label="Blue reference bear. Select a splat before stretching. Point or use the arrow keys to read tension. Enter selects the point."></canvas>
+        <span id="gel-spot" hidden></span>
+        <output id="gel-reading" hidden></output>
+      </div>
+      <label class="gel-layer"><input id="gel-forces" type="checkbox" aria-controls="gel-ghost gel-scale"> Tension map</label>
+    </div>
+    <div class="gel-pulled">
+      <div class="gel-heading"><b id="gel-label">Stretched</b> <span>· clay bear</span></div>
+      <div id="gel-stage">
+        <canvas id="gel-body" tabindex="0" role="img" aria-label="Translucent clay bear. Select a splat with a tap or stretch the bear with a drag. Drag the background or use the arrow keys to turn the bear. Home returns to the front."></canvas>
+        <div id="gel-pins"></div>
+      </div>
+      <label class="gel-layer"><input id="gel-lights" type="checkbox" aria-controls="gel-body"> Coloured lights</label>
+    </div>
+  </div>
+  <div class="gel-legend">
+    <div id="gel-scale" class="gel-scale" hidden>
+      <div class="gel-ramp" aria-hidden="true"></div>
+      <div class="gel-units"><span>0</span><span id="gel-mid">15</span><span id="gel-top">≥30 mN</span></div>
+    </div>
+    <div class="gel-metrics">
+      <div>Peak tension <output id="gel-peak" aria-live="off">0.0 mN</output></div>
+      <div>Vertex travel <output id="gel-max" aria-live="off">0.0 / 10 mm</output></div>
+    </div>
+    <div class="gel-actions">
+      <button type="button" id="gel-front">Front view</button>
+      <button type="button" id="gel-reset">Reset</button>
+      <button type="button" id="gel-spread">Pull paws</button>
+    </div>
+  </div>
+  <p id="gel-guide">Tap either bear to place splat <strong>A</strong>. Drag the clay bear to stretch it. <br>Drag the background to turn both bears under fixed lights.</p>
+  <div class="gel-status">
+    <span id="gel-occluded" hidden><span id="gel-which"></span> <button type="button" id="gel-find">Show A</button></span>
+    <span id="gel-hint" role="status">Drag a ring to move a grip. Double-tap to release it.</span>
+  </div>
+  <script type="application/octet-stream" id="gel-data">@@CAST@@</script>
+</div>
