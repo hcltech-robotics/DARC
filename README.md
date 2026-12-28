@@ -4,11 +4,13 @@
 
 [Chris von Csefalvay](https://chrisvoncsefalvay.com/) · HCLTech · [Project page](https://hcltech-robotics.github.io/DARC/) · [MIT licence](LICENSE) · [Citation](CITATION.cff)
 
+**TL;DR** We prove that a single observation of a change in specular reflection need not identify the underlying mechanics. Even the complete optical history in our model can leave open whether elastic energy is rising or falling. Given the material law and reference state, we establish when further views can settle a mechanical question and how many are needed. We then show that some mechanical questions can be answered directly in observation space, with **strictly less information** than is required to reconstruct the body’s deformation.
+
 When is the transformation of a body’s specular light field equivariant with respect to its mechanical deformation? Our ordinary experience dictates that physical change results in optical change. Yet this does not always have to be the case.
 
 DARC is a broad research programme that originally arose as part of our work to close what is known as the sim-to-real gap. Humans and models alike rely on specularity and its well known connection to deformation to make inferences about the forces acting in and on the body.
 
-A simulator can predict how a patch’s calibrated reflection changes from its deformation and the change in its microscopic relief. In reverse, several deformations may account for the same readings. **We can sometimes check a mechanical requirement without reconstructing which deformation occurred.**
+A simulator can predict how a patch’s calibrated reflection changes from its deformation and the change in its microscopic relief. In reverse, several deformations may account for the same readings.
 
 Take a sheet compressed to half its relaxed dimensions in both directions. After an unknown turn, double its width. The sheet retains half its initial stretching energy at zero Poisson ratio and two fifths at a ratio of 1/4. For ratios below −1/2 the pull adds energy. [Try the same pull with different materials](https://hcltech-robotics.github.io/DARC/#poisson) or see the [proof of the energy ratio](formal/DARCIII/PoissonExamples.lean).
 
