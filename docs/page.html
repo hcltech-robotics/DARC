@@ -71,11 +71,41 @@
           <button type="button" role="tab" id="tab-math" aria-controls="abstract" aria-selected="false" tabindex="-1">Mathematical summary</button>
         </div>
         <div id="plain" role="tabpanel" aria-labelledby="tab-plain" tabindex="0" hidden>
-          <p>You probably never noticed this, but how light bounces off objects - what we call specularity - is really important for trying to understand where and what they are. You can test this easily. Paint an arrow on a shiny cable. Keep the cable straight and slide it past a lamp. The arrow travels with the cable. The bright spot from the lamp can stay where it was. A different bit of cable is now reflecting the light into your eyes.</p>
-          <p>Suppose the bright spot was all you could see. You might think the cable hadn’t moved. Even if you saw the spot move, how would you know whether the cable had bent or someone had moved the lamp?</p>
-          <p>Now draw a small arrow on a sheet. Turn the sheet halfway round. The arrow points the other way. Suppose all we can measure is the shape of a small patch and the spread of the light it reflects. In our example both readings stay the same, so we cannot tell which way the arrow points.</p>
-          <p>Now imagine that this little region started out squeezed to half its usual width and half its usual height. Pull it to twice its present width. However you turn it first, one of the two squeezes has been undone. For the material in the <a href="#energy">table in Part III</a>, half the stored energy is left. We know that even if we cannot tell which way the arrow points.</p>
-          <p>Sometimes the answer does depend on the turn. Then it matters where we put the camera. In Part IV you can try two positions. Each leaves two possible turns, but only one tells you whether the sheet is below the energy limit.</p>
+          <p>Imagine a robot pulling a shiny sheet of material into place. The sheet has been squeezed out of shape and stores energy, much as a compressed spring does. The robot’s job is to bring that energy below a certain limit.</p>
+          <p>The robot has a camera. It can see the shape of the sheet and how light reflects off it. Does it need to work out exactly how every part of the sheet moved to know whether it has done its job?</p>
+          <p><strong>It turns out that sometimes it can know the answer without ever working that out.</strong></p>
+          <p>We developed a mathematical model of a small patch of material to establish when this is possible. In doing so, we proved five things of practical interest.</p>
+
+          <h3>1. You can watch the whole thing happen and still not know what happened</h3>
+          <p>We found <a href="#koi">two ways for the same piece of material to move</a> from exactly the same starting position. In one, it begins to store more energy. In the other, it begins to release energy.</p>
+          <p>Yet every optical measurement in our model is identical throughout the two movements.</p>
+          <p>You could have a perfect recording, take as many measurements as you like from the same position and give them to the most capable AI imaginable. It would still have to make an assumption about which movement occurred.</p>
+
+          <h3>2. It matters what things are made of</h3>
+          <p>Take a sheet of material and squeeze it to half its usual width and half its usual height. Now pull it back to its original width, keeping its height fixed.</p>
+          <p>For one material, this halves the stored energy. For another, <a href="#poisson">exactly the same movement actually increases it</a>.</p>
+          <p>Even if our robot knew precisely how the sheet had moved, it would still need to know something about the material and what shape it had before anyone squeezed it.</p>
+
+          <h3>3. You can sometimes answer the question without reconstructing the movement</h3>
+          <p>On the other hand, suppose there are a thousand different ways the sheet could have moved, all of which fit what the robot observed.</p>
+          <p>If every single one of them leaves the sheet below the permitted energy limit, does it matter which one actually happened?</p>
+          <p>We proved how to calculate the <a href="#energy">highest and lowest possible energies</a> directly from the measurements, even when there are infinitely many possible movements. The robot can therefore establish whether it has met its objective without reconstructing the movement.</p>
+
+          <h3>4. Where you put the camera depends on what you want to know</h3>
+          <p>Suppose the robot still cannot tell whether it has succeeded. Where should it move its camera next?</p>
+          <p>In <a href="#next-view">one of our examples</a>, taking another measurement at 60° leaves two possible movements. One would mean success and the other failure.</p>
+          <p>Taking that measurement at 135° also leaves two possible movements. But this time, both leave exactly the same amount of stored energy.</p>
+          <p>One carefully chosen additional view is enough to answer the energy question in every case in this example. To be certain of recovering the movement itself, we need two.</p>
+
+          <h3>5. A robot can be taught when to say ‘I don’t know’</h3>
+          <p>We can give the robot mathematical rules for distinguishing between four situations.</p>
+          <ul>
+            <li><strong>Something is wrong.</strong> The measurements are inconsistent with how the robot understands the material and the light to behave.</li>
+            <li><strong>I know enough.</strong> Every possible explanation gives the same answer to the question.</li>
+            <li><strong>I need another look.</strong> There is somewhere else the robot could put its camera that would help resolve the uncertainty.</li>
+            <li><strong>Looking again won’t help.</strong> No available camera position can settle the question.</li>
+          </ul>
+          <p>The distinction between the last two is particularly important. In one case, the robot should move its camera. In the other, it needs a different kind of evidence altogether.</p>
         </div>
         <div id="account" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
           <p>The purpose of physical perception is often to establish whether a particular action or conclusion is justified. Reconstructing the complete physical state is one possible means of achieving that purpose.</p>
