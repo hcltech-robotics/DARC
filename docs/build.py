@@ -154,14 +154,11 @@ def make_math(src):
 page = get(dev / "page.html")
 page = re.sub(r"\[\[([^|]+)\|([^\]]+)\]\]", ref, page)
 page = page.replace("@@COMPARE@@", get(dev / "comparison.html"))
-cast = b64encode((base / "gel-3d.bin").read_bytes()).decode("ascii")
-gel = get(dev / "gel.html").replace("@@CAST@@", cast)
-page = make_math(page).replace("@@GEL@@", gel)
+page = make_math(page)
 page = re.sub(r'  <link rel="preload"[^>]*>\s*', "\n", page)
 css = get(dev / "style.css").replace(
     "assets/geist-latin.woff2", uri("font/woff2", (base / "geist-latin.woff2").read_bytes())
 )
-css += "\n" + get(dev / "gel.css")
 css += "/* " + get(base / "geist-LICENSE.txt").replace("*/", "* /") + " */\n"
 page = page.replace('<link rel="stylesheet" href="style.css">', "<style>" + css + "</style>")
 page = page.replace(
@@ -183,8 +180,6 @@ for a in body.select("a[href]"):
     elif p == "CITATION.cff":
         a["href"] = uri("text/plain", (root / "CITATION.cff").read_bytes())
         a["download"] = "CITATION.cff"
-    elif p == "https://hcltech-robotics.github.io/DARC/#turn-lab":
-        a["href"] = "#turn-lab"
     elif p.startswith("https:"):
         a["target"] = "_blank"
         a["rel"] = "noreferrer noopener"
@@ -200,7 +195,7 @@ page = page.replace("@@README@@", str(body)).replace(
 page = page.replace(
     "@@DB@@",
     json.dumps(list(db.values()), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
-).replace("@@APP@@", "\n".join(get(dev / name) for name in ("app.js", "gel.js", "turn.js")))
+).replace("@@APP@@", get(dev / "app.js"))
 assert "@@" not in page
 assert not re.search(r"(?i)(<video|\.mp4|/film/|<iframe)", page)
 dest = dev / "index.html"
