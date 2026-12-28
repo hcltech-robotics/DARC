@@ -1,0 +1,55 @@
+    <figure id="lacquer" aria-label="Three views of the NeRO lacquer bunny" hidden>
+      <div class="bunny-stage" role="group" tabindex="0" aria-label="Rotate all three views of the bunny" aria-describedby="bunny-help">
+        <canvas aria-hidden="true"></canvas>
+        <div class="bunny-view" aria-hidden="true"></div>
+        <div class="bunny-view" aria-hidden="true"></div>
+        <div class="bunny-view" aria-hidden="true"></div>
+      </div>
+      <figcaption>
+        <div class="bunny-labels">
+          <div>
+            <strong>PBR<span> surface</span></strong>
+            <div class="bunny-sub">Lacquer and gold</div>
+          </div>
+          <div>
+            <strong>Specular<span> reflection</span></strong>
+            <div class="bunny-sub">Relative luminance</div>
+            <div class="bunny-key" aria-label="Relative specular luminance from zero to one or more">
+              <div class="bunny-scale"></div><span>0</span><span>0.1</span><span>1+</span>
+            </div>
+          </div>
+          <div>
+            <strong><label for="bunny-measure">Deformation<span> magnitude</span></label></strong>
+            <div class="bunny-sub">
+              <div class="bunny-choice">
+                <span class="metric-name" aria-hidden="true">Green–Lagrange strain</span>
+                <span class="metric-short" aria-hidden="true">Strain</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                <select id="bunny-measure" aria-label="Deformation metric">
+                  <option>Green–Lagrange strain, ‖E‖</option>
+                  <option>Deformation gradient, ‖F‖</option>
+                  <option>Right Cauchy–Green tensor, ‖FᵀF‖</option>
+                </select>
+              </div>
+            </div>
+            <div id="bunny-range" class="bunny-key" aria-label="Green–Lagrange strain magnitude from zero to 0.24 or more">
+              <div class="bunny-scale"></div><span>0</span><span>0.04</span><span>0.24+</span>
+            </div>
+          </div>
+        </div>
+        <div class="bunny-note">
+          <span id="bunny-help">Drag any bunny to rotate all three.<span class="bunny-sr"> Use the arrow keys to rotate all three views. Home restores the starting angle.</span></span>
+          <button type="button" id="bunny-reset">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.6 6.6 0 1 1 .6 5.5M3.9 3.4v5.1h5.2"/></svg>Reset views
+          </button>
+          <details>
+            <summary>About the views</summary>
+            <p>All three views replay the same NeRO motion of the <a href="https://graphics.stanford.edu/data/3Dscanrep/" target="_blank" rel="noopener noreferrer">Stanford Bunny</a> (Stanford Computer Graphics Laboratory). As the bunny deforms, the gold seams follow the material while the highlights move across it.</p>
+            <p>The first view uses physically based rendering (PBR) with two moving lights. The second shows the relative luminance of the specular reflection before tone mapping. The same point on the surface appears at the same position in each view.</p>
+            <p>The third view uses the deformation gradient F calculated directly from the motion. The default is the magnitude of Green–Lagrange strain E = (FᵀF − I)/2. The grip on the head moves about 25 mm from its starting position during the sequence, with almost no strain inside the grip.</p>
+            <p>All three measures use the Frobenius norm. A rigid motion gives zero strain and a value of √3 for the other two measures. The colour scales are fixed, with logarithmic spacing away from these reference values and from zero luminance. The end colours include values beyond the marked limits. Shading reveals the surface shape in the third view.</p>
+            <p>This example starts from known motion. Inferring deformation from calibrated measurements is the inverse problem studied below.</p>
+          </details>
+        </div>
+      </figcaption>
+    </figure>

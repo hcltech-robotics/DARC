@@ -161,7 +161,16 @@ def make_math(src):
     return pattern.sub(rendered, src)
 
 
+def embed(page, name, content):
+    marker = "@@" + name.upper() + "@@"
+    assert page.count(marker) == 1 and content.strip(), f"Missing or duplicate figure input: {name}"
+    return page.replace(marker, content)
+
+
 page = get(dev / "page.html").replace("@@COUNT@@", str(len(db)))
+figures = ("bunny", "koi", "turns")
+for name in figures:
+    page = embed(page, name, get(dev / (name + ".html")).rstrip())
 page = re.sub(r"\[\[([^|]+)\|([^\]]+)\]\]", ref, page)
 page = page.replace("@@COMPARE@@", get(dev / "comparison.html"))
 page = make_math(page)
@@ -169,6 +178,8 @@ page = re.sub(r'  <link rel="preload"[^>]*>\s*', "\n", page)
 css = get(dev / "style.css").replace(
     "assets/geist-latin.woff2", uri("font/woff2", (base / "geist-latin.woff2").read_bytes())
 )
+for name in figures:
+    css += get(dev / (name + ".css"))
 css += "/* " + get(base / "geist-LICENSE.txt").replace("*/", "* /") + " */\n"
 page = page.replace('<link rel="stylesheet" href="style.css">', "<style>" + css + "</style>")
 page = page.replace(
@@ -206,6 +217,12 @@ page = page.replace(
     "@@DB@@",
     json.dumps(list(db.values()), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
 ).replace("@@APP@@", get(dev / "app.js"))
+for name in figures:
+    page = embed(page, name + "-js", get(dev / (name + ".js")))
+page = embed(page, "lacquer", get(dev / "lacquer.frag"))
+for name in ("bunny-data", "koi-studio", "koi-data"):
+    packed = (base / (name + ".bin")).read_bytes()
+    page = embed(page, name, b64encode(packed).decode("ascii"))
 assert "@@" not in page
 assert not re.search(r"(?i)(<video|\.mp4|/film/|<iframe)", page)
 dest = dev / "index.html"

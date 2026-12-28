@@ -1,0 +1,169 @@
+/* The extra observation in Part II. Keep the plate on the same scale on both sides. */
+#ambiguity { scroll-margin-top: 1.2rem; }
+#turns {
+  width: min(61rem, calc(100vw - 4rem));
+  margin: 1.6rem 0 1.35rem 50%;
+  transform: translateX(-50%);
+  padding: 0 clamp(1.1rem, 2.3vw, 1.9rem);
+  background: #fff;
+  border-block: 1px solid var(--line);
+  font-size: .95rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  --turn-bg: #f6f4fc;
+  --turn-off: #944015;
+}
+#turns [hidden] { display: none; }
+#turns button { min-height: 2.75rem; }
+#turns :is(button, .turn-arrow, input[type=checkbox]) { touch-action: manipulation; }
+#turns button:focus-visible, #turns input:focus-visible { outline-offset: 1px; }
+.turn-controls, .turn-choices, .turn-arrow, .turn-key, .turn-hits, .turn-headers {
+  display: flex;
+  align-items: center;
+}
+.turn-controls {
+  column-gap: 2.4em;
+  border-bottom: 1px solid var(--line);
+  min-height: 3.85em;
+}
+.turn-choices { gap: 1.1em; align-self: stretch; }
+.turn-choices span { color: var(--muted); }
+.turn-choices button { position: relative; height: 100%; min-width: 3.1em; color: #514c5e; }
+.turn-choices button[aria-pressed="true"] { color: var(--accent); font-weight: 625; }
+.turn-choices button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+}
+.turn-arrow { cursor: pointer; min-height: 2.75rem; gap: .5em; }
+.turn-arrow input { width: 1.1em; height: 1.1em; accent-color: var(--accent); margin: 0; cursor: inherit; }
+.turn-play { margin-left: auto; }
+.turn-work {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+  column-gap: clamp(1.4rem,3.2vw,2.65rem);
+  align-items: center;
+  padding: 1.35rem 0 .8rem;
+}
+.turn-headers { font-weight: 575; font-size: 1.05em; letter-spacing: -.018em; justify-content: center; }
+.turn-patches .turn-headers { display: grid; grid-template-columns: 32% 63%; gap: 5%; text-align: center; }
+#turns svg { display: block; width: 100%; overflow: visible; margin: .6rem auto .2rem; }
+#turns svg path, #turns svg circle { vector-effect: non-scaling-stroke; }
+#turns .turn-move { stroke: #888392; stroke-width: 1.5; }
+#turns .turn-fibre { stroke: #c9c3d9; stroke-width: .86; fill: none; }
+#turns .turn-thread { stroke: #a9a2be; stroke-width: 1.1; fill: none; }
+#turns .turn-sheet { fill: var(--turn-bg); }
+#turns .turn-stroke { fill: none; stroke-width: 1.55; stroke: #4f495f; }
+#turns .turn-ink { stroke-width: 1.7; stroke: #343046; fill: white; }
+#turns .turn-ink:first-child { fill: #343046; stroke: #fff; }
+#turns .turn-shape { fill: #5f1ebe17; stroke: var(--accent); stroke-width: 2.75; }
+#turns .turn-given { stroke: #282433; fill: none; stroke-width: 1.85; stroke-dasharray: 5 4; }
+#turns .turn-vector { stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-width: 3.2; stroke: var(--accent); }
+#turns .turn-vector.turn-given { stroke-width: 2.2; stroke: #292533; stroke-dasharray: 5 5; }
+#turns .turn-tick { fill: var(--accent); }
+#turns .turn-tick.turn-given { stroke: #282433; stroke-width: 1.8; fill: none; stroke-dasharray: none; }
+#turns .turn-halo { stroke: white; stroke-width: 5; fill: none; opacity: .65; }
+.turn-key, .turn-hits { justify-content: center; font-size: .93em; min-height: 2.75rem; }
+.turn-key { gap: 1.45em; }
+.turn-prediction { color: var(--accent); }
+.turn-key :is(.turn-prediction,.turn-measurement)::before {
+  display: inline-block;
+  content: "";
+  border-top: 2px solid;
+  width: 1.6em;
+  vertical-align: middle;
+  margin: 0 .45em .17em 0;
+}
+.turn-key .turn-measurement::before { border-top-style: dashed; }
+#turn-verdict { font-weight: 560; padding-left: 1.25em; min-width: 7em; border-left: 1px solid var(--line); }
+#turn-verdict[data-match="false"] { color: var(--turn-off); }
+#turn-ring { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+#turn-ring:active { cursor: grabbing; }
+.turn-bearing { font: 460 13px Geist, Arial, sans-serif; fill: var(--muted); text-anchor: middle; }
+#turn-ring text:first-child { text-anchor: start; }
+#turn-ring text:nth-child(3) { text-anchor: end; }
+#turn-ring .turn-track, #turn-all { fill: none; stroke: #dbd7e5; stroke-width: 2.2; }
+#turn-ticks { fill: none; stroke: #b2aabe; stroke-width: 1.1; }
+#turn-all { stroke: var(--accent); stroke-width: 3; }
+#turn-diameter { stroke: #a897cb; stroke-width: 1.5; stroke-dasharray: 4 4; }
+#turn-single, #turn-opposite { fill: var(--accent); stroke: #fff; stroke-width: 1; }
+#turn-needle { stroke: #282433; stroke-width: 1.8; fill: #282433; }
+#turn-grip { fill: transparent; stroke-width: 2; }
+#turns .turn-hits { gap: .48em; }
+.turn-hits strong, .turn-hits button { color: var(--accent); font-weight: 590; }
+.turn-hits button { border: 0; padding-inline: .35rem; min-width: 3rem; text-decoration: underline; text-decoration-color: #c2b2da; }
+.turn-hits button:hover { text-decoration-color: var(--accent); }
+.turn-sliders {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .25rem 2.6rem;
+  border-top: 1px solid var(--line);
+  padding-top: .8rem;
+  margin-top: .55rem;
+}
+.turn-sliders label { display: grid; grid-template-columns: 1fr auto; min-width: 0; font-weight: 500; }
+.turn-sliders span + span { color: var(--accent); }
+.turn-sliders label:has(input:disabled) span { color: #716b7a; }
+#turns input[type=range] { grid-column: 1/-1; height: 2rem; width: 100%; }
+#turns input:disabled { cursor: default; }
+#turn-note { border-top: 1px solid var(--line); color: #35303e; font-size: 1.025em; line-height: 1.48; padding: .95em .3em; text-align: center; min-height: 5.1em; display: grid; align-items: center; text-wrap: balance; }
+#turns .turn-assist { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+@media(max-width: 50rem) {
+  #turns { width: calc(100vw - 2.4rem); font-size: .92rem; }
+  .turn-controls { column-gap: 1.45em; }
+  .turn-work { column-gap: .5rem; }
+  .turn-choices { gap: .78em; }
+}
+@media(max-width: 42rem) {
+  #turns { width: calc(100vw - 1rem); padding-inline: clamp(.8rem,3vw,1.3rem); font-size: .9rem; }
+  .turn-work { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .95rem .9rem; padding-top: 1rem; }
+  .turn-patches { grid-column: 1/-1; border-bottom: 1px solid var(--line); }
+  #turn-geometry { max-width: 33rem; }
+  .turn-patches .turn-headers { max-width: 33rem; margin: auto; }
+  .turn-headers { font-size: 1em; }
+  #turn-ring { max-width: 14rem; }
+  .turn-bearing { font-size: 16px; }
+  .turn-sliders { grid-column: auto; border: none; margin: 0; padding-top: 0; grid-template-columns: 1fr; gap: 1rem; }
+  #turns .turn-sliders input { height: 2.55rem; }
+  #turn-note { line-height: 1.45; min-height: 6.45em; }
+  .turn-key { font-size: .95em; }
+  #turns .turn-fibre { stroke-width: .7; }
+  #turns .turn-ink { stroke-width: 1; }
+  #turns .turn-given { stroke-width: 1.5; stroke-dasharray: 4 3; }
+  #turns .turn-shape { stroke-width: 2.2; }
+  #turns .turn-vector { stroke-width: 2; }
+  #turns .turn-vector.turn-given { stroke-width: 1.6; }
+}
+@media(max-width: 37rem) {
+  .turn-controls { flex-wrap: wrap; column-gap: .5rem; }
+  .turn-choices { width: 100%; justify-content: space-between; height: 2.9rem; border-bottom: 1px solid var(--line); }
+  .turn-key { gap: 1em; }
+  #turns .turn-hits { gap: .1rem; }
+  .turn-hits button { padding-inline: .15rem; min-width: 2.45rem; }
+}
+@media(max-width: 26rem) {
+  .turn-bearing { font-size: 18px; }
+  .turn-work { gap: .8rem .65rem; }
+  #turns { font-size: .86rem; }
+  #turn-verdict { padding-left: .75em; min-width: 6em; }
+  .turn-key { gap: .7em; }
+  .turn-sliders label { font-size: .96em; }
+}
+@media(max-width: 22rem) {
+  #turns { padding-inline: .45rem; font-size: .82rem; }
+  .turn-work { column-gap: .45rem; }
+  .turn-sliders { gap: .3rem; }
+  .turn-bearing { font-size: 19px; }
+  .turn-headers { font-size: .97em; }
+  #turns .turn-hits { font-size: .96em; }
+  .turn-sliders label { font-size: .925em; }
+}
+@media(forced-colors: active) {
+  #turns .turn-choices button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -3px; }
+  #turns svg { forced-color-adjust: none; }
+}

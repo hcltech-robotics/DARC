@@ -1,0 +1,71 @@
+        <p>When the koi stops, the ring marks a point on a scale that is already sheared. We keep this starting state in the middle. Copies A and B begin with the same shear, relaxed configuration and material law. They then bend in opposite directions.</p>
+        <p>We follow two quantities at the mark throughout each bend. The first is the specular return at normal incidence, relative to its starting value. To measure stress, imagine a short cut through the mark. The force transmitted across it per unit of its original length is the <em>traction</em>. The second graph shows its magnitude. The arrows show the local traction, coloured by stored energy per unit of reference area.</p>
+        <figure id="koi" aria-labelledby="koi-caption">
+          <div class="koi-pin">
+            <div class="koi-tools">
+              <div class="koi-playback">
+                <button class="koi-control" type="button">Pause</button>
+                <button class="koi-auto" type="button">Follow scroll</button>
+              </div>
+              <div class="koi-field-group">
+                <label class="koi-component"><input class="koi-spec" type="checkbox"> Specular only</label>
+                <label><span>Arrows</span>
+                  <select class="koi-field" aria-label="Surface arrows">
+                    <option value="stress">Stress</option>
+                    <option value="displacement">Displacement</option>
+                    <option value="off">Off</option>
+                  </select>
+                </label>
+                <div class="koi-key" aria-label="Stored energy per unit reference area from 0 to 14 or more. The white tick marks the starting value of 3.">
+                  <span>Energy</span> 0 <i title="The white tick marks the initial energy of 3"></i> 14+
+                </div>
+              </div>
+            </div>
+            <div class="koi-track" aria-hidden="true"><div class="koi-progress"></div></div>
+            <div class="koi-comparison">
+              <div class="koi-stage">
+                <canvas class="koi-scene" width="660" height="614" role="img" aria-label="One koi swims in from the left and stops. The reference stays in the middle while two copies appear above and below it. They bend in opposite directions in a fixed view. The rings identify the same material point. Arrow colour gives local stored energy."></canvas>
+                <div class="koi-meters">
+                  <div class="koi-record koi-a">
+                    <div class="koi-title">Case A</div>
+                    <div class="koi-lens">
+                      <canvas width="433" height="201" aria-label="Case A, close-up of the marked scale" role="img"></canvas>
+                    </div>
+                    <div class="koi-reading"><span>Energy</span><strong class="koi-energy">3.00</strong></div>
+                  </div>
+                  <div class="koi-record koi-start">
+                    <div class="koi-title">Start</div>
+                    <div class="koi-lens">
+                      <canvas width="433" height="201" aria-label="Start, close-up of the marked scale" role="img"></canvas>
+                    </div>
+                    <div class="koi-reading"><span>Energy</span><strong class="koi-energy">3.00</strong></div>
+                  </div>
+                  <div class="koi-record koi-b">
+                    <div class="koi-title">Case B</div>
+                    <div class="koi-lens">
+                      <canvas width="433" height="201" aria-label="Case B, close-up of the marked scale" role="img"></canvas>
+                    </div>
+                    <div class="koi-reading"><span>Energy</span><strong class="koi-energy">3.00</strong></div>
+                  </div>
+                </div>
+              </div>
+              <div class="koi-history" role="group" aria-label="Histories at the mark. During or after the bend, drag either graph or use the left and right arrow keys to inspect both paths. Home and End jump to the start and end of the bend.">
+                <div class="koi-plot koi-optical">
+                  <div class="koi-heading">Specular return</div>
+                  <div class="koi-values"><span class="koi-unpaired">Start</span><span class="koi-same">A = B</span><strong class="koi-reflection">1.00×</strong></div>
+                  <svg role="img" aria-label="At normal incidence both cases give the same specular return at every instant, increasing from 1 to 1.16 times the starting value."></svg>
+                </div>
+                <div class="koi-plot koi-stress">
+                  <div class="koi-heading">Traction magnitude</div>
+                  <div class="koi-values">
+                    <span class="koi-a"><span class="koi-unpaired">Start</span><span class="koi-paired">A</span> <strong>5.66</strong></span>
+                    <span class="koi-b">B <strong>5.66</strong></span>
+                  </div>
+                  <svg role="img" aria-label="On the same reference cut the magnitude of traction starts at 5.66. It increases to 13.06 in A and decreases to 2.20 in B."></svg>
+                </div>
+              </div>
+            </div>
+            <figcaption id="koi-caption" class="koi-note">We follow one scale from the moment the koi stops.</figcaption>
+          </div>
+        </figure>
+        <p>The local optical [[Blind.identical_records|readings agree at every instant]]. The same record fits two different stress histories. In A the traction grows. In B it falls. The membrane energy also [[Blind.opposite_slopes|initially rises along one path and falls along the other]]. Sampling the same signal more often cannot distinguish the two cases. The outlines of the fish and the markings visible in the close-ups supply other evidence.</p>

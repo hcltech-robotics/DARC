@@ -57,8 +57,9 @@
       </nav>
     </header>
 
+@@BUNNY@@
     <div class="prose preface" id="inference">
-      <p><strong>TL;DR</strong> We can sometimes prove physical properties of a deformation without ever reconstructing it. Even when infinitely many deformations fit the same optical measurements, they can all agree on the physical quantity we care about. <strong>If you’re asking the right question, reconstruction might not be necessary (and if you’re asking the wrong one, it might not be sufficient). For robotics, this means efficient off ramps may exist short of reconstruction.</strong></p>
+      <p><strong>TL;DR</strong> We proved when the same deformation can explain both a patch’s measured shape and its specular reflection under our model, and which additional observations identify it uniquely. Given the initial deformation and either of the two membrane laws studied here, we can calculate the exact range of possible elastic energies and sometimes prove that <strong>energy fell without reconstructing the deformation</strong>, even when infinitely many deformations fit the measurements.</p>
     </div>
 
     <section id="overview" class="tinted">
@@ -78,7 +79,7 @@
         <div id="account" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
           <p>A robot stretches a compressed sheet to twice its current width, leaving its height unchanged. Its job is to reduce the stored elastic energy by at least half. To check whether it succeeded, must we track where each point on the sheet went?</p>
           <p>In this example the optical readings tell us how much the sheet stretched, but leave open how far it turned before the pull. Suppose the sheet was initially compressed to half its relaxed width and half its relaxed height. For <a href="#poisson">zero Poisson’s ratio</a>, every possible turn in the model leaves exactly half the starting energy. We can certify that the robot met the target without recovering the turn.</p>
-          <p>Now suppose only the width was halved. A straight pull undoes the compression. Turn the sheet through a right angle first and the pull stretches a previously relaxed direction. For the same material the energy rises to seventeen times its initial value. The optical readings are the same. To decide whether the robot succeeded, we now need evidence that distinguishes these outcomes.</p>
+          <p>Now suppose only the width was halved. A straight pull undoes the compression. Turn the sheet through a right angle first and the pull stretches a previously relaxed direction. For the same material the energy rises to seventeen times its initial value. The optical readings are the same. To decide whether the robot succeeded, we now need evidence that distinguishes these outcomes. As the <a href="#koi">two koi in Part III</a> illustrate, even continuous readings can leave this question open.</p>
           <p>This is an instance of <a href="#fidelity">task-dependent fidelity</a>. Tracking a particular material point and checking an energy limit can require different evidence. Even perfect tracking would leave us with the question of how far the sheet was from its relaxed state at the outset.</p>
         </div>
         <div id="abstract" role="tabpanel" aria-labelledby="tab-math" tabindex="0" hidden>
@@ -187,8 +188,10 @@
         <p>The angle has disappeared. More generally, if $M$ and $N$ both explain the two forms, then $M^{-1}N$ preserves $C$ and $K$. Conversely, we can precede $M$ by <em>any</em> such orientation-preserving map. These maps form the [[Symmetry.correspondence|stabiliser]] of the initial pair.</p>
         <p>Choose coordinates in which $C$ is the identity. Its stabiliser consists of rotations. If $K$ now has two distinct eigenvalues, a rotation preserving $K$ must preserve both principal axes. Only the identity and a half-turn do so. The two possible deformations are therefore $M$ and $-M$. They stretch each material line element by the same amount and send it in opposite directions.</p>
         <p>If $K$ is a positive scalar multiple of $C$, the two forms carry the same directional information. Making $C$ circular makes $K$ circular too. Every rotation in those coordinates then preserves both. The [[Symmetry.stabiliser_dichotomy|distinction]] is between two possible maps and a continuous family.</p>
-        <p>A tilted view can reveal something the two ellipses omit. Suppose the patch attenuates more light above the tangent plane on one side and below it on the other. The covariances between lateral position and signed depth then give us a directed vector $b$.</p>
-        <p>Take a head-on view and two views at equal and opposite tilts. With registered views and compatible readings the signed map is [[Signed.signed_observability|unique if and only if]] $b\ne 0$. In this example $b=0$. Even [[Signed.indistinguishable|every ray through the patch]] and the entire angular response together would fail to distinguish $M$ from $-M$.</p>
+@@TURNS@@
+        <h3>Signed evidence from tilted views</h3>
+        <p>The probe angle specifies a direction in the material. Moving a camera through that angle need not reveal anything new. A tilted view can, however, reveal a signed direction. Suppose the patch attenuates more light above the tangent plane on one side and below it on the other. The covariances between lateral position and signed depth then give us a directed vector $b$.</p>
+        <p>Take a head-on view and two views at equal and opposite tilts. With registered views and compatible readings the signed map is [[Signed.signed_observability|unique if and only if]] $b\ne 0$. For the aligned patch of Part I, $b=0$. Even [[Signed.indistinguishable|every ray through the patch]] and the entire angular response together would fail to distinguish $M$ from $-M$.</p>
         <p>The sign convention matters. Interchange the two tilt labels at the second observation alone. This reverses the sign of the measured depth covariances there. A unique answer $M$ becomes an equally unique, erroneous answer $-M$ which agrees with every reading.</p>
         <p>Whenever an explanation exists, all solutions predict [[Evidence.unique_response_iff|the same optical response]]. They agree on the spatial and slope covariances, integrated attenuation and changes in bulk thickness and relief height.</p>
         <details id="direction">
@@ -316,7 +319,7 @@
         </details>
         <h3>Continuous observation</h3>
         <p>We have so far taken readings at two instants. Would measuring continuously settle whether the energy rose or fell?</p>
-        <p>Consider a patch which is already sheared. We can move it in two ways from the same starting state, with the same relaxed configuration. The [[Blind.identical_records|readings agree at every instant]]. Yet the membrane energy [[Blind.opposite_slopes|initially rises along one path and falls along the other]]. Increasing the sampling rate cannot resolve this ambiguity.</p>
+@@KOI@@
         <details id="paths">
           <summary>Two paths with the same optical history</summary>
           <p>Here $C=K=\operatorname{diag}(4,1)$ and $b=0$. Take unit depth variance, integrated attenuation, bulk stretch and relief scale. Compare the paths $M(t)A$ and $M(-t)A$ from shear $A$, where</p>
@@ -330,6 +333,14 @@
             \begin{equation*}{}+1-2(1+4t^2)^2\,.\end{equation*}
           </div>
           <p>The first square contributes the linear term $2\cdot 2\cdot 6t=24t$. Only the linear term contributes to the derivative at $t=0$. Both paths start at energy $3$, with initial rates $+24$ and $-24$. A positive rescaling of time would alter their magnitudes. The disagreement in sign would remain.</p>
+          <p>The bend ends at $t=1/5$. The return at normal incidence is proportional to the square root of the determinant of the slope precision. Its ratio to the initial return is therefore $1+4t^2=1.16$ on both paths. Substitution in the energy formula gives $13.6752$ and $0.6192$.</p>
+          <p>For the stress graph, write $F=M(s)A$ with $s=t$ in case A and $s=-t$ in case B. Differentiating the chosen energy with respect to $F$ gives the first Piola stress $P=4F(F^\top F-I)$. On a cut with reference normal $e_1$, the traction is</p>
+          <div class="equations">
+            \begin{equation*}P e_1=4F\begin{pmatrix}s^2\\1+3s+s^2\end{pmatrix}\,.\end{equation*}
+          </div>
+          <p>Its magnitude starts at $4\sqrt{2}$ and ends at approximately $13.06$ in A and $2.20$ in B. The dashed horizontal line marks the starting value. These numbers depend on the membrane law and the chosen cut.</p>
+          <p>For the arrows we extend the example across the surface, assuming the same initial shear in each local tangent frame. Their colour represents $W$. The white tick marks the initial energy density of $3$ and the scale saturates at $14$. The theorem concerns the marked point. The energy of the whole fish is outside its scope.</p>
+          <p>The close-ups use the original scale geometry and pigments with an approximation to the NeRO studio lighting. The normal-incidence reading comes from the calibrated model at the marked point. The surrounding image also depends on surface shape, pigment, illumination and viewing direction.</p>
         </details>
         <h3>Acceptance of a step</h3>
         <p>Suppose an optimiser proposes a displacement and predicts how the reflection will change. For the patch initially compressed to half its width, both the stretch and the turn followed by the stretch reproduce the readings. One releases all the stored energy. The other multiplies it by seventeen. Even a step which lowers the energy could carry two pieces of material through one another.</p>
@@ -377,7 +388,7 @@
         <h3>Energy and optimisation</h3>
         <p><a href="https://doi.org/10.1017/S0305004100051070" target="_blank" rel="noopener noreferrer">Theobald’s trace inequality</a> bounds the trace of a product of symmetric matrices in terms of their eigenvalues. In Part III we show which traces the optical data allow, attain every intervening value and obtain the exact range of the prescribed membrane energy.</p>
         <p>We use the stretching term of <a href="https://doi.org/10.1016/j.jmps.2008.12.004" target="_blank" rel="noopener noreferrer">Efrati, Sharon and Kupferman, equation (3.6)</a> to <a href="#poisson">vary Poisson’s ratio</a> while holding the optical measurements fixed. The bending term plays no part in this calculation.</p>
-        <p>The practical question arose from work with <a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener noreferrer">NeDO</a>, a learned cloth optimiser. <a href="https://4dqv.mpi-inf.mpg.de/NeuralGarSim/" target="_blank" rel="noopener noreferrer">NeuralGarSim</a> studies quasi-static garment simulation across geometric representations, including Gaussians. For a proposed step we combine <a href="https://doi.org/10.2140/pjm.1966.16.1" target="_blank" rel="noopener noreferrer">Armijo’s sufficient decrease condition</a> with optical agreement and explicit path constraints. <a href="https://cims.nyu.edu/gcl/papers/2020-IPC.pdf" target="_blank" rel="noopener noreferrer">Li et al.</a> treat contact in much greater generality. For a bound that must hold for every compatible explanation, we use the principle of <a href="https://www2.isye.gatech.edu/~nemirovs/MOR_RCO_1998.pdf" target="_blank" rel="noopener noreferrer">robust feasibility</a> and compute the worst attainable value under the independence assumptions above.</p>
+        <p>DARC arose from our work on neural optimisation theory for deformable objects, including experiments with <a href="https://zhoujingyu.com/nedo.pdf" target="_blank" rel="noopener noreferrer">NeDO</a>, a learned optimiser for cloth simulation. <a href="https://4dqv.mpi-inf.mpg.de/NeuralGarSim/" target="_blank" rel="noopener noreferrer">NeuralGarSim</a> studies quasi-static garment simulation across geometric representations, including Gaussians. For a proposed step we combine <a href="https://doi.org/10.2140/pjm.1966.16.1" target="_blank" rel="noopener noreferrer">Armijo’s sufficient decrease condition</a> with optical agreement and explicit path constraints. <a href="https://cims.nyu.edu/gcl/papers/2020-IPC.pdf" target="_blank" rel="noopener noreferrer">Li et al.</a> treat contact in much greater generality. For a bound that must hold for every compatible explanation, we use the principle of <a href="https://www2.isye.gatech.edu/~nemirovs/MOR_RCO_1998.pdf" target="_blank" rel="noopener noreferrer">robust feasibility</a> and compute the worst attainable value under the independence assumptions above.</p>
         <h3 id="fidelity">Task-dependent fidelity</h3>
         <p>In the Theory section of HCLTech Robotics’ <cite>Asset Factory Blueprint</cite>, <a href="https://github.com/hcltech-robotics/asset-factory-blueprint/blob/d394c00dcc2d70efbfe555bbe07b050fdb53b262/docs/theory/task-dependent-fidelity.md#task-dependent-fidelity" target="_blank" rel="noopener noreferrer">Task-dependent fidelity</a> begins, “A simulation asset is adequate only in relation to a stated use.” An asset adequate for recognising an object may be inadequate for grasping it. The distinction has a precise counterpart here. Measurements that leave the movement ambiguous can still settle whether a specified energy bound holds. This result concerns the stated material law and measurements. Assessing the fidelity of a complete simulation requires evidence about the task, robot and sensors.</p>
       </div>
@@ -440,5 +451,12 @@
   </dialog>
   <script type="application/json" id="index">@@DB@@</script>
   <script>@@APP@@</script>
+  <script type="application/octet-stream" id="bunny-data">@@BUNNY-DATA@@</script>
+  <script type="x-shader/x-fragment" id="lacquer-fragment">@@LACQUER@@</script>
+  <script>@@BUNNY-JS@@</script>
+  <script type="application/octet-stream" id="koi-studio">@@KOI-STUDIO@@</script>
+  <script type="application/octet-stream" id="koi-data">@@KOI-DATA@@</script>
+  <script>@@KOI-JS@@</script>
+  <script>@@TURNS-JS@@</script>
 </body>
 </html>
