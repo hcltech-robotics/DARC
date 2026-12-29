@@ -608,7 +608,7 @@
     return membrane(out);
   }
 
-  // Both the quiver and the history use this constitutive law.
+  // Both the lines and the history use this constitutive law.
   function membrane(out) {
     // F is 3 by 2. W = ||F^T F - I||², first Piola stress P = 4 F (F^T F - I).
     // Plot the traction P e₁ on a reference cut with normal e₁.
@@ -639,57 +639,136 @@
            r.inv[i]+.0035 >= r.zbuf[px+py*r.w];
   }
 
-  function quiver(r,ref,view,model,basis,indices,left,top,scale,weight,opacity,t,s) {
-    if (opacity<=0 || arrows.value==='off') return;
-    const {pos,n,anchor}=model, stress=arrows.value==='stress';
-    const cell=7.4*weight/scale, cols=Math.ceil(r.w/cell);
-    const occupied=new Uint8Array(cols*Math.ceil(r.h/cell));
-    const clear=visibleAt(r,anchor)?(18*weight/scale)**2:0;
-    const shafts=energyInk.map(()=>new Path2D()), heads=energyInk.map(()=>new Path2D());
-    const limit=16*weight, out=new Float64Array(10);
+  // Average the projected vectors in a compact neighbourhood. Work in
+  // metres relative to the ring so a resize does not change the field.
+  function surfaceField(r,ref,view,model,basis,indices,t,s) {
+    const {pos,n,anchor}=model, stress=field.value==='stress';
+    const radius=.05, cells=new Map(), out=new Float64Array(10);
+    const cellKey=(x,y)=>Math.floor(x/radius)+64*Math.floor(y/radius);
     const sa=Math.sin(s.yaw),ca=Math.cos(s.yaw),sb=Math.sin(s.pitch),cb=Math.cos(s.pitch);
     for (const i of indices) {
       if (!visibleAt(r,i)) continue;
-      if ((r.x[i]-r.x[anchor])**2+(r.y[i]-r.y[anchor])**2<clear) continue;
-      const index=Math.floor(r.x[i]/cell)+cols*Math.floor(r.y[i]/cell);
-      if (occupied[index]) continue;
       stressAt(pos,n,basis,i,t,out);
       let dx,dy;
       if (stress) {
         const x=out[7]*ca+out[9]*sa,z=out[9]*ca-out[7]*sa;
         const y=out[8]*cb-z*sb,depth=z*cb+out[8]*sb;
         // Differential of the perspective camera acting on P e₁.
-        const f=EYE/(EYE-view[i+2*n]);
-        dx=4.3*weight*f*(x+view[i]*depth*f/EYE);
-        dy=-4.3*weight*f*(y+view[i+n]*depth*f/EYE);
+        const f=r.inv[i];
+        dx=f*(x+view[i]*depth*f/EYE);
+        dy=-f*(y+view[i+n]*depth*f/EYE);
       } else {
         const f=EYE/(EYE-ref[i+2*n]);
-        dx=(r.x[i]+.5-r.ox-r.ppm*ref[i]*f)*scale;
-        dy=(r.y[i]+.5-r.oy+r.ppm*ref[i+n]*f)*scale;
+        dx=(r.x[i]+.5-r.ox)/r.ppm-ref[i]*f;
+        dy=(r.y[i]+.5-r.oy)/r.ppm+ref[i+n]*f;
       }
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if (d<2.7*weight) continue;
-      occupied[index]=1;
-      const bin=energyIndex(out[6]), path=shafts[bin], tip=heads[bin];
-      const u=dx/d, v=dy/d, length=limit*d/(limit+d);
-      const x=left+(r.x[i]+.5)*scale+(stress ? .5*length*u:-.075*dx);
-      const y=top+(r.y[i]+.5)*scale+(stress ? .5*length*v:-.075*dy);
-      const a=Math.min(4.2*weight,.54*length);
-      path.moveTo(x-u*length,y-v*length);
-      path.lineTo(x-.65*a*u,y-.65*a*v);
-      tip.moveTo(x,y); tip.lineTo(x-a*(u+.54*v),y-a*(v-.54*u));
-      tip.lineTo(x-a*(u-.54*v),y-a*(v+.54*u)); tip.closePath();
+      const x=(r.x[i]-r.x[anchor])/r.ppm, y=(r.y[i]-r.y[anchor])/r.ppm;
+      const key=cellKey(x,y);
+      if (!cells.has(key)) cells.set(key,[]);
+      cells.get(key).push({x,y,dx,dy,w:out[6]});
     }
+    return function sample(x,y) {
+      const key=cellKey(x,y);
+      let dx=0,dy=0,w=0,sum=0;
+      for (let j=-1;j<=1;j++) for (let i=-1;i<=1;i++) {
+        const cell=cells.get(key+i+64*j);
+        if (!cell) continue;
+        for (const p of cell) {
+          const q=1-((p.x-x)**2+(p.y-y)**2)/(radius*radius);
+          if (q<=0) continue;
+          const a=q*q;
+          dx+=a*p.dx; dy+=a*p.dy; w+=a*p.w; sum+=a;
+        }
+      }
+      const d=Math.hypot(dx,dy);
+      if (sum<1 || d<sum*(stress ? .25 : .001*Math.abs(t))) return null;
+      return {x,y,u:dx/d,v:dy/d,energy:w/sum};
+    };
+  }
+
+  // Take 12 mm midpoint steps in both directions. Stop at the field
+  // boundary, the marked scale or a sudden reversal in direction.
+  function streamline(sample,steps,x,y,back=steps) {
+    const seed=sample(x,y);
+    if (!seed) return [];
+    function follow(step,count) {
+      const points=[];
+      let p=seed;
+      for (let i=0;i<count;i++) {
+        const m=sample(p.x+.5*step*p.u,p.y+.5*step*p.v);
+        if (!m) break;
+        const q=sample(p.x+step*m.u,p.y+step*m.v);
+        if (!q || q.x*q.x+q.y*q.y<.026**2 || p.u*q.u+p.v*q.v<.85) break;
+        points.push(q);
+        p=q;
+      }
+      return points;
+    }
+    return [...follow(-.012,back).reverse(),seed,...follow(.012,steps)];
+  }
+
+  // Starting points in metres from the ring. The two fields fan out
+  // differently over the fins. Limit backward steps on the lower fin
+  // so its line cannot jump the gap to the head when the fin turns.
+  const seeds={
+    stress:[[-.13,-.035],[-.10,-.01],[-.05,-.008],[.046,.015],[.11,.035],[-.03,.115,4]],
+    displacement:[[-.15,.045],[-.11,.005],[-.07,.025],[-.015,-.06],[.05,-.035],[.072,-.011]]
+  };
+
+  // Reuse the paths across bends. Only the SVG dash moves during a hold.
+  function tracerGroup(id) {
+    const group=document.createElementNS(tracers.namespaceURI,'g');
+    tracers.appendChild(group);
+    return seeds.stress.map((_,i)=>{
+      const trace=document.createElementNS(tracers.namespaceURI,'g');
+      trace.classList.add('koi-pulse');
+      trace.style.setProperty('--delay',i*65+'ms');
+      const path=document.createElementNS(tracers.namespaceURI,'path');
+      path.id='koi-trace-'+id+i;
+      path.setAttribute('pathLength',100);
+      const tip=document.createElementNS(tracers.namespaceURI,'use');
+      tip.setAttribute('href','#'+path.id);
+      trace.append(path,tip,tip.cloneNode());
+      group.appendChild(trace);
+      return path;
+    });
+  }
+
+  function drawLines(sample,branch,x,y,ppm,weight,opacity) {
     ctx.save();
     ctx.lineCap='round'; ctx.lineJoin='round';
-    ctx.globalAlpha=.57*opacity; ctx.strokeStyle='#fff';
-    ctx.lineWidth=2.7*weight; shafts.forEach(p=>ctx.stroke(p));
-    ctx.lineWidth=1.4*weight; heads.forEach(p=>ctx.stroke(p));
-    ctx.globalAlpha=.72*opacity;
-    ctx.lineWidth=1.34*weight;
-    energyInk.forEach((colour,k)=>{
-      ctx.strokeStyle=ctx.fillStyle=colour;
-      ctx.stroke(shafts[k]); ctx.fill(heads[k]);
+    const steps=field.value==='stress'?15:9;
+    const point=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
+    seeds[field.value].forEach((seed,i)=>{
+      const points=streamline(sample,steps,...seed), tracer=branch[i];
+      if (points.length<12) {
+        tracer.removeAttribute('d');
+        return;
+      }
+      for (const p of points) {
+        p.x=x+p.x*ppm;
+        p.y=y+p.y*ppm;
+      }
+      const a=points[0], b=points[points.length-1];
+      const ink=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+      const halo=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+      let d='M'+point(a.x,a.y);
+      // Join the midpoints with quadratic arcs, fading both ends.
+      points.forEach((p,j)=>{
+        const u=j/(points.length-1);
+        const alpha=Math.round(255*smooth(Math.min(u,1-u)/.16)).toString(16).padStart(2,'0');
+        ink.addColorStop(u,energyStyle(p.energy)+alpha);
+        halo.addColorStop(u,'#ffffff'+alpha);
+        const q=points[j+1];
+        if (j && q) d+=' Q'+point(p.x,p.y)+' '+point((p.x+q.x)/2,(p.y+q.y)/2);
+      });
+      d+=' L'+point(b.x,b.y);
+      const curve=new Path2D(d);
+      ctx.globalAlpha=.7*opacity;
+      ctx.strokeStyle=halo; ctx.lineWidth=3.4*weight; ctx.stroke(curve);
+      ctx.globalAlpha=.93*opacity;
+      ctx.strokeStyle=ink; ctx.lineWidth=1.75*weight; ctx.stroke(curve);
+      tracer.setAttribute('d',d);
     });
     ctx.restore();
   }
@@ -741,7 +820,8 @@
     };
   }
 
-  const arrows=figure.querySelector('.koi-field');
+  const tracers=figure.querySelector('.koi-tracers');
+  const field=figure.querySelector('.koi-field');
   const spec=figure.querySelector('.koi-spec');
   const autoplay=figure.querySelector('.koi-auto');
   const control=figure.querySelector('.koi-control');
@@ -849,9 +929,11 @@
     const bend=Math.min(1,Math.max(0,(p-startBend)/(1-startBend)));
     const stage=p<.20?'swim':p<.235?'mark':p<.30?'still':
       p<.465?'split':p<startBend?'pair':p<1?'bend':'result';
+    // Displacement has no direction until the copies have moved.
+    const lines=field.value==='displacement'?smooth(bend/.1):Number(field.value==='stress');
     return {phase,stage,split,bend,yaw:0,pitch:stopAngle,
       copies:smooth((p-.302)/.163),readings:smooth((p-.343)/.116),
-      mark:smooth((p-.20)/.035),field:smooth((p-.465)/.06)};
+      mark:smooth((p-.20)/.035),field:lines*smooth((p-.465)/.06)};
   }
 
   function makeScene(model) {
@@ -868,7 +950,8 @@
     const shapeA=new Float32Array(3*n), shapeB=new Float32Array(3*n);
     const viewA=new Float32Array(3*n), viewB=new Float32Array(3*n);
     const reference=new Float32Array(3*n), arriving=new Float32Array(3*n);
-    const dense=samples(pos,n,.0135), compact=samples(pos,n,.017);
+    const indices=samples(pos,n,.01);
+    const linesA=tracerGroup('a'),linesB=tracerGroup('b');
     const referencePose=pos.slice(), basis=surfaceFrame(model), capture=macroLens(model);
     const base=project(referencePose,reference,n,0,stopAngle);
     readEnergy(original,experiment(0));
@@ -879,8 +962,7 @@
     const still=document.createElement('canvas');
     let fixed=null,stamp='';
     const holdRatio=()=>Math.min(2.75,Math.max(2,devicePixelRatio||1));
-    return function draw(progress,quality) {
-      const s=shot(progress);
+    return function draw(progress,s,quality) {
       const W=board.clientWidth, H=board.clientHeight;
       if (!W || !H) return;
       // Keep the reference pixels on a fixed grid while the copies move.
@@ -898,14 +980,16 @@
       if (frame!==previous) { pose(frame); previous=frame; }
       const stopped=s.phase===1;
       if (!stopped) project(pos,arriving,n,0,stopAngle);
-      // A fixed fit for the complete pair of paths, including the arrow tips.
+      // A fixed fit for the complete pair of paths, including the field lines.
       // Reserve space at the two outer edges even on narrow phone screens.
       const ppm=Math.min(.65*W/.54,H/.91);
       const pen=Math.min(1.06,Math.max(.56,ppm/780));
       const lane=Math.min(.32*H,.5*H-.158*ppm-10*pen);
       const centreX=.345*W, centreY=.5*H;
       const cx=centreX+(1-s.phase)*(W-centreX+.268*ppm);
-      const indices=ppm<590?compact:dense;
+      tracers.style.opacity=s.field;
+      tracers.setAttribute('viewBox','0 0 '+W+' '+H);
+      tracers.style.setProperty('--pen',pen);
       const w=Math.ceil(.585*ppm*ratio), h=Math.ceil((stopped ? .373 : .56)*ppm*ratio);
       const code=[W,H,width,height].join('/');
       function raster(view,t) {
@@ -931,15 +1015,17 @@
       const pair=observe(s.bend);
       function fish(view,y,alpha,t,energy,branch) {
         if (alpha<=0) return;
-        const frozen=stopped && t===0 && (!branch || s.field===0);
+        const frozen=stopped && t===0 && (!branch || !s.field);
         const r=frozen?fixed:raster(view,t);
         const unit=1/(frozen?retina:ratio);
         const l=cx-.5*r.w*unit, top=y-.5*r.h*unit;
         ctx.globalAlpha=alpha;
         ctx.drawImage(r.surface,l,top,r.w*unit,r.h*unit);
         ctx.globalAlpha=1;
-        if (branch && s.field>0) {
-          quiver(r,reference,view,model,basis,indices,l,top,unit,pen,alpha*s.field,t,s);
+        if (branch && s.field) {
+          const sample=surfaceField(r,reference,view,model,basis,indices,t,s);
+          drawLines(sample,branch,l+(r.x[anchor]+.5)*unit,top+(r.y[anchor]+.5)*unit,
+            ppm,pen,alpha*s.field);
         }
         if (s.mark>0) {
           const x=frozen?r.x:r.x[anchor], v=frozen?r.y:r.y[anchor];
@@ -947,8 +1033,8 @@
         }
       }
       const delta=s.split*lane;
-      fish(amount?viewA:reference,centreY-delta,s.copies,amount,pair[0].energy,true);
-      fish(amount?viewB:reference,centreY+delta,s.copies,-amount,pair[1].energy,true);
+      fish(amount?viewA:reference,centreY-delta,s.copies,amount,pair[0].energy,linesA);
+      fish(amount?viewB:reference,centreY+delta,s.copies,-amount,pair[1].energy,linesB);
       fish(stopped?reference:arriving,centreY,1,0,3,false);
       const only=spec.checked;
       if (component!==only) capture(referencePose,stopAngle,patch0,only,0);
@@ -1028,20 +1114,22 @@
     const advance=!scrolling && !paused && inView && p<1;
     if (advance && clock!==null) p=Math.min(1,p+Math.min(150,now-clock)/duration);
     clock=advance?now:null;
-    const stage=shot(p).stage;
+    const scene=shot(p), stage=scene.stage;
     const hold=stage==='still' || (stage==='pair' && p>=.525) || stage==='result';
     const fine=hold || refine || (!scrolling && paused && !drag);
     // During a hold the view and patch readings are already exact.
     const key=(hold?stage:p)+':'+fine;
     if (key!==last) {
-      draw(p,fine);
+      draw(p,scene,fine);
       let text=hints[stage];
       if (stage==='result' && !scrolling) text+=' Drag either graph to review.';
       if (stage==='bend' && paused && extent>0)
-        text='Bend progress '+Math.round(100*shot(p).bend)+'%. Both graphs show the same instant.';
+        text='Bend progress '+Math.round(100*scene.bend)+'%. Both graphs show the same instant.';
       if (note.textContent!==text) note.textContent=text;
       last=key;
     }
+    tracers.toggleAttribute('data-running',inView && !preference.matches && !drag &&
+      (!paused || p===1) && scene.field>0);
     progress.style.transform='scaleX('+p+')';
     if (scrolling) {
       clearTimeout(settled);
@@ -1119,8 +1207,8 @@
   });
   compare.addEventListener('click',()=>inspect(1));
   autoplay.addEventListener('click',()=>mode(!scrolling));
-  arrows.addEventListener('change',()=>{
-    figure.dataset.arrows=arrows.value;
+  field.addEventListener('change',()=>{
+    figure.dataset.field=field.value;
     invalidate();
   });
   spec.addEventListener('change',invalidate);
@@ -1129,7 +1217,11 @@
     paused=preference.matches; p=paused?1:0; clock=null; extent=0;
     buttons(); measure();
   });
-  document.addEventListener('visibilitychange',()=>{clock=null; schedule();});
+  document.addEventListener('visibilitychange',()=>{
+    clock=null;
+    if (document.hidden) tracers.removeAttribute('data-running');
+    else schedule();
+  });
   new ResizeObserver(measure).observe(pin);
   window.addEventListener('resize',measure);
   window.addEventListener('scroll',schedule,{passive:true});
@@ -1137,7 +1229,7 @@
   let ready=false;
   const observer=new IntersectionObserver(entries=>{
     near=entries.some(e=>e.isIntersecting);
-    if (!near) {clock=null; return;}
+    if (!near) {clock=null; tracers.removeAttribute('data-running'); return;}
     if (ready) {schedule();return;}
     ready=true;
     Promise.all([unpack(),atlas()]).then(([model])=>{

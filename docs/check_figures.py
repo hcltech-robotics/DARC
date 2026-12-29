@@ -13,6 +13,18 @@ def summary_top(page):
     return page.locator("#inference").bounding_box()["y"]
 
 
+def check_lines(layer, moving):
+    expect(layer).to_have_css("opacity", "1")
+    paths = layer.locator("path[d]")
+    expect(paths).to_have_count(12)
+    assert paths.evaluate_all("""paths => paths.every(path =>
+        path.getTotalLength() > path.ownerSVGElement.clientWidth / 8
+    )"""), "A field line is missing or too short"
+    periods = layer.evaluate("""svg => svg.getAnimations({subtree: true})
+        .map(animation => animation.effect.getTiming().duration)""")
+    assert periods == ([3000] * 12 if moving else []), periods
+
+
 def check(browser, width, height, touch):
     options = dict(
         viewport={"width": width, "height": height},
@@ -43,8 +55,11 @@ def check(browser, width, height, touch):
     compare = koi.get_by_role("button", name="Show comparison")
     graphs = koi.locator(".koi-history")
     values = koi.locator(".koi-stress strong")
+    lines = koi.locator(".koi-tracers")
+    field = koi.get_by_role("combobox", name="Surface lines")
     expect(koi).to_have_attribute("data-stage", "result")
     expect(compare).to_be_hidden()
+    check_lines(lines, moving=False)
     page.emulate_media(reduced_motion="no-preference")
     expect(koi).to_have_attribute("data-stage", "swim")
     if touch:
@@ -54,6 +69,18 @@ def check(browser, width, height, touch):
         expect(graphs).to_be_focused()
     expect(koi).to_have_attribute("data-stage", "result")
     expect(koi.locator(".koi-reflection")).to_have_text("1.16×")
+    expect(values).to_have_text(["13.06", "2.20"])
+    check_lines(lines, moving=True)
+    stress = lines.locator("path").first.get_attribute("d")
+    field.select_option("displacement")
+    expect(lines.locator("path").first).not_to_have_attribute("d", stress)
+    check_lines(lines, moving=True)
+    field.select_option("off")
+    expect(lines).to_have_css("opacity", "0")
+    expect(koi.locator(".koi-key")).to_be_hidden()
+    assert not lines.evaluate("svg => svg.getAnimations({subtree: true}).length")
+    field.select_option("stress")
+    check_lines(lines, moving=True)
     expect(values).to_have_text(["13.06", "2.20"])
     expect(graphs).to_have_attribute("data-active", "true")
     plots = graphs.locator(".koi-plot")
@@ -66,6 +93,7 @@ def check(browser, width, height, touch):
         }"""), "Graph extends below its grid row"
     graphs.press("Home")
     expect(values).to_have_text(["5.66", "5.66"])
+    check_lines(lines, moving=False)
     graphs.press("End")
     expect(values).to_have_text(["13.06", "2.20"])
     koi.get_by_role("button", name="Replay").click()
