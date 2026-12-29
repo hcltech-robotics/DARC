@@ -10,6 +10,8 @@ In Part II, [position a second camera](index.html#ambiguity) to see which deform
 
 In Part III, [follow one scale on the koi](index.html#koi). The two bends give the same specular return at the mark, yet the traction increases in one case and decreases in the other. Choose **Show comparison** to go straight to the completed bends. Drag either graph to compare the bends at the same instant, or choose **Replay** to watch the sequence again.
 
+Choose **Stress** or **Displacement** to follow the field lines on A and B. A tracer shows their direction every three seconds. The lines stay still when you pause, inspect a bend or enable reduced motion. Choose **Off** to hide them.
+
 The [Poisson’s ratio example](index.html#poisson) keeps the optical readings fixed while varying the material law. The slider starts at zero and samples −0.75 to 0.49 in steps of 0.01. The open endpoint at 0.5 marks the excluded upper limit. The proof covers the full interval $-1<\nu_{\mathrm P}<1/2$.
 
 - [Stretching energy and sharp bounds](../formal/DARCIII/Poisson.lean)
@@ -48,7 +50,7 @@ python3 docs/build.py --check
 
 Omit `--check` to regenerate the page after editing. The generator checks the formal manifest, declaration ranges and links. The [root verifier](../VERIFICATION.md) performs the Lean build, audit and kernel replay.
 
-The optional [browser checks](check_figures.py) open the generated file offline in Chromium and WebKit at desktop and phone sizes. They check the bunny preview, summary position, koi controls, graph layout and readings.
+The optional [browser checks](check_figures.py) open the generated file offline in Chromium and WebKit at desktop and phone sizes. They check the bunny preview, summary position, koi controls, field lines, tracer timing, reduced motion, graph layout and readings.
 
 ```sh
 python3 -m pip install playwright==1.58.0
