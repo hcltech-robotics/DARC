@@ -654,10 +654,18 @@ details[open]+details{margin-top:1.58em}
 #koi .koi-tracers:not([data-running]) { visibility: hidden; }
 /* Each path is 100 units long. The final 12 units trail the round tip. */
 #koi .koi-tracers .koi-pulse {
+  --trace-start: 2;
+  --trace-end: -115;
   opacity: 0;
   stroke: white;
   stroke-width: calc(2.2px * var(--pen));
   stroke-dasharray: .01 120 12 0;
+}
+/* In A, mirror the tip along the 100-unit path and keep the tail behind it. */
+#koi .koi-tracers [data-case="a"] .koi-pulse {
+  --trace-start: -102;
+  --trace-end: 15;
+  stroke-dasharray: 12.01 120;
 }
 #koi .koi-tracers use { stroke-dasharray: .01 132; stroke: #332157; stroke-width: calc(6px * var(--pen)); }
 #koi .koi-tracers use + use { stroke: white; stroke-width: calc(3.4px * var(--pen)); }
@@ -667,9 +675,9 @@ details[open]+details{margin-top:1.58em}
   }
 }
 @keyframes koi-trace {
-  0% { stroke-dashoffset: 2; opacity: 0; }
+  0% { stroke-dashoffset: var(--trace-start); opacity: 0; }
   8%, 44% { opacity: 1; }
-  52%, 100% { stroke-dashoffset: -115; opacity: 0; }
+  52%, 100% { stroke-dashoffset: var(--trace-end); opacity: 0; }
 }
 #koi .koi-meters { position: absolute; left: 0; top: 3%; height: 94%; width: 28.8%; display: grid; grid-template-rows: repeat(3,1fr); }
 #koi .koi-record { display: flex; flex-direction: column; justify-content: center; gap: .4rem; opacity: 0; }
@@ -2049,7 +2057,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <h3>Continuous observation</h3>
         <p>We have so far taken readings at two instants. Would measuring continuously settle whether the energy rose or fell?</p>
         <p>When the koi stops, the ring marks a point on a scale that is already sheared. We keep this starting state in the middle. Copies A and B begin with the same shear, relaxed configuration and material law. They then bend in opposite directions.</p>
-        <p>We follow two quantities at the mark throughout each bend. The first is the specular return at normal incidence, relative to its starting value. To measure stress, imagine a short cut through the mark. The force transmitted across it per unit of its original length is the <em>traction</em>. The second graph shows its magnitude. The tracer follows traction or displacement. Line colour gives stored energy per unit of reference area.</p>
+        <p>We follow two quantities at the mark throughout each bend. The first is the specular return at normal incidence, relative to its starting value. To measure stress, imagine a short cut through the mark. The force transmitted across it per unit of its original length is the <em>traction</em>. The second graph shows its magnitude. The lines trace traction or displacement. Line colour gives stored energy per unit of reference area.</p>
         <figure id="koi" aria-labelledby="koi-caption">
           <div class="koi-pin">
             <div class="koi-tools">
@@ -2140,7 +2148,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>e</mi><mn>1</mn></msub><mo>=</mo><mn>4</mn><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msup><mi>s</mi><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>+</mo><mn>3</mn><mi>s</mi><mo>+</mo><msup><mi>s</mi><mn>2</mn></msup></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>.</mi></mrow><annotation encoding="application/x-tex">P e_1=4F\begin{pmatrix}s^2\\1+3s+s^2\end{pmatrix}\,.</annotation></semantics></math>
           </div>
           <p>Its magnitude starts at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">4\sqrt{2}</annotation></semantics></math> and ends at approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>13.06</mn><annotation encoding="application/x-tex">13.06</annotation></semantics></math> in A and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.20</mn><annotation encoding="application/x-tex">2.20</annotation></semantics></math> in B. The dashed horizontal line marks the starting value. These numbers depend on the membrane law and the chosen cut.</p>
-          <p>We extend the example across the surface, assuming the same initial shear in each local tangent frame. The lines follow a smoothed projection of the traction or displacement on the visible surface. The tracer shows direction only. Its speed has no physical significance. Line colour represents <span class="math-end"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>.</span> The white tick marks the initial energy density of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> and the scale saturates at <span class="math-end"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14</mn><annotation encoding="application/x-tex">14</annotation></semantics></math>.</span> The theorem concerns the marked point. The energy of the whole fish is outside its scope.</p>
+          <p>We extend the example across the surface, assuming the same initial shear in each local tangent frame. The lines follow a smoothed projection of the traction or displacement on the visible surface. The tracer runs against the projected field in A and along it in B. Its speed has no physical significance. Line colour represents <span class="math-end"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>.</span> The white tick marks the initial energy density of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> and the scale saturates at <span class="math-end"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14</mn><annotation encoding="application/x-tex">14</annotation></semantics></math>.</span> The theorem concerns the marked point. The energy of the whole fish is outside its scope.</p>
           <p>The close-ups use the original scale geometry and pigments with an approximation to the NeRO studio lighting. The normal-incidence reading comes from the calibrated model at the marked point. The surrounding image also depends on surface shape, pigment, illumination and viewing direction.</p>
         </details>
         <h3>Acceptance of a step</h3>
@@ -4095,6 +4103,7 @@ void main() {
   // Reuse the paths across bends. Only the SVG dash moves during a hold.
   function tracerGroup(id) {
     const group=document.createElementNS(tracers.namespaceURI,'g');
+    group.dataset.case=id;
     tracers.appendChild(group);
     return seeds.stress.map((_,i)=>{
       const trace=document.createElementNS(tracers.namespaceURI,'g');
