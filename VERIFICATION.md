@@ -58,7 +58,7 @@ The command reruns the Part I numerical and algebraic tests and the Part II abso
 
 ## Repository layout
 
-The root manifest covers the tracked files, including the site, the figures and the retained Part I material. The formal manifest covers the single Lean project. The [site build](docs/README.md) is independent of the Lean toolchain. Its public output contains the four-part page, the citation and two JPEG social cards. The original films remain in the repository for reference.
+The root manifest covers the tracked files, including the site, the figures and the retained Part I material. The formal manifest covers the single Lean project. The [site build](docs/README.md) is independent of the Lean toolchain. Its public output contains the four-part page, its interactive assets, a sitemap, the citation and two JPEG social cards. The original films remain in the repository for reference.
 
 ## Preserved sources
 

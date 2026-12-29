@@ -1,17 +1,15 @@
 // NeRO lacquer study. All three views share one camera, surface and clock.
 (() => {
   'use strict';
-  const figure = document.querySelector('#lacquer');
-  if (!figure) return;
+  const inWorker = typeof document === 'undefined';
+  const figure = inWorker ? null : document.querySelector('#lacquer');
+  if (!inWorker && !figure) return;
   const one = selector => figure.querySelector(selector);
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
   // Work in rest metres, retaining the original cell at
   // every vertex, including vertices arbitrarily close to a cell boundary.
-  async function unpack() {
-    const binary = atob(document.getElementById('bunny-data').textContent);
-    const packed = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) packed[i] = binary.charCodeAt(i);
+  async function unpack(packed) {
     const stream = new Response(packed).body.pipeThrough(new DecompressionStream('deflate'));
     const buf = await new Response(stream).arrayBuffer();
     const header = new DataView(buf);
@@ -174,9 +172,8 @@
     magnitude = strain;
   }`;
 
-  function gpu(gl, model, colours) {
+  function gpu(gl, model, colours, fragment) {
     const program = gl.createProgram();
-    const fragment = document.getElementById('lacquer-fragment').textContent.trim();
     for (const [kind, code] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
       const shader = gl.createShader(kind);
       gl.shaderSource(shader, code);
@@ -422,8 +419,49 @@
   }
 
 
+  // The hosted page can run the very same renderer in a worker. The offline
+  // file and browsers without transferable canvases draw on the page.
+  async function painter({surface, packed, colours, fragment, software}, onLoss) {
+    const model = await unpack(packed);
+    const gl = !software && surface.getContext('webgl2', {
+      alpha: true, antialias: true, depth: true, powerPreference: 'low-power',
+      failIfMajorPerformanceCaveat: true
+    });
+    if (gl) surface.addEventListener('webglcontextlost', onLoss, {once:true});
+    const draw = gl ? gpu(gl,model,colours,fragment) : cpu(surface,model,colours);
+    function render({w,h,frame,moved,measure,view}) {
+      if (surface.width !== w*3 || surface.height !== h) {
+        surface.width = w*3;
+        surface.height = h;
+      }
+      if (moved) model.pose(frame,measure);
+      draw(camera(view,w/h),frame,moved,measure);
+    }
+    return {render, frames:model.frames, software:!gl};
+  }
+
+  if (inWorker) {
+    let engine;
+    self.onmessage = async ({data}) => {
+      try {
+        if (data.surface) {
+          engine = await painter(data, () => self.postMessage({failed:true}));
+          self.postMessage({frames:engine.frames, software:engine.software});
+        } else {
+          engine.render(data);
+          self.postMessage({painted:true});
+        }
+      } catch {
+        self.postMessage({failed:true});
+      }
+    };
+    return;
+  }
+
+  const rendererURL = document.currentScript.src;
   async function start() {
-    const model = await unpack();
+    const packed = await figureBytes('bunny-data');
+    const fragment = document.getElementById('lacquer-fragment').textContent.trim();
     const stage = one('.bunny-stage');
     let view = reset(), drag = null;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -444,41 +482,66 @@
       rendered = -1;
       invalidate();
     }
-    let canvas = one('canvas'), draw, software = false;
+    let canvas = one('canvas'), engine, worker, busy;
     let frame = 33, rendered = -1;
     let visible = true, ticket = 0, clock = null;
     let dirty = true, width, height, ratio;
     let lastPaint = 0, slowFrames = 0;
-    function renderer() {
-      const gl = canvas.getContext('webgl2', {
-        alpha: true, antialias: true, depth: true, powerPreference: 'low-power',
-        failIfMajorPerformanceCaveat: true
-      });
-      if (gl) {
-        try {
-          draw = gpu(gl,model,colours);
-          canvas.addEventListener('webglcontextlost', e => {
-            e.preventDefault();
-            useSoftware();
-          }, {once:true});
-          return;
-        } catch (e) { console.warn('Lacquer shader unavailable',e); }
-      }
-      useSoftware();
-    }
-    function useSoftware() {
-      if (software) return;
-      software = true;
-      const replacement = canvas.cloneNode(false);
-      canvas.replaceWith(replacement);
-      canvas = replacement;
-      draw = cpu(canvas,model,colours);
+
+    function renderer(software = false, threaded = Boolean(rendererURL && window.Worker && canvas.transferControlToOffscreen)) {
+      if (worker) worker.terminate();
+      worker = engine = null;
+      busy = true;
       rendered = -1;
+      slowFrames = lastPaint = 0;
       dirty = true;
-      schedule();
+      const surface = canvas.cloneNode(false);
+      canvas.replaceWith(surface);
+      canvas = surface;
+      function fallback(error) {
+        if (canvas !== surface) return;
+        if (!software) return renderer(true,threaded);
+        if (threaded) return renderer(true,false);
+        field.selectedIndex = 0;
+        selectField();
+        stage.removeAttribute('tabindex');
+        stage.removeAttribute('aria-label');
+        field.disabled = one('#bunny-reset').disabled = true;
+        unavailable(error);
+      }
+      function ready(result) {
+        if (canvas !== surface) return;
+        engine = result;
+        busy = false;
+        invalidate();
+      }
+      const options = {packed, colours, fragment, software};
+      if (!threaded) {
+        painter({...options,surface}, fallback).then(ready, fallback);
+        return;
+      }
+      try {
+        const target = surface.transferControlToOffscreen();
+        worker = new Worker(rendererURL);
+        worker.onmessage = ({data}) => {
+          if (surface !== canvas) return;
+          if (data.failed) return fallback();
+          if (!data.painted) return ready(data);
+          busy = false;
+          reveal();
+          schedule();
+        };
+        worker.onerror = e => {
+          e.preventDefault();
+          if (surface === canvas) renderer(software,false);
+        };
+        worker.postMessage({...options,surface:target}, [target]);
+      } catch {
+        renderer(software,false);
+      }
     }
     function schedule() {
-      if (draw && !ticket && visible && !document.hidden) ticket = requestAnimationFrame(tick);
+      if (engine && !busy && !ticket && visible && !document.hidden) ticket = requestAnimationFrame(tick);
     }
     function invalidate() { dirty = true; schedule(); }
     function size() {
@@ -489,45 +552,46 @@
     }
     function tick(now) {
       ticket = 0;
-      if (document.hidden || !visible || !width || !height) { clock = null; return; }
+      if (!engine || busy || document.hidden || !visible || !width || !height) { clock = null; return; }
       const running = !reduce.matches;
       if (running) {
         if (clock === null) clock = now-frame*1000/30;
-        frame = Math.floor((now-clock)*.03 + .0001) % model.frames;
+        frame = Math.floor((now-clock)*.03 + .0001) % engine.frames;
         schedule();
       }
       // Emulated WebGL can take longer than the direct software renderer.
       // Switch only on sustained slow playback, never on one slow frame.
-      if (!software && running && lastPaint) {
+      if (!engine.software && running && lastPaint) {
         const gap = now-lastPaint;
         slowFrames = gap > 75 && gap < 900 ? slowFrames+1 : 0;
-        if (slowFrames >= 5) useSoftware();
+        if (slowFrames >= 5) return renderer(true);
       }
       const moved = frame !== rendered;
       if (!dirty && !moved) return;
       lastPaint = running ? now : 0;
       const scale = running ? clamp(354/width,.77,2) : clamp(550/width,1.45,2.5);
-      const res = software ? scale : Math.min(2.5,Math.max(1.5,ratio));
+      const res = engine.software ? scale : Math.min(2.5,Math.max(1.5,ratio));
       const w = Math.round(width*res), h = Math.round(height*res);
-      if (canvas.width !== w*3 || canvas.height !== h) { canvas.width = w*3; canvas.height = h; }
-      try {
-        if (moved) model.pose(frame,field.selectedIndex);
-        draw(camera(view,w/h),frame,moved,field.selectedIndex);
-      } catch (e) {
-        // Stop the queued playback loop and restore the metric shown in the still.
-        cancelAnimationFrame(ticket);
-        ticket = 0;
-        drag = null;
-        draw = null;
-        field.selectedIndex = 0;
-        selectField();
-        stage.removeAttribute('tabindex');
-        stage.removeAttribute('aria-label');
-        stage.style.removeProperty('--shadow');
-        field.disabled = one('#bunny-reset').disabled = true;
-        unavailable(e);
+      const request = {w,h,frame,moved,measure:field.selectedIndex,view};
+      rendered = frame;
+      dirty = false;
+      if (worker) {
+        // Send the latest pose only after the preceding frame finishes.
+        busy = true;
+        worker.postMessage(request);
         return;
       }
+      try {
+        engine.render(request);
+        reveal();
+      } catch(error) {
+        if (!engine.software) return renderer(true,false);
+        engine = null;
+        field.disabled = one('#bunny-reset').disabled = true;
+        unavailable(error);
+      }
+    }
+    function reveal() {
       // Keep the labelled still in place until the renderer has painted a frame.
       if (figure.hasAttribute('data-preview')) {
         figure.removeAttribute('data-preview');
@@ -535,8 +599,6 @@
         stage.setAttribute('aria-label','Rotate all three views of the bunny');
         field.disabled = one('#bunny-reset').disabled = false;
       }
-      rendered = frame;
-      dirty = false;
     }
     function rotate(yaw, pitch) {
       view = {yaw, pitch:clamp(pitch,-1.56,1.56)};

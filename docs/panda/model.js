@@ -6,9 +6,8 @@
   const finishPanda=[[233,236,241,35],[198,205,214,41],[21,25,33,31],
                      [84,215,159,48],[76,186,225,46]];
   let meshes;
-  function unpackPanda() {
-    const raw=atob(document.getElementById('panda-data').textContent);
-    const data=new DataView(Uint8Array.from(raw,c=>c.charCodeAt(0)).buffer);
+  function unpackPanda(bytes) {
+    const data=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
     let offset=0;
     return Array.from({length:11},()=>{
       const count=data.getUint32(offset,true), faces=data.getUint32(offset+4,true);
@@ -92,7 +91,6 @@
   // The hands pinch small tabs fixed to the trailing edge clamps. Each tab's
   // long axis follows the surface normal, so the flange offset changes sign in x.
   function robot(side,angle,direction,feed,reveal) {
-    if (!meshes) meshes=unpackPanda();
     const frames=pandaPose(side,angle,direction,feed);
     const [x,y,z]=mul(frames[0][3],1/mm);
     const plate=x+12*side;

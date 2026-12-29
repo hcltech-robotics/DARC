@@ -1,5 +1,6 @@
-"""Optional browser checks for the motion studies in the offline page."""
+"""Check the standalone page or an explicitly supplied hosted edition."""
 
+import argparse
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -73,6 +74,20 @@ def check_lines(layer, moving):
         })"""), "The upper tracer should run backwards and the lower one forwards"
 
 
+def check_reader(page):
+    # The first request for a proof may load the table from the host.
+    page.locator('header [data-show="proofs"]').click()
+    expect(page.locator("#matches")).to_contain_text("of 971 theorems", timeout=15000)
+    first = page.locator("#statement-list a").first
+    name = first.get_attribute("data-proof")
+    first.click()
+    expect(page.locator("#declaration h2")).to_have_text(name)
+    expect(page.locator("#source")).not_to_be_empty()
+    page.keyboard.press("Escape")
+    expect(page.locator("#proofs")).to_be_hidden()
+    assert page.evaluate("document.querySelectorAll('#statement-list a').length") > 0
+
+
 def check(browser, width, height, touch):
     options = dict(
         viewport={"width": width, "height": height},
@@ -86,6 +101,11 @@ def check(browser, width, height, touch):
     expect(image).to_be_visible()
     assert image.evaluate("img => img.naturalWidth > 0")
     expect(still.locator("#bunny-measure")).to_be_disabled()
+    for section in ("plain", "account", "abstract"):
+        expect(still.locator("#" + section)).to_be_visible()
+    assert still.locator('main a[data-proof]').first.get_attribute("href").startswith(
+        "https://github.com/hcltech-robotics/DARC/blob/main/formal/"
+    )
     top = summary_top(still)
     still.close()
 
@@ -97,6 +117,7 @@ def check(browser, width, height, touch):
     expect(page.locator(".bunny-stage img")).to_be_hidden()
     expect(page.locator(".bunny-stage canvas")).to_be_visible()
     assert abs(summary_top(page) - top) < 0.5, "Summary moved on bunny activation"
+    check_reader(page)
     check_copper(page)
 
     koi = page.locator("#koi")
@@ -155,6 +176,9 @@ def check(browser, width, height, touch):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", default=PAGE, help="URL of a staged or published copy")
+    PAGE = parser.parse_args().url
     with sync_playwright() as pw:
         for engine in (pw.chromium, pw.webkit):
             browser = engine.launch()
