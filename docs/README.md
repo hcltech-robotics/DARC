@@ -6,7 +6,9 @@ The contents link directly to Parts I–IV. The proof reader covers 971 indexed 
 
 In Part II, [position a second camera](index.html#ambiguity) to see which deformations it can distinguish. The camera experiments use a moulded flower, a model racing tyre with and without a painted tread mark, and a monarch butterfly. Click the shaded mount or focus the scene and use the arrow keys. The energy calculations refer to the elastic backing.
 
-[Inspect the knot](index.html#braid) with the magnifier. Toggle the orange tracer and switch between the two material rotations. In the [copper experiment](index.html#copper), scroll to reveal the robot grips and test whether the leading edge passes through the slit. Switch trials at any stage. The printed sheet uses a calibrated perspective view. Play and the slider work independently of scrolling.
+[Inspect the knot](index.html#braid) with the magnifier. Toggle the orange tracer and switch between the two material rotations.
+
+In the [copper experiment](index.html#copper), watch the arms repeat the bend with the grips in view. Compare the wrist spacing and test whether the leading edge passes through the slit. Choose **Marks** to compare two printed crosses in a calibrated perspective view. Hide them and switch trials again. Play and the slider work independently of scrolling.
 
 In Part III, [follow one scale on the koi](index.html#koi). The two bends give the same specular return at the mark, yet the traction increases in one case and decreases in the other. Choose **Show comparison** to go straight to the completed bends. Drag either graph to compare the bends at the same instant, or choose **Replay** to watch the sequence again.
 
@@ -50,7 +52,7 @@ python3 docs/build.py --check
 
 Omit `--check` to regenerate the page after editing. The generator checks the formal manifest, declaration ranges and links. The [root verifier](../VERIFICATION.md) performs the Lean build, audit and kernel replay.
 
-The optional [browser checks](check_figures.py) open the generated file offline in Chromium and WebKit at desktop and phone sizes. They check the bunny preview, summary position, koi controls, field lines, tracer timing, reduced motion, graph layout and readings.
+The optional [browser checks](check_figures.py) open the generated file offline in Chromium and WebKit at desktop and phone sizes. They check the bunny preview, summary position, wrist spacing, slit clearance, printed measurements, koi controls, field lines, tracer timing, reduced motion, graph layout and readings.
 
 ```sh
 python3 -m pip install playwright==1.58.0

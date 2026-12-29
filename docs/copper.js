@@ -17,6 +17,11 @@
     const u = clamp((x-a)/(b-a));
     return u*u*(3-2*u);
   }
+  // Start and finish the arms and camera at rest, with zero acceleration.
+  function move(x,a,b) {
+    const u=clamp((x-a)/(b-a));
+    return u*u*u*(10+u*(-15+6*u));
+  }
   const L = 120, bend = .85, D = 300, b = 50;
   const sinc = x => x ? sin(x)/x : 1;
   const span = L*sinc(bend);
@@ -28,15 +33,28 @@
   // slot is (sign - 1) times its arch height. The maximum is at the crown.
   const halfGap=5, sheetGauge=1.4, entry=94, dieDepth=16, leadingY=38;
   const clear = direction => abs(direction-1)*opening(0)+sheetGauge/2 < halfGap;
-  const firstContact = entry-leadingY;
+  const firstContact = entry-leadingY, fullFeed = 106;
   let flangeX;
 
-  // The wordmark is attached to the material coordinates of the sheet.
+  // Print two registration targets at s = ±b. The small maker's mark
+  // between them shares the same material coordinates and projection.
   const ink = document.createElement('canvas');
-  ink.width=1530; ink.height=280;
+  const printWidth=128, printHeight=20;
+  ink.width=10*printWidth; ink.height=10*printHeight;
   const brush=ink.getContext('2d');
-  brush.scale(10,10);
-  brush.fillStyle='#0f5fdc';
+  brush.setTransform(10,0,0,10,ink.width/2,ink.height/2);
+  brush.strokeStyle='#713c29';
+  brush.lineWidth=.76;
+  for(const x of [-b,b]) {
+    brush.beginPath();
+    brush.arc(x,0,4.2,0,2*PI);
+    brush.moveTo(x-7,0);brush.lineTo(x+7,0);
+    brush.moveTo(x,-7);brush.lineTo(x,7);
+    brush.stroke();
+  }
+  brush.scale(32/153,32/153);
+  brush.translate(-153/2,-14);
+  brush.fillStyle='rgba(108,49,24,.39)';
   brush.fill(new Path2D('@@WORDMARK@@'));
 
   // A small depth-buffer renderer keeps the scene available without WebGL.
@@ -46,7 +64,7 @@
   let W,H,pixels,depth,bytes,unit,cy,scale,S,C,clip;
   function size(quick) {
     const w=canvas.clientWidth, h=canvas.clientHeight;
-    const ratio=quick ? min(1.35,900/w) : min(3.25, max(2,devicePixelRatio), 2280/w);
+    const ratio=quick ? min(2,1280/w) : min(3.25, max(2,devicePixelRatio), 2280/w);
     if (W===Math.round(w*ratio) && H===Math.round(h*ratio)) return;
     W=canvas.width=surface.width=Math.round(w*ratio);
     H=canvas.height=surface.height=Math.round(h*ratio);
@@ -155,14 +173,13 @@
     cap(add(o,mul(axis,.52)),axis,.55*r,.14,black,6);
   }
 @@PANDA-MODEL@@
-  const front=[0,-1,0];
+  const front=[0,-1,0], floor=motion.base[2]/mm-5.5;
   // Machined through-slot, offset vertically from the specified arch.
   function supports(amount) {
-    const floor=motion.base[2]/mm-5.5;
-    shadow(0,103,floor,208,48,.19*amount);
+    shadow(0,103,floor,208,68,.12*amount);
     for (const side of [-1,1]) {
       const x=side*123;
-      shadow(x,102,floor,56,14,.54*amount);
+      footing(x,102,20,21,amount);
       box([x,102,floor+2.5],X,Y,Z,20,21,2.5,carbon);
       box([x,102,floor+5.5],X,Y,Z,20,21,.5,alloy);
       box([x,102,(floor+6-64)/2],X,Y,Z,11,7,(-64-floor-6)/2,graphite);
@@ -210,14 +227,14 @@
     const side=abs(2*normalX*normalZ*S), rise=normalZ*normalZ*2*S-S;
     const a=abs(Math.atan2(side,rise)), v=t-.5;
     const light=(x,h)=>exp(-((x/h)**2));
-    const d=a*(1+.16*v);
+    const d=a*(1+.16*v)+C*(.18+.11*v);
     const spec=.67*light(d-.63,.12)+.93*light(d-1.27,.21)
       +.3*light(d,.18)+.44*light(d-.2,.046)+.58*light(d-.382,.035)+.33*light(d-1.62,.045);
     const broad=.46 + .22*cos(5.6*d+.7)+.1*cos(10*v+.4)
       +.2*light(v-.21,.11) + .43*light(v+.39,.1)+.1*cos(12*d)
       +light(d,.35)*(.38*light(v-.21,.05)-.45*light(v+.06,.19)-.26*light(v+.46,.12));
     const e=max(.05,broad+spec), rim=amount*(1-S)*.18;
-    return vertex(x,y,z,77+201*e+38*spec,27+130*e+42*spec+100*rim,13+86*e+63*spec+80*rim);
+    return vertex(x,y,z,74+188*e+38*spec,26+122*e+42*spec+100*rim,13+79*e+63*spec+80*rim);
   }
   function sheet(angle,sign,feed,tilt) {
     const cols=168, rows=34;
@@ -260,60 +277,65 @@
   }
   // Project the ink and the copper under the same pinhole camera. Each strip
   // has constant elevation along y so the perspective mapping there is linear.
-  function marked(angle,sign) {
+  function marked(angle,sign,centre,halfHeight) {
     const margin=clip, cx=W/2;
-    const centre=H/2+75*unit;
     const left=cx-scale*b*widthRatio(angle,sign), right=W-left;
-    finish(false);
     // Only an interior window is imaged. With a constant background return,
     // the same calibrated lens falloff applies to either side of the bend.
-    const halfHeight=133*unit;
     const wash=context.createRadialGradient(cx,centre,0,cx,centre,W*.5);
-    wash.addColorStop(0, '#ffcca3');
-    wash.addColorStop(.46,'#efaa79');
-    wash.addColorStop(1,'#b56746');
+    wash.addColorStop(0, '#f7d1b2');
+    wash.addColorStop(.46,'#e7af86');
+    wash.addColorStop(1,'#b56c49');
     context.fillStyle=wash;
     context.fillRect(margin,centre-halfHeight,W-2*margin,2*halfHeight);
     if(marker.getAttribute('aria-pressed')==='false') return;
-    // Resample at subpixel material intervals, preserving the actual logo
-    // outlines and the perspective variation through the cylinder.
+    // Each slice of the print has its own depth on the curved sheet.
     context.save();
     context.beginPath();
     context.rect(margin,centre-halfHeight,W-2*margin,2*halfHeight);
     context.clip();
     context.imageSmoothingEnabled=true;
-    let x0=left;
-    for(let j=1;j<=306;j++) {
-      const s=b*(2*j/306-1), z=sign*bow(angle,s);
-      const v=scale*D/(D-z), x1=cx+v*s*sinc(s*angle/L), height=2*b*28/153*v;
-      const l=Math.round(x0),r=Math.round(x1);
-      if (r>l) context.drawImage(ink,(j-1)*5,0,5,280,l,centre-height/2,r-l,height);
-      x0=x1;
+    let l;
+    for(let j=0;j<=2*printWidth;j++) {
+      const s=(j-printWidth)/2, z=sign*bow(angle,s);
+      const v=scale*D/(D-z), r=Math.round(cx+v*s*sinc(s*angle/L)), height=printHeight*v;
+      if (j && r>l) context.drawImage(ink,(j-1)*5,0,5,ink.height,l,centre-height/2,r-l,height);
+      l=r;
     }
     // The flat mark is the reference for both trials.
-    context.lineWidth=max(1,1.45*unit);
+    const pixel=W/canvas.clientWidth, dash=max(3*pixel,5*unit);
+    context.lineWidth=max(pixel,1.35*unit);
     for(const m of [-1,1]) {
       const x=cx+m*scale*b, u=m===1?right:left;
-      context.strokeStyle='#493225';
-      context.setLineDash([5*unit,5*unit]);
-      for (const j of [-1,1]) {
-        context.beginPath();context.moveTo(x,centre+116*j*unit);
-        context.lineTo(x,centre+unit*j*(scale/unit>5.4?74:56));context.stroke();
-      }
-      context.setLineDash([]);context.strokeStyle='#241817';
-      context.beginPath();context.moveTo(u,centre+77*unit);context.lineTo(u,centre+97*unit);
-      context.lineTo(W-u,centre+97*unit);context.stroke();
+      context.strokeStyle='#86573e';
+      context.setLineDash([dash,dash]);
+      context.beginPath();context.moveTo(x,centre-10*scale);
+      context.lineTo(x,centre-22*scale);context.lineTo(cx,centre-22*scale);context.stroke();
+      context.setLineDash([]);context.strokeStyle='#56311f';
+      context.beginPath();context.moveTo(u,centre+10*scale);context.lineTo(u,centre+22*scale);
+      context.lineTo(cx,centre+22*scale);context.stroke();
     }
     context.restore();
   }
 
   function shadow(x,y,z,rx,ry,shade) {
     const [u,v]=vertex(x,y,z);
-    context.save();context.translate(u,v);context.scale(scale*rx,scale*ry);
+    context.save();context.translate(u,v);context.scale(scale*rx,scale*ry*S);
     const wash=context.createRadialGradient(0,0,0,0,0,1);
     wash.addColorStop(0,'rgba(35,31,45,'+shade+')');
     wash.addColorStop(1,'rgba(35,31,45,0)');
     context.fillStyle=wash;context.fillRect(-1,-1,2,2);context.restore();
+  }
+  function footing(x,y,a,b,amount) {
+    shadow(x+5,y+4,floor,a+50,b+47,.18*amount);
+    const [u,v]=vertex(x,y,floor);
+    context.save();
+    context.globalAlpha=amount;
+    context.fillStyle='#302e39';
+    context.shadowColor='#201e2cad';
+    context.shadowBlur=6*scale;
+    context.fillRect(u-a*scale,v-b*scale*S,2*a*scale,2*b*scale*S);
+    context.restore();
   }
   function finish(occlude) {
     if(occlude) {
@@ -336,9 +358,11 @@
     screen.putImageData(pixels,0,0);
     context.drawImage(surface,0,0);
   }
-  function dimension() {
+  function dimension(opacity) {
     const d=2*flangeX, tick=scale*flangeX/mm, y=H/2+224*unit;
-    context.lineWidth=max(1,1.4*unit);context.strokeStyle='#37343c';
+    context.save();
+    context.globalAlpha=opacity;
+    context.lineWidth=max(W/canvas.clientWidth,1.3*unit);context.strokeStyle='#524d60';
     context.fillStyle='#17151c';context.textAlign='center';context.textBaseline='middle';
     const fs=unit*clamp(14*1120/canvas.clientWidth,15,33);
     context.font='500 '+fs+'px Geist, sans-serif';
@@ -347,14 +371,15 @@
     const space=context.measureText(message).width/2+10*unit;
     for(const m of [-1,1]) {
       const x=W/2+m*tick;
-      context.beginPath();context.moveTo(x,y-56*unit);context.lineTo(x,y+7*unit);
+      context.beginPath();context.moveTo(x,cy+60*scale);context.lineTo(x,y+7*unit);
       context.moveTo(x,y);context.lineTo(W/2+m*space,y);context.stroke();
+      context.beginPath();context.moveTo(x,y);
+      context.lineTo(x-m*8*unit,y-3*unit);context.lineTo(x-m*8*unit,y+3*unit);context.fill();
     }
+    context.restore();
   }
-  function masks(print) {
+  function masks(top,bottom) {
     if(clip<1) return;
-    const mobile=canvas.clientWidth<640;
-    const top=H/2-(print?58:mobile?100:94)*unit, bottom=H/2+(print?208:mobile?310:253)*unit;
     const width=min(clip,124*unit);
     for (const m of [-1,1]) {
       const x=m<0?clip:W-clip;
@@ -370,53 +395,72 @@
     }
   }
   let sign=1, progress=0;
-  function paint(quick) {
-    size(quick);
-    const t=progress, print=t>=.71;
-    const sweep=print?ease(t,.75,.98):ease(t,0,.19);
-    const angle=bend*sweep, reveal=print?0:ease(t,.215,.38), tilt=print?0:ease(t,.405,.52);
-    const travel=print?0:ease(t,.53,.655), distance=106*travel;
-    const feed=clear(sign)?distance:min(firstContact,distance);
-    const small=canvas.clientWidth<640;
-    const zoom=print?(small?6.6:4.85):mix(small?3.45:2.84,1.77,reveal);
-    const pitch=mix(PI/2,.34,tilt);
-    const centre=mix(small?310:296,307,tilt);
-    context.fillStyle='white';context.fillRect(0,0,W,H);
+  function fixture(t,quick,tall,angle,feed) {
+    const reveal=move(t,.215,.292), tilt=move(t,.405,.534);
+    const approach=move(t,.495,.65);
+    const zoom=mix(tall?3.45:2.84,1.73,reveal)+.08*approach;
+    const pitch=mix(PI/2,.46,tilt)-.14*approach;
+    const centre=mix(tall?310:296,307,tilt);
     bytes.fill(0);depth.fill(-Infinity);
     clip=0;
-    if(tilt===0) {
-      // Separate end view of the die, registered to the sheet centreline.
-      camera(0,small?1.19:.955,small?56:84);
+
+    // Dissolve just the end elevation into the die at its true position.
+    // The arms and the sheet stay in one continuous camera move.
+    const opacity=t<.405?1-ease(t,.39,.405):ease(t,.405,.432);
+    if(t<.405) {
+      camera(0,tall?1.19:.955,tall?56:84);
       die();
     }
     camera(pitch,zoom,centre);
-    if(tilt>0) {
-      supports(tilt);
+    if(t>=.405) {
+      supports(opacity);
       die();
     }
-    clip=Math.round((1-reveal)*(W/2-(print?71:34)*zoom*unit));
-    if(print) {
-      marked(angle,sign);
-    } else {
-      if(reveal>0) {
-        for (const side of [-1,1]) {
-          flangeX=abs(robot(side,angle,sign,feed,reveal));
-        }
-        shadow(0,-18+feed,-70,170,51,.17*reveal);
+    if(opacity<1) {
+      context.globalAlpha=opacity;
+      finish(false);
+      context.globalAlpha=1;
+      bytes.fill(0);depth.fill(-Infinity);
+    }
+
+    clip=Math.round((1-reveal)*(W/2-34*scale));
+    if(reveal>0) {
+      context.save();
+      context.beginPath();context.rect(clip,0,W-2*clip,H);context.clip();
+      for (const side of [-1,1]) flangeX=abs(robot(side,angle,sign,feed,reveal));
+      shadow(0,-18+feed,floor,172,93,.12*reveal);
+      context.restore();
+    }
+    sheet(angle,sign,feed,tilt);
+    finish(reveal>0 && !quick);
+    if(t>.273 && t<.405) dimension(ease(t,.273,.292)*opacity);
+    masks(H/2-(tall?100:94)*unit,H/2+(tall?310:253)*unit);
+  }
+  function paint(quick) {
+    size(quick);
+    // Use the canvas aspect ratio. A phone in landscape has a wide frame.
+    const t=progress, tall=H/W>.6;
+    // Repeat the same bend from flat, this time with the wrists in view.
+    const sweep=ease(t,0,.19)-move(t,.215,.286)+move(t,.296,.386);
+    // Both trials come to rest at the entrance. Only the arch continues.
+    const feed=firstContact*move(t,.506,.58)+(clear(sign)?(fullFeed-firstContact)*move(t,.58,.65):0);
+    const print=t>=.71, blend=ease(t,.688,.732), markAngle=bend*ease(t,.75,.98);
+    context.fillStyle='white';context.fillRect(0,0,W,H);
+    if(blend<1) fixture(t,quick,tall,bend*sweep,feed);
+    if(blend>0) {
+      // Reuse the raster buffer to cross-fade the two experiments on scrub.
+      if(blend<1) screen.drawImage(canvas,0,0);
+      context.fillStyle='white';context.fillRect(0,0,W,H);
+      camera(PI/2,tall?4.6:3.15,270);
+      clip=Math.round(W/2-94*scale);
+      const centre=H/2-8*unit, halfHeight=32*scale;
+      marked(markAngle,sign,centre,halfHeight);
+      masks(centre-halfHeight,centre+halfHeight);
+      if(blend<1) {
+        context.globalAlpha=1-blend;
+        context.drawImage(surface,0,0);
+        context.globalAlpha=1;
       }
-      sheet(angle,sign,feed,tilt);
-      finish(reveal>0 && !quick);
-    }
-    if(reveal>.985 && tilt===0) dimension();
-    masks(print);
-    // Separate the end elevation from the tilt into the full 3D view.
-    if(abs(t-.405)<.012) {
-      context.fillStyle='rgba(255,255,255,'+(1-ease(abs(t-.405),0,.012))+')';
-      context.fillRect(0,0,W,163*unit+H/2-270*unit);
-    }
-    if(abs(t-.71)<.025) {
-      context.fillStyle='rgba(255,255,255,'+(.82*(1-ease(abs(t-.71),0,.025)))+')';
-      context.fillRect(0,0,W,H);
     }
     const up=sign===1;
     const section=print?3:t<.215?0:t<.405?1:2;
@@ -424,22 +468,22 @@
     marker.hidden=!print;
     const status = print && !hasInk ? [
       'Perspective view','Unmarked copper',
-      'The crop excludes all four edges. Without the print, the two uniform returns coincide. Switch trials, then show the logo.'
+      'Switch trials. With the edges hidden, the bare copper looks the same both ways. Show the marks to see the difference.'
     ] : print ? [
-      'Perspective view', (100*widthRatio(angle,sign)).toFixed(1)+'% of flat width',
-      sweep<.01 ? 'This time the arms stay hidden. The dashed lines mark the logo’s width on the flat sheet.' :
-      (up?'The logo broadens as the middle comes towards the camera.':'The logo narrows as the middle moves away from the camera.')+' Switch trials to compare the same printed mark.'
+      'Perspective view', (100*widthRatio(markAngle,sign)).toFixed(1)+'% of flat width',
+      markAngle<.01 ? 'The two marks are 350 mm apart on the sheet. The dashed line shows their spacing in the flat image.' :
+      (up?'The marks look further apart as the middle rises towards the camera.':'The marks look closer together as the middle moves away from the camera.')+' The dashed line shows the flat reference.'
     ] : section===0 ? [
       'Slit, end view', sweep<.001 ? 'Flat sheet' : 'Either bend fits the image',
       sweep<.05 ? (following?'Scroll to bend the sheet, or press Play.':'Press Play or drag the slider to bend the sheet.')+' Switch trials at any point.' :
       'The overhead reflection is identical in A and B. The bright bands tell you how far the surface tilted, but leave the sign open.'
     ] : section===1 ? [
-      'Slit, end view', reveal<.84?'Opening the view':up?'Upward arch':'Downward bow',
-      reveal<.84?'Watch the two wrists as the side masks withdraw.':
-      up?'The wrists lean outwards. The grippers follow the tangent, so the centre must be higher than the edges.':'The wrists lean inwards. The grippers follow the tangent, so the centre must be lower than the edges.'
+      'Slit, end view', t<.286?'Opening the view':sweep<.001?'Flat sheet':up?'Upward arch':'Downward bow',
+      t<.296?'The arms flatten the sheet. Watch the distance between the wrists as they repeat the bend.':
+      up?'The wrists lean outwards as the middle rises. Compare their spacing with the flat sheet at 860 mm.':'The wrists lean inwards as the middle drops. Compare their spacing with the flat sheet at 860 mm.'
     ] : [
-      'Feed test',distance<firstContact?'Approaching slit':clear(sign)?distance<firstContact+dieDepth?'Entering':'Passes':'Blocked',
-      distance<firstContact?'The camera drops to show the leading edge. Both arms feed the sheet straight towards the slit.':
+      'Feed test',feed<firstContact?'Approaching slit':clear(sign)?feed<firstContact+dieDepth?'Entering':'Passes':'Blocked',
+      feed<firstContact?'The camera drops to show the leading edge. Both arms feed the sheet straight towards the slit.':
       clear(sign)?'The arch follows the slit. The leading edge clears both lips of the opening.':'The centre meets the metal below the slit. The arms stop at first contact.'
     ];
     for (const [i,el] of [view,reading,note].entries()) if (el.textContent!==status[i]) el.textContent=status[i];
@@ -447,9 +491,10 @@
       if (i===section) el.setAttribute('aria-current','step');
       else el.removeAttribute('aria-current');
     }
+    const spacing=section===1 && t>=.29?', wrists '+(2*flangeX).toFixed(1)+' mm apart':'';
     slider.value=Math.round(t*1000);
-    slider.setAttribute('aria-valuetext',Math.round(100*t)+'%, '+status[1]);
-    canvas.setAttribute('aria-label',status[2]);
+    slider.setAttribute('aria-valuetext',Math.round(100*t)+'%, '+status[1]+spacing);
+    canvas.setAttribute('aria-label',status[0]+'. '+status[1]+spacing+'.');
   }
   let following=false, visible=false, playing=false, ticket=0, clock=0, timer=0;
   let offset=0,run=0;
@@ -506,7 +551,7 @@
   marker.addEventListener('click',()=>{
     const active=marker.getAttribute('aria-pressed')==='true';
     marker.setAttribute('aria-pressed',String(!active));
-    marker.textContent=active?'Show logo':'Hide logo';
+    marker.textContent=active?'Show marks':'Hide marks';
     request();
   });
   slider.addEventListener('input',()=>jump(slider.valueAsNumber/1000));
@@ -522,7 +567,8 @@
   scrollButton.addEventListener('click',()=>{stop();mode(!following);request();});
   addEventListener('scroll',()=>{if(following)request();},{passive:true});
   function init() {
-    stop();mode(!media.matches && innerHeight>pin.offsetHeight+16,false);
+    const landscape=matchMedia('(orientation: landscape) and (max-height: 32rem)').matches;
+    stop();mode(!media.matches && !landscape && innerHeight>pin.offsetHeight+16,false);
     measure();request();
   }
   media.addEventListener('change',init);

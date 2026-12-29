@@ -1,4 +1,4 @@
-"""Optional browser checks for the two motion studies in the offline page."""
+"""Optional browser checks for the motion studies in the offline page."""
 
 from pathlib import Path
 
@@ -11,6 +11,40 @@ PAGE = Path(__file__).with_name("index.html").resolve().as_uri()
 def summary_top(page):
     page.evaluate("() => document.fonts.ready.then(() => true)")
     return page.locator("#inference").bounding_box()["y"]
+
+
+def check_copper(page):
+    press = page.locator("#press")
+    reading = press.locator(".press-reading")
+    slider = press.get_by_role("slider")
+
+    def choose(name):
+        press.get_by_role("button", name=name, exact=True).click()
+
+    # Compare the same instants in A and B without scroll driving the scene.
+    expect(press.locator(".press-scroll")).to_have_attribute("aria-pressed", "false")
+    for trial, bend, spacing, result, width in [
+        ("A", "Upward arch", "953.1", "Passes", "112.7"),
+        ("B", "Downward bow", "558.2", "Blocked", "86.6"),
+    ]:
+        choose("Trial " + trial)
+        choose("Bend")
+        expect(reading).to_have_text("Either bend fits the image")
+        slider.fill("290")
+        expect(slider).to_have_attribute("aria-valuetext", "29%, Flat sheet, wrists 860.0 mm apart")
+        choose("Grips")
+        expect(press.get_by_role("img")).to_have_accessible_name(
+            f"Slit, end view. {bend}, wrists {spacing} mm apart."
+        )
+        choose("Fit")
+        expect(reading).to_have_text(result)
+        choose("Marks")
+        expect(reading).to_have_text(width + "% of flat width")
+        assert press.locator(".press-pin").bounding_box()["height"] <= page.viewport_size["height"]
+        choose("Hide marks")
+        expect(reading).to_have_text("Unmarked copper")
+        choose("Show marks")
+        expect(reading).to_have_text(width + "% of flat width")
 
 
 def check_lines(layer, moving):
@@ -63,6 +97,7 @@ def check(browser, width, height, touch):
     expect(page.locator(".bunny-stage img")).to_be_hidden()
     expect(page.locator(".bunny-stage canvas")).to_be_visible()
     assert abs(summary_top(page) - top) < 0.5, "Summary moved on bunny activation"
+    check_copper(page)
 
     koi = page.locator("#koi")
     koi.scroll_into_view_if_needed()
