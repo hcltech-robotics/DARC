@@ -23,6 +23,8 @@
 #koi button, #koi label { min-height: 2.6rem; cursor: pointer; }
 #koi .koi-playback { gap: 1.2rem; }
 #koi .koi-control { min-width: 3.6em; text-align: left; }
+/* Keep Follow scroll in place when the comparison finishes. */
+#koi .koi-compare:disabled { visibility: hidden; }
 #koi .koi-auto { color: var(--muted); }
 #koi .koi-field-group { gap: 1.65rem; }
 #koi .koi-field {
@@ -122,7 +124,7 @@
 #koi .koi-values span { color: var(--branch); white-space: nowrap; }
 #koi .koi-values strong { font-size: 1.2em; margin-left: .14rem; }
 #koi .koi-optical .koi-values { gap: .46rem; }
-#koi .koi-plot svg { display: block; width: 100%; height: 100%; min-height: 0; overflow: visible; font-family: inherit; }
+#koi .koi-plot svg { display: block; width: 100%; height: auto; align-self: stretch; min-height: 0; overflow: visible; font-family: inherit; }
 #koi .koi-plot text { fill: var(--muted); font-size: .86em; }
 #koi .koi-gridline { stroke: var(--line); stroke-width: 1; }
 #koi .koi-baseline { stroke: #868190; stroke-dasharray: 3 4; }
@@ -145,7 +147,7 @@
   line-height: 1.42;
   text-wrap: balance;
 }
-@media (max-width: 55rem), (max-height: 43rem) {
+@media (max-width: 57rem), (max-height: 43rem) {
   #koi { font-size: .83rem; }
   #koi .koi-tools { column-gap: .4rem; }
   #koi .koi-playback { gap: .8rem; }
@@ -156,13 +158,19 @@
   #koi .koi-comparison { margin: .55rem 0; }
   #koi figcaption { font-size: .88rem; padding-top: .63rem; }
 }
+@media (max-width: 49rem), (max-height: 31.99rem) {
+  #koi .koi-field-group label:not(.koi-component) span { display: none; }
+}
+@media (max-width: 46rem), (max-height: 31.99rem) {
+  #koi .koi-tools { display: block; }
+  #koi .koi-playback, #koi .koi-field-group { justify-content: space-between; gap: .25rem; }
+  #koi .koi-component { white-space: nowrap; gap: .25rem; }
+  #koi .koi-key { display: grid; grid-template-columns: auto minmax(1rem,3.6rem) auto; gap: 0 .25rem; }
+  #koi .koi-key span { grid-column: 1 / -1; text-align: center; }
+  #koi .koi-key i { width: 100%; }
+}
 @media (max-width: 46rem) and (min-height: 32rem) {
   #koi { --sheet: min(calc(100vw - 2.5rem), max(17.5rem, calc(104svh - 21.9rem)), 32rem); }
-  #koi .koi-tools { display: grid; grid-template-columns: auto auto; }
-  #koi .koi-field-group { display: contents; }
-  #koi .koi-component { justify-self: end; }
-  #koi .koi-key { justify-self: end; }
-  #koi .koi-field-group label:not(.koi-component) { justify-self: start; }
   #koi button, #koi label { min-height: 2.1rem; }
   #koi .koi-field { padding: 0; }
   #koi .koi-comparison { grid-template-columns: 100%; grid-template-rows: auto auto; aspect-ratio: auto; gap: .75rem; }
@@ -179,21 +187,17 @@
 }
 @media (max-width: 25rem) {
   #koi { font-size: .78rem; }
-  #koi .koi-field-group label:not(.koi-component) span { display: none; }
   #koi .koi-meters { width: 30.5%; }
   #koi .koi-reading { font-size: .86em; }
-  #koi .koi-key i { width: 3.6rem; }
   #koi .koi-values { gap: .5rem; }
   #koi .koi-values strong { font-size: 1.04em; }
   #koi .koi-heading { font-size: 1em; }
   #koi figcaption { font-size: .81rem; }
 }
 @media (max-height: 31.99rem) {
-  #koi { --sheet: min(calc(100vw - 2rem), max(26.5rem, calc(172svh - 9rem))); font-size: .72rem; }
+  /* Leave room for both rows of controls and the caption when pinned. */
+  #koi { --sheet: min(calc(100vw - 2rem), max(22.5rem, calc(172svh - 13rem))); font-size: .72rem; }
   #koi button, #koi label { min-height: 1.7rem; }
-  #koi .koi-field-group { gap: .64rem; }
-  #koi .koi-field-group label:not(.koi-component) span { display: none; }
-  #koi .koi-key i { width: 2.8rem; }
   #koi .koi-record { gap: .11rem; }
   #koi .koi-history { padding: 0; row-gap: .6rem; }
   #koi .koi-heading { font-size: 1.1em; }
@@ -202,17 +206,13 @@
   #koi figcaption { min-height: 2.3em; font-size: .76rem; padding-top: .35rem; }
 }
 @media (max-width: 38rem) and (max-height: 31.99rem) {
-  #koi .koi-tools { font-size: .7rem; column-gap: .3rem; }
-  #koi .koi-field-group { gap: .5rem; }
-  #koi .koi-key { gap: .24rem; }
-  #koi .koi-key i { width: 2.2rem; }
-  #koi .koi-playback { gap: .56rem; }
-  #koi .koi-field-group { gap: .47rem; }
+  #koi .koi-tools { font-size: .7rem; }
   #koi .koi-reading { font-size: .88em; }
   #koi figcaption { font-size: .71rem; min-height: 2.3em; }
 }
 @media (max-height: 22rem) and (min-width: 27.01rem) {
   #koi .koi-comparison { margin-block: .23rem; }
+  #koi .koi-reading { font-size: .82em; }
   #koi .koi-values { min-height: 1.28em; }
   #koi .koi-history { row-gap: .4rem; }
 }
@@ -221,7 +221,6 @@
   #koi .koi-stage { aspect-ratio: 1.1; max-width: 16.9rem; margin: auto; }
   #koi .koi-history { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: 1fr; gap: .85rem; height: 7.2rem; }
   #koi .koi-plot text { font-size: .85em; }
-  #koi .koi-tools { flex-wrap: wrap; justify-content: space-between; }
 }
 @media print {
   #koi .koi-tools, #koi .koi-track, #koi[data-mode="scroll"]::after { display: none; }

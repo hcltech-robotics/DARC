@@ -5,6 +5,7 @@
             <div class="koi-tools">
               <div class="koi-playback">
                 <button class="koi-control" type="button">Pause</button>
+                <button class="koi-compare" type="button" hidden>Show comparison</button>
                 <button class="koi-auto" type="button">Follow scroll</button>
               </div>
               <div class="koi-field-group">
@@ -49,7 +50,7 @@
                   </div>
                 </div>
               </div>
-              <div class="koi-history" role="group" aria-label="Histories at the mark. During or after the bend, drag either graph or use the left and right arrow keys to inspect both paths. Home and End jump to the start and end of the bend.">
+              <div class="koi-history" role="group" tabindex="-1" aria-label="Histories at the mark. During or after the bend, drag either graph or use the left and right arrow keys to inspect both paths. Home and End jump to the start and end of the bend.">
                 <div class="koi-plot koi-optical">
                   <div class="koi-heading">Specular return</div>
                   <div class="koi-values"><span class="koi-unpaired">Start</span><span class="koi-same">A = B</span><strong class="koi-reflection">1.00×</strong></div>

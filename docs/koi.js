@@ -745,6 +745,7 @@
   const spec=figure.querySelector('.koi-spec');
   const autoplay=figure.querySelector('.koi-auto');
   const control=figure.querySelector('.koi-control');
+  const compare=figure.querySelector('.koi-compare');
 
 
   function marker(x,y,scale,amount,energy) {
@@ -1001,7 +1002,9 @@
     invalidate();
   }
   function buttons() {
-    control.hidden=scrolling;
+    control.hidden=compare.hidden=scrolling;
+    if (p===1 && document.activeElement===compare) plots.focus({preventScroll:true});
+    compare.disabled=p===1;
     const label=p===1?'Replay':paused?'Resume':'Pause';
     if (control.textContent!==label) control.textContent=label;
     autoplay.textContent=scrolling?'Autoplay':'Follow scroll';
@@ -1063,7 +1066,7 @@
   const plots=figure.querySelector('.koi-history');
   let drag=null, extent=0;
   function inspect(u) {
-    if (scrolling || p<startBend) return;
+    if (scrolling) return;
     u=Math.max(0,Math.min(1,u));
     extent=Math.max(extent,shot(p).bend,u);
     p=startBend+(1-startBend)*u;
@@ -1071,6 +1074,7 @@
     buttons(); invalidate();
   }
   function pointerTime(e) {
+    if (p<startBend) return;
     const svg=drag.svg, rect=svg.getBoundingClientRect();
     const x=(e.clientX-rect.left)*svg.clientWidth/rect.width;
     const left=Number(svg.dataset.left), right=Number(svg.dataset.right);
@@ -1113,6 +1117,7 @@
     if (p===1) {p=0; paused=false; extent=0;} else paused=!paused;
     clock=null; buttons(); invalidate();
   });
+  compare.addEventListener('click',()=>inspect(1));
   autoplay.addEventListener('click',()=>mode(!scrolling));
   arrows.addEventListener('change',()=>{
     figure.dataset.arrows=arrows.value;
