@@ -23,6 +23,20 @@ def check_lines(layer, moving):
     periods = layer.evaluate("""svg => svg.getAnimations({subtree: true})
         .map(animation => animation.effect.getTiming().duration)""")
     assert periods == ([3000] * 12 if moving else []), periods
+    if moving:
+        assert layer.evaluate("""svg => svg.getAnimations({subtree: true}).every(animation => {
+            const pulse = animation.effect.target;
+            const upper = pulse.getBBox().y < svg.clientHeight / 2;
+            const initial = animation.currentTime;
+            const offset = time => {
+                animation.currentTime = time + animation.effect.getTiming().delay;
+                return parseFloat(getComputedStyle(pulse).strokeDashoffset);
+            };
+            const start = offset(400);
+            const travel = offset(1100) - start;
+            animation.currentTime = initial;
+            return upper ? travel > 0 : travel < 0;
+        })"""), "The upper tracer should run backwards and the lower one forwards"
 
 
 def check(browser, width, height, touch):

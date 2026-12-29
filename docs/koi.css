@@ -71,10 +71,18 @@
 #koi .koi-tracers:not([data-running]) { visibility: hidden; }
 /* Each path is 100 units long. The final 12 units trail the round tip. */
 #koi .koi-tracers .koi-pulse {
+  --trace-start: 2;
+  --trace-end: -115;
   opacity: 0;
   stroke: white;
   stroke-width: calc(2.2px * var(--pen));
   stroke-dasharray: .01 120 12 0;
+}
+/* In A, mirror the tip along the 100-unit path and keep the tail behind it. */
+#koi .koi-tracers [data-case="a"] .koi-pulse {
+  --trace-start: -102;
+  --trace-end: 15;
+  stroke-dasharray: 12.01 120;
 }
 #koi .koi-tracers use { stroke-dasharray: .01 132; stroke: #332157; stroke-width: calc(6px * var(--pen)); }
 #koi .koi-tracers use + use { stroke: white; stroke-width: calc(3.4px * var(--pen)); }
@@ -84,9 +92,9 @@
   }
 }
 @keyframes koi-trace {
-  0% { stroke-dashoffset: 2; opacity: 0; }
+  0% { stroke-dashoffset: var(--trace-start); opacity: 0; }
   8%, 44% { opacity: 1; }
-  52%, 100% { stroke-dashoffset: -115; opacity: 0; }
+  52%, 100% { stroke-dashoffset: var(--trace-end); opacity: 0; }
 }
 #koi .koi-meters { position: absolute; left: 0; top: 3%; height: 94%; width: 28.8%; display: grid; grid-template-rows: repeat(3,1fr); }
 #koi .koi-record { display: flex; flex-direction: column; justify-content: center; gap: .4rem; opacity: 0; }

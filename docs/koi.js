@@ -718,6 +718,7 @@
   // Reuse the paths across bends. Only the SVG dash moves during a hold.
   function tracerGroup(id) {
     const group=document.createElementNS(tracers.namespaceURI,'g');
+    group.dataset.case=id;
     tracers.appendChild(group);
     return seeds.stress.map((_,i)=>{
       const trace=document.createElementNS(tracers.namespaceURI,'g');
