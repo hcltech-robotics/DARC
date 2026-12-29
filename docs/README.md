@@ -41,6 +41,10 @@ The [bunny preview](assets/bunny-preview.webp) stays in place until the first fr
 
 The Panda meshes are adapted from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435/franka_emika_panda), derived from Franka’s ROS description. The [Apache 2.0 licence](assets/panda-LICENSE.txt) accompanies the simplified meshes. The embedded [Geist font](assets/geist-LICENSE.txt) retains its SIL Open Font License.
 
+## Social cards
+
+Open Graph and Twitter use the [wide koi card](assets/DARC-koi-og.jpg) (1200 × 630). The [square card](assets/DARC-koi-square.jpg) (1080 × 1080) is available for posts. The [wide](assets/DARC-koi-og-2x.png) and [square](assets/DARC-koi-square-2x.png) PNG originals stay in the repository. If the wide card moves, update both absolute image URLs in [page.html](page.html) and the files copied by [build_site.sh](../build_site.sh).
+
 ## Reproduction
 
 The reference build uses Python 3.13, Pandoc 3.8, Python-Markdown 3.8.2 and Beautiful Soup 4.14.2. With Pandoc on the path, run these commands from the repository root. Keep the Python environment outside the checkout for the complete manifest check.
@@ -68,4 +72,4 @@ git add SHA256SUMS
 sh build_site.sh
 ```
 
-The [deployment workflow](../.github/workflows/pages.yml) checks the manifests and publishes the staged page and citation from `.cache/site/` to the `gh-pages` branch. The Part I films and manuscript material are outside the site.
+The [deployment workflow](../.github/workflows/pages.yml) checks the manifests and publishes the staged page, citation and JPEG cards from `.cache/site/` to the `gh-pages` branch. The Part I films and manuscript material are outside the site.
