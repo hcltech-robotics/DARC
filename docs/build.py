@@ -187,7 +187,7 @@ css = get(dev / "style.css").replace(
 )
 for name in figures:
     css += get(dev / (name + ".css"))
-for name in ("rope-knot", "rope-half", "rope-blue"):
+for name in ("bunny-preview", "rope-knot", "rope-half", "rope-blue"):
     page = embed(page, name, uri("image/webp", (base / (name + ".webp")).read_bytes()))
 css += "/* Franka Panda, adapted from MuJoCo Menagerie, link meshes reduced and repacked.\n" + get(base / "panda-LICENSE.txt").replace("*/", "* /") + " */\n"
 css += "/* " + get(base / "geist-LICENSE.txt").replace("*/", "* /") + " */\n"

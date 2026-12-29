@@ -8,7 +8,7 @@ In Part II, [position a second camera](index.html#ambiguity) to see which deform
 
 [Inspect the knot](index.html#braid) with the magnifier. Toggle the orange tracer and switch between the two material rotations. In the [copper experiment](index.html#copper), scroll to reveal the robot grips and test whether the leading edge passes through the slit. Switch trials at any stage. The printed sheet uses a calibrated perspective view. Play and the slider work independently of scrolling.
 
-In Part III, [follow one scale on the koi](index.html#koi). The two bends give the same specular return at the mark, yet the traction increases in one case and decreases in the other. Drag either graph to compare the bends at the same instant.
+In Part III, [follow one scale on the koi](index.html#koi). The two bends give the same specular return at the mark, yet the traction increases in one case and decreases in the other. Choose **Show comparison** to go straight to the completed bends. Drag either graph to compare the bends at the same instant, or choose **Replay** to watch the sequence again.
 
 The [Poisson’s ratio example](index.html#poisson) keeps the optical readings fixed while varying the material law. The slider starts at zero and samples −0.75 to 0.49 in steps of 0.01. The open endpoint at 0.5 marks the excluded upper limit. The proof covers the full interval $-1<\nu_{\mathrm P}<1/2$.
 
@@ -33,6 +33,8 @@ The six interactive figures below each have a matching HTML fragment, stylesheet
 
 The bunny and koi use WebGL 2 when available and include a software renderer. Their scripts decode the compressed records with the browser’s DecompressionStream API.
 
+The [bunny preview](assets/bunny-preview.webp) stays in place until the first frame is drawn. It comes from the software renderer at the starting pose (frame 33). To reproduce it, open the page in Chromium with WebGL disabled, reduced motion enabled and a 1440 × 900 viewport. Export the 1650 × 491 canvas with `document.querySelector('.bunny-stage canvas').toDataURL('image/webp', 0.9)` and save the decoded bytes.
+
 The Panda meshes are adapted from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435/franka_emika_panda), derived from Franka’s ROS description. The [Apache 2.0 licence](assets/panda-LICENSE.txt) accompanies the simplified meshes. The embedded [Geist font](assets/geist-LICENSE.txt) retains its SIL Open Font License.
 
 ## Reproduction
@@ -45,6 +47,14 @@ python3 docs/build.py --check
 ```
 
 Omit `--check` to regenerate the page after editing. The generator checks the formal manifest, declaration ranges and links. The [root verifier](../VERIFICATION.md) performs the Lean build, audit and kernel replay.
+
+The optional [browser checks](check_figures.py) open the generated file offline in Chromium and WebKit at desktop and phone sizes. They check the bunny preview, summary position, koi controls, graph layout and readings.
+
+```sh
+python3 -m pip install playwright==1.58.0
+python3 -m playwright install chromium webkit
+python3 docs/check_figures.py
+```
 
 For a release, stage the intended files, including the regenerated page. From a clean working tree with no unstaged changes, update the root manifest using Git and GNU Coreutils.
 

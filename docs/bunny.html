@@ -1,5 +1,6 @@
-    <figure id="lacquer" aria-label="Three views of the NeRO lacquer bunny" hidden>
-      <div class="bunny-stage" role="group" tabindex="0" aria-label="Rotate all three views of the bunny" aria-describedby="bunny-help">
+    <figure id="lacquer" aria-label="Three views of the NeRO lacquer bunny" data-preview>
+      <div class="bunny-stage" role="group" aria-describedby="bunny-help">
+        <img src="@@BUNNY-PREVIEW@@" alt="The same seated bunny in black and gold lacquer, reflected light and Green–Lagrange strain.">
         <canvas aria-hidden="true"></canvas>
         <div class="bunny-view" aria-hidden="true"></div>
         <div class="bunny-view" aria-hidden="true"></div>
@@ -15,7 +16,7 @@
             <strong>Specular<span> reflection</span></strong>
             <div class="bunny-sub">Relative luminance</div>
             <div class="bunny-key" aria-label="Relative specular luminance from zero to one or more">
-              <div class="bunny-scale"></div><span>0</span><span>0.1</span><span>1+</span>
+              <div class="bunny-scale" style="--stops: #16112f, #3b186a, #70217d, #aa2f70, #e4554a, #fd9d38, #fff085"></div><span>0</span><span>0.1</span><span>1+</span>
             </div>
           </div>
           <div>
@@ -25,7 +26,7 @@
                 <span class="metric-name" aria-hidden="true">Green–Lagrange strain</span>
                 <span class="metric-short" aria-hidden="true">Strain</span>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-                <select id="bunny-measure" aria-label="Deformation metric">
+                <select id="bunny-measure" aria-label="Deformation metric" disabled>
                   <option>Green–Lagrange strain, ‖E‖</option>
                   <option>Deformation gradient, ‖F‖</option>
                   <option>Right Cauchy–Green tensor, ‖FᵀF‖</option>
@@ -33,13 +34,16 @@
               </div>
             </div>
             <div id="bunny-range" class="bunny-key" aria-label="Green–Lagrange strain magnitude from zero to 0.24 or more">
-              <div class="bunny-scale"></div><span>0</span><span>0.04</span><span>0.24+</span>
+              <div class="bunny-scale" style="--stops: #202757, #334997, #196cac, #008fac, #10b9a3, #8cd762, #ffea55"></div><span>0</span><span>0.04</span><span>0.24+</span>
             </div>
           </div>
         </div>
         <div class="bunny-note">
-          <span id="bunny-help">Drag any bunny to rotate all three.<span class="bunny-sr"> Use the arrow keys to rotate all three views. Home restores the starting angle.</span></span>
-          <button type="button" id="bunny-reset">
+          <span id="bunny-help">
+            <span class="bunny-status">Static preview of all three views.</span>
+            <span class="bunny-drag">Drag any bunny to rotate all three.<span class="bunny-sr"> Use the arrow keys to rotate all three views. Home restores the starting angle.</span></span>
+          </span>
+          <button type="button" id="bunny-reset" disabled>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.6 6.6 0 1 1 .6 5.5M3.9 3.4v5.1h5.2"/></svg>Reset views
           </button>
           <details>

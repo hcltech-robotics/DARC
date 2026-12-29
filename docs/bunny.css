@@ -10,7 +10,11 @@
 }
 .bunny-stage,.bunny-labels { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
 .bunny-stage { position: relative; aspect-ratio: 3.36; isolation: isolate; }
-.bunny-stage canvas { display: block; position: absolute; width: 100%; height: 100%; left: 0; top: 0; z-index: -1; pointer-events: none; }
+.bunny-stage img, .bunny-stage canvas { display: block; position: absolute; width: 100%; height: 100%; left: 0; top: 0; z-index: -1; pointer-events: none; }
+#lacquer[data-preview] :is(.bunny-stage canvas, .bunny-drag, .bunny-choice svg),
+#lacquer:not([data-preview]) :is(.bunny-stage img, .bunny-status) { visibility: hidden; }
+#lacquer[data-preview] :is(.bunny-stage, .bunny-choice) { pointer-events: none; }
+#lacquer[data-preview] .bunny-choice { border-color: transparent; }
 .bunny-stage {
   cursor: grab;
   touch-action: none;
@@ -83,13 +87,15 @@
   grid-template-columns: 1fr 1fr 1fr;
   row-gap: .22rem;
 }
-.bunny-scale { grid-column: 1 / -1; height: 6px; border-radius: 2px; }
+.bunny-scale { grid-column: 1 / -1; height: 6px; border-radius: 2px; background: linear-gradient(to right, var(--stops)); }
 .bunny-key span:first-of-type { text-align: left; }
 .bunny-key span:last-of-type { text-align: right; }
 #bunny-reset { display: inline-flex; align-items: center; gap: .3em; white-space: nowrap; min-height: 44px; margin-left: .84em; vertical-align: middle; }
+#bunny-reset:disabled { color: var(--muted); cursor: default; text-decoration: none; opacity: .6; }
 #bunny-reset svg { width: 1.22rem; height: 1.22rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .bunny-note { position: relative; color: var(--muted); font-size: .88rem; margin-top: .58rem; }
-#bunny-help { vertical-align: middle; }
+#bunny-help { display: inline-grid; vertical-align: middle; }
+#bunny-help > span { grid-area: 1 / 1; }
 .bunny-note details { display: inline; margin: 0; }
 .bunny-note summary { display: inline list-item; margin: 0 0 0 .85em; font-weight: 500; vertical-align: middle; }
 .bunny-note summary:hover { text-decoration: underline; text-underline-offset: .17em; }
@@ -109,7 +115,7 @@
   .metric-short { display: inline; }
   .bunny-key { width: 80%; font-size: .68rem; }
   .bunny-note { font-size: .84rem; margin-top: .9rem; }
-  #bunny-help { display: block; }
+  #bunny-help { display: grid; }
   #bunny-reset { margin-left: 0; }
 }
 @media(max-width:22rem){.bunny-sub {font-size:.73rem}}

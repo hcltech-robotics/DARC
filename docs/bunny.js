@@ -139,14 +139,9 @@
 
   // Identical colour lookups for the plots, the legends and both renderers.
   function palettes() {
-    const stops = [
-      ['16112f','3b186a','70217d','aa2f70','e4554a','fd9d38','fff085'],
-      ['202757','334997','196cac','008fac','10b9a3','8cd762','ffea55']
-    ];
     const colours = new Uint8Array(256*2*3);
-    const bars = figure.querySelectorAll('.bunny-scale');
-    stops.forEach((list, j) => {
-      bars[j].style.backgroundImage = 'linear-gradient(to right, #' + list.join(', #') + ')';
+    figure.querySelectorAll('.bunny-scale').forEach((bar, j) => {
+      const list = bar.style.getPropertyValue('--stops').match(/[0-9a-f]{6}/gi);
       const rgb = list.map(s => s.match(/../g).map(n => parseInt(n,16)));
       for (let i = 0; i < 256; i++) {
         const t = (rgb.length-1)*i/255, a = Math.min(rgb.length-2, Math.floor(t));
@@ -413,6 +408,7 @@
     }
     return (view,frame,moved,measure) => {
       if (!pixels || w*3!==canvas.width || h!==canvas.height) {
+        if (!ctx) throw new Error('Canvas 2D unavailable');
         w=canvas.width/3; h=canvas.height;
         pixels=ctx.createImageData(w*3,h);
         depth=new Float32Array(w*h); hits=new Uint32Array(w*h);
@@ -482,7 +478,7 @@
       schedule();
     }
     function schedule() {
-      if (!ticket && visible && !document.hidden) ticket = requestAnimationFrame(tick);
+      if (draw && !ticket && visible && !document.hidden) ticket = requestAnimationFrame(tick);
     }
     function invalidate() { dirty = true; schedule(); }
     function size() {
@@ -514,8 +510,31 @@
       const res = software ? scale : Math.min(2.5,Math.max(1.5,ratio));
       const w = Math.round(width*res), h = Math.round(height*res);
       if (canvas.width !== w*3 || canvas.height !== h) { canvas.width = w*3; canvas.height = h; }
-      if (moved) model.pose(frame,field.selectedIndex);
-      draw(camera(view,w/h),frame,moved,field.selectedIndex);
+      try {
+        if (moved) model.pose(frame,field.selectedIndex);
+        draw(camera(view,w/h),frame,moved,field.selectedIndex);
+      } catch (e) {
+        // Stop the queued playback loop and restore the metric shown in the still.
+        cancelAnimationFrame(ticket);
+        ticket = 0;
+        drag = null;
+        draw = null;
+        field.selectedIndex = 0;
+        selectField();
+        stage.removeAttribute('tabindex');
+        stage.removeAttribute('aria-label');
+        stage.style.removeProperty('--shadow');
+        field.disabled = one('#bunny-reset').disabled = true;
+        unavailable(e);
+        return;
+      }
+      // Keep the labelled still in place until the renderer has painted a frame.
+      if (figure.hasAttribute('data-preview')) {
+        figure.removeAttribute('data-preview');
+        stage.tabIndex = 0;
+        stage.setAttribute('aria-label','Rotate all three views of the bunny');
+        field.disabled = one('#bunny-reset').disabled = false;
+      }
       rendered = frame;
       dirty = false;
     }
@@ -570,12 +589,13 @@
     renderer();
     field.addEventListener('change',selectField);
     selectField();
-    figure.hidden = false;
     size();
     new ResizeObserver(size).observe(stage);
   }
-  start().catch(e => {
-    figure.hidden = true;
-    console.warn('The interactive bunny requires a current browser.',e);
-  });
+  function unavailable(e) {
+    figure.setAttribute('data-preview','');
+    one('.bunny-status').textContent = 'Interactive views unavailable.';
+    console.warn('Showing the static bunny preview.',e);
+  }
+  start().catch(unavailable);
 })();
