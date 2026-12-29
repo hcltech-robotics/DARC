@@ -29,8 +29,7 @@
   // NeRO lights. Each material has a full and a specular-only response tile.
   let studio, closeDye;
   async function atlas() {
-    const raw=atob(document.getElementById('koi-studio').textContent);
-    const input=Uint8Array.from(raw,c=>c.charCodeAt(0));
+    const input = await figureBytes('koi-studio');
     const stream=new Response(input).body.pipeThrough(new DecompressionStream('deflate'));
     studio=new Uint8Array(await new Response(stream).arrayBuffer());
     const size=960*960*3;
@@ -43,9 +42,7 @@
   // Decode the original control lattice in the local viewing frame. Each
   // vertex remains attached to the same eight nodes throughout the swim.
   async function unpack() {
-    const binary = atob(document.getElementById('koi-data').textContent);
-    const input = new Uint8Array(binary.length);
-    for (let i=0; i<binary.length; i++) input[i] = binary.charCodeAt(i);
+    const input = await figureBytes('koi-data');
     const stream = new Response(input).body.pipeThrough(new DecompressionStream('deflate'));
     const buf = await new Response(stream).arrayBuffer(), head = new DataView(buf);
     const [n,nf,nc,nn,frames,anchor,units] = [4,8,12,16,20,24,28].map(i=>head.getUint32(i,true));

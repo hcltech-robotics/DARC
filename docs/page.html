@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DARC | Deformation–Appearance Reciprocity and Consistency</title>
   <meta name="author" content="Chris von Csefalvay">
-  <meta name="description" content="Which deformations of a material patch account for a change in its specular reflection, and when do they imply the same change in elastic energy?">
+  <meta name="description" content="What can a reflection tell us about how a material deforms and stores elastic energy? Explore DARC’s interactive examples and Lean proofs.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="icon" type="image/svg+xml" href="assets/darc.svg">
+  <link rel="author" href="https://chrisvoncsefalvay.com/">
   <link rel="canonical" href="https://hcltech-robotics.github.io/DARC/">
+  <link rel="sitemap" type="application/xml" href="https://hcltech-robotics.github.io/DARC/sitemap.xml">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="DARC | Deformation–Appearance Reciprocity and Consistency">
-  <meta property="og:description" content="Deformation, specular reflection and the limits of geometric inference. Worked examples and the Lean proofs for DARC I–IV.">
+  <meta property="og:description" content="What can a reflection tell us about how a material deforms and stores elastic energy? Explore DARC’s interactive examples and Lean proofs.">
   <meta property="og:url" content="https://hcltech-robotics.github.io/DARC/">
   <meta property="og:image" content="https://hcltech-robotics.github.io/DARC/assets/DARC-koi-og.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -18,25 +23,67 @@
   <meta property="og:image:alt" content="DARC — Deformation–Appearance Reciprocity and Consistency. Six coloured stress lines curve across a red, white and black koi.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DARC | Deformation–Appearance Reciprocity and Consistency">
-  <meta name="twitter:description" content="Deformation, specular reflection and the limits of geometric inference. Worked examples and the Lean proofs for DARC I–IV.">
+  <meta name="twitter:description" content="What can a reflection tell us about how a material deforms and stores elastic energy? Explore DARC’s interactive examples and Lean proofs.">
   <meta name="twitter:image" content="https://hcltech-robotics.github.io/DARC/assets/DARC-koi-og.jpg">
   <meta name="twitter:image:alt" content="DARC — Deformation–Appearance Reciprocity and Consistency. Six coloured stress lines curve across a red, white and black koi.">
-  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareSourceCode",
-      "name": "DARC: Deformation–Appearance Reciprocity and Consistency",
-      "alternateName": "Deformation–Appearance Reciprocity and Consistency",
-      "url": "https://hcltech-robotics.github.io/DARC/",
-      "codeRepository": "https://github.com/hcltech-robotics/DARC",
-      "programmingLanguage": ["Lean 4", "Python"],
-      "license": "https://github.com/hcltech-robotics/DARC/blob/main/LICENSE",
-      "author": {"@type": "Person", "name": "Chris von Csefalvay", "url": "https://chrisvoncsefalvay.com/"}
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://hcltech-robotics.github.io/DARC/",
+          "url": "https://hcltech-robotics.github.io/DARC/",
+          "name": "DARC | Deformation–Appearance Reciprocity and Consistency",
+          "description": "What can a reflection tell us about how a material deforms and stores elastic energy? Explore DARC’s interactive examples and Lean proofs.",
+          "inLanguage": "en-GB",
+          "author": {"@id": "https://chrisvoncsefalvay.com/#person"},
+          "isAccessibleForFree": true,
+          "mainEntity": {"@id": "https://hcltech-robotics.github.io/DARC/#software"},
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://hcltech-robotics.github.io/DARC/assets/DARC-koi-og.jpg",
+            "width": 1200,
+            "height": 630,
+            "caption": "DARC — Deformation–Appearance Reciprocity and Consistency. Six coloured stress lines curve across a red, white and black koi."
+          },
+          "about": [
+            {"@type": "Thing", "name": "Specular reflection"},
+            {"@type": "Thing", "name": "Elastic deformation"},
+            {"@type": "Thing", "name": "Robotic perception"}
+          ]
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://hcltech-robotics.github.io/DARC/#software",
+          "name": "DARC: Deformation–Appearance Reciprocity and Consistency",
+          "alternateName": "DARC",
+          "description": "Lean proofs and computational checks for Parts I–IV of DARC, covering equivariance, identifiability, optimisation and camera selection.",
+          "url": "https://hcltech-robotics.github.io/DARC/",
+          "codeRepository": "https://github.com/hcltech-robotics/DARC",
+          "programmingLanguage": ["Lean 4", "Python"],
+          "license": "https://github.com/hcltech-robotics/DARC/blob/main/LICENSE",
+          "author": {"@id": "https://chrisvoncsefalvay.com/#person"}
+        },
+        {
+          "@type": "Person",
+          "@id": "https://chrisvoncsefalvay.com/#person",
+          "name": "Chris von Csefalvay",
+          "url": "https://chrisvoncsefalvay.com/",
+          "affiliation": {"@type": "Organization", "name": "HCLTech"}
+        }
+      ]
     }
   </script>
-
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      #overview .levels { display: none; }
+      #overview [role="tabpanel"][hidden] { display: block; }
+      #overview h3 { margin-top: 1.8em; }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip" href="#overview">Skip to overview</a>
@@ -44,18 +91,18 @@
     <header class="publication">
       <h1>DARC</h1>
       <p class="subtitle">Deformation–Appearance Reciprocity and Consistency</p>
-      <p class="author"><a href="https://chrisvoncsefalvay.com/">Chris von Csefalvay</a></p>
+      <p class="author"><a rel="author" href="https://chrisvoncsefalvay.com/">Chris von Csefalvay</a></p>
       <p class="affiliation">HCLTech</p>
       <nav aria-label="Project resources">
         <a href="https://github.com/hcltech-robotics/DARC">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.8-.25.8-.56v-2.16c-3.25.71-3.93-1.37-3.93-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.05 1.79 2.74 1.27 3.41.97.11-.76.41-1.27.74-1.56-2.59-.29-5.32-1.3-5.32-5.76 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.49.12-3.09 0 0 .98-.31 3.2 1.19a11.22 11.22 0 0 1 5.82 0c2.23-1.5 3.21-1.19 3.21-1.19.64 1.6.24 2.79.12 3.09.75.81 1.2 1.85 1.2 3.12 0 4.47-2.73 5.46-5.33 5.75.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
           Code
         </a>
-        <a href="#readme" data-show="readme" aria-haspopup="dialog">
+        <a href="https://github.com/hcltech-robotics/DARC/blob/main/README.md" data-show="readme" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"/></svg>
           README
         </a>
-        <a href="#proofs" data-show="proofs" aria-haspopup="dialog">
+        <a href="https://github.com/hcltech-robotics/DARC/tree/main/formal" data-show="proofs" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>
           Lean proofs
         </a>
@@ -80,6 +127,7 @@
           <button type="button" role="tab" id="tab-math" aria-controls="abstract" aria-selected="false" tabindex="-1">Mathematical summary</button>
         </div>
         <div id="plain" role="tabpanel" aria-labelledby="tab-plain" tabindex="0" hidden>
+          <noscript><h3>In plain terms</h3></noscript>
           <p>Stretch a rubber band between your fingers and hold it still. What makes it spring back when you let go? Your fingers put energy into the band as you stretched it. The energy it stores and can give back as it returns to its usual shape is called <strong>elastic energy</strong>.</p>
           <p>Now draw a square, one centimetre on each side, on a shiny rubber sheet while it is relaxed. You can store energy by stretching the square, squeezing it or sliding its top edge sideways while holding the bottom still. However big or small the square gets, we count the energy in that same piece of rubber. That is what we mean by energy per square centimetre of the relaxed sheet.</p>
           <p>Can pulling the sheet <em>release</em> energy? Suppose the square has already been squeezed to half its width without changing its height. Pull it back to a square and the energy falls to zero in our model. Pull it wider and the energy rises again.</p>
@@ -118,6 +166,7 @@
           <p>The distinction between the last two is particularly important. In one case, the robot should move its camera. In the other, it needs a different kind of evidence altogether.</p>
         </div>
         <div id="account" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+          <noscript><h3>Research overview</h3></noscript>
           <p>The purpose of physical perception is often to establish whether a particular action or conclusion is justified. Reconstructing the complete physical state is one possible means of achieving that purpose.</p>
           <p>But it’s not the only one.</p>
           <p><strong>DARC establishes conditions under which the information required to make a justified mechanical decision is strictly less than the information required to reconstruct the deformation itself.</strong></p>
@@ -155,6 +204,7 @@
           <p>We provide mathematical criteria for making these distinctions under the assumptions of the model. They can be used to assess the behaviour of a candidate optimiser independently of its architecture or training procedure.</p>
         </div>
         <div id="abstract" role="tabpanel" aria-labelledby="tab-math" tabindex="0" hidden>
+          <noscript><h3>Mathematical summary</h3></noscript>
           <p>When is the transformation of a body’s specular light field equivariant with respect to its mechanical deformation?</p>
           <p>We give a local answer for Gaussian attenuation and a Gaussian distribution of facet slopes. Let $C,D$ be successive footprint covariances and $P,Q$ the slope covariances, all positive definite. For relief scale $h>0$ put $K=P^{-1}$ and $L=h^2Q^{-1}$. For an orientation-preserving tangent map $M$ the model gives $D=MCM^\top$ and $L=MKM^\top$. At a prescribed area ratio $a>0$, such a map [[Symmetry.correspondence|exists exactly when]] the determinants of $D,L,D+L$ are $a^2$ times those of $C,K,C+K$, respectively.</p>
           <p>Restrict to $M\in\mathrm{GL}^+(2)$. Make the initial footprint circular and consider $U=C^{-1/2}KC^{-1/2}$. Once the determinant tests pass, a positive eigenvalue gap of $U$ leaves exactly $M$ and $-M$. A zero gap is equivalent to $K=\lambda C$ for $\lambda>0$ and leaves a one-parameter family of rotations in the normalised coordinates. With three ordered, registered views and absolutely calibrated single scattering, conserved integrated attenuation and positive normal stretch without shear, a compatible record determines the signed map [[Signed.signed_observability|exactly when]] the initial tangent–normal covariance vector is nonzero. A zero vector leaves the original ambiguity intact.</p>
@@ -509,7 +559,7 @@
     <section id="verification" class="tinted">
       <div class="prose">
         <h2>Verification</h2>
-        <p>The <a href="#proofs" data-show="proofs" aria-haspopup="dialog">Lean development</a> covers all four parts. It comprises @@COUNT@@ indexed theorems. The proofs assume exact real arithmetic and the measurement and material models set out above.</p>
+        <p>The <a href="https://github.com/hcltech-robotics/DARC/tree/main/formal" data-show="proofs" aria-haspopup="dialog">Lean development</a> covers all four parts. It comprises @@COUNT@@ indexed theorems. The proofs assume exact real arithmetic and the measurement and material models set out above.</p>
         <p>With Lean 4.24.0, Lake, Bash, Git, GNU Coreutils and Python 3.10 or later, run the following command from the root of the combined source archive.</p>
         <pre><code>bash verify.sh --fetch</code></pre>
         <p>Omit <code>--fetch</code> if the pinned dependencies are already available. The verifier checks the source manifests, rebuilds the libraries, reruns the numerical examples, audits the axioms and replays the local declarations in the Lean kernel.</p>
@@ -562,17 +612,17 @@
     </div>
   </dialog>
   <script type="application/json" id="index">@@DB@@</script>
-  <script>@@APP@@</script>
+  <script data-file="app.js">@@APP@@</script>
   <script type="application/octet-stream" id="bunny-data">@@BUNNY-DATA@@</script>
   <script type="x-shader/x-fragment" id="lacquer-fragment">@@LACQUER@@</script>
-  <script>@@BUNNY-JS@@</script>
+  <script data-file="bunny.js">@@BUNNY-JS@@</script>
   <script type="application/octet-stream" id="koi-studio">@@KOI-STUDIO@@</script>
   <script type="application/octet-stream" id="koi-data">@@KOI-DATA@@</script>
-  <script>@@KOI-JS@@</script>
-  <script>@@TURNS-JS@@</script>
-  <script>@@ROPE-JS@@</script>
+  <script data-file="koi.js">@@KOI-JS@@</script>
+  <script data-file="turns.js">@@TURNS-JS@@</script>
+  <script data-file="rope.js">@@ROPE-JS@@</script>
   <script type="application/octet-stream" id="panda-data">@@PANDA-DATA@@</script>
-  <script>@@COPPER-JS@@</script>
-  <script>@@SIGHT-JS@@</script>
+  <script data-file="copper.js">@@COPPER-JS@@</script>
+  <script data-file="sight.js">@@SIGHT-JS@@</script>
 </body>
 </html>

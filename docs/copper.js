@@ -519,7 +519,7 @@
     play.textContent=progress>=1?'Replay':'Play';
   }
   function request() {
-    if(visible && !ticket && !document.hidden) ticket=requestAnimationFrame(tick);
+    if(visible && meshes && !ticket && !document.hidden) ticket=requestAnimationFrame(tick);
   }
   function tick(now) {
     ticket=0;
@@ -579,8 +579,20 @@
     request();
   }).observe(pin);
   addEventListener('resize',()=>{measure();request();});
+  let loading=false;
   new IntersectionObserver(([e])=>{
-    visible=e.isIntersecting;clock=0;request();
+    visible=e.isIntersecting;clock=0;
+    if (visible && !loading) {
+      loading=true;
+      figureBytes('panda-data').then(bytes=>{
+        meshes=unpackPanda(bytes);
+        request();
+      }).catch(error=>{
+        note.textContent='The robot model could not load. Reopen the page to try again.';
+        console.warn('Copper figure unavailable',error);
+      });
+    }
+    request();
   },{rootMargin:'320px 0px'}).observe(pin);
   init();
 })();

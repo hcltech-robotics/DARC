@@ -72,4 +72,14 @@ git add SHA256SUMS
 sh build_site.sh
 ```
 
-The [deployment workflow](../.github/workflows/pages.yml) checks the manifests and publishes the staged page, citation and JPEG cards from `.cache/site/` to the `gh-pages` branch. The Part I films and manuscript material are outside the site.
+### GitHub Pages
+
+The [deployment workflow](../.github/workflows/pages.yml) checks both manifests and runs [publish.py](publish.py) with Python 3.10 or later. This step uses only the standard library. It stages the article, citation, JPEG cards, [sitemap](https://hcltech-robotics.github.io/DARC/sitemap.xml) and supporting files under `.cache/site/` for the `gh-pages` branch. The Part I films and manuscript material stay outside the site.
+
+The hosted page includes the prose, MathML and source links in the first HTML response. All three reading levels remain visible without JavaScript. With JavaScript, selecting a theorem opens the proof reader and loads the index on first use. The knot, koi and arm data load when their figures approach the viewport. The bunny can draw in a worker. The standalone [index.html](index.html) retains its embedded data, scripts and fonts for offline use.
+
+Run the same browser checks against the deployed edition with the following command.
+
+```sh
+python3 docs/check_figures.py --url https://hcltech-robotics.github.io/DARC/
+```

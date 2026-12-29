@@ -43,12 +43,42 @@ if (navigator.clipboard) {
   });
 }
 
+// The standalone file embeds each compressed model. On Pages the same
+// bytes are fetched when the corresponding figure first needs them.
+async function figureBytes(id) {
+  const element = document.getElementById(id);
+  if (!element.dataset.src) {
+    return Uint8Array.from(atob(element.textContent), c => c.charCodeAt(0));
+  }
+  const response = await fetch(element.dataset.src);
+  if (!response.ok) throw new Error(id + ' returned HTTP ' + response.status);
+  return new Uint8Array(await response.arrayBuffer());
+}
+
 const $=id=>document.getElementById(id);
-const theorems=JSON.parse($('index').textContent);
-const registry=new Map(theorems.map(z=>[z.n,z]));
-const users=new Map(theorems.map(z=>[z.n,[]]));
 const romans=['','I','II','III','IV'];
-theorems.forEach(t=>{ t.u.forEach(u=>users.get(u).push(t.n)); t.search=[t.n,t.m,t.s,t.f].join(' ').toLowerCase(); });
+const registry=new Map(), users=new Map();
+let theorems, reading, requestNumber=0;
+
+async function readIndex(){
+  const source=$('index');
+  let rows;
+  if(source.dataset.src){
+    const response=await fetch(source.dataset.src);
+    if(!response.ok) throw new Error('Proof index returned HTTP '+response.status);
+    rows=await response.json();
+  } else {
+    rows=JSON.parse(source.textContent);
+  }
+  for(const t of rows){
+    registry.set(t.n,t);
+    users.set(t.n,[]);
+    t.search=[t.n,t.m,t.s,t.f].join(' ').toLowerCase();
+  }
+  for(const t of rows) for(const u of t.u) users.get(u).push(t.n);
+  theorems=rows;
+  index();
+}
 const escapeText=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const nameWithBreaks=n=>escapeText(n).replaceAll('.', '.<wbr>').replaceAll('_','_<wbr>');
 const link=n=>'<a href="#proof/'+encodeURIComponent(n)+'" data-proof="'+escapeText(n)+'">'+nameWithBreaks(n)+'</a>';
@@ -83,13 +113,33 @@ function showProof(n){
  $('copy-decl').onclick=async()=>{try{await navigator.clipboard.writeText(t.d);$('copy-decl').textContent='Copied'}catch{window.getSelection().selectAllChildren($('source'));$('copy-decl').textContent='Selected for copying'}};
  present('proofs');$('back').focus({preventScroll:true});
 }
+async function openProof(name){
+  const request=++requestNumber;
+  if(!theorems){
+    chooser.hidden=true;
+    detail.hidden=false;
+    detail.textContent='Loading the Lean proofs…';
+    present('proofs');
+    try{
+      reading ??= readIndex();
+      await reading;
+    } catch(error){
+      reading=null;
+      detail.innerHTML='The index could not load. <a href="https://github.com/hcltech-robotics/DARC/tree/main/formal">Read the Lean files on GitHub</a> or reopen the index to try again.';
+      return;
+    }
+    if(request!==requestNumber || !proofs.open)return;
+  }
+  if(name && registry.has(name))showProof(name);
+  else catalogue();
+}
 document.addEventListener('click',evt=>{
  let a=evt.target.closest('a,button'); if(!a)return;
  if(a.hasAttribute('data-dismiss')){a.closest('dialog').close();return}
  if(a.hasAttribute('data-show')||a.hasAttribute('data-proof')){
+ if(evt.ctrlKey||evt.metaKey||evt.shiftKey||evt.altKey)return;
  evt.preventDefault();
- if(a.dataset.proof)showProof(a.dataset.proof);
- else if(a.dataset.show==='proofs')catalogue();
+ if(a.dataset.proof||a.dataset.show==='proofs')openProof(a.dataset.proof);
  else present(a.dataset.show);
  }
 });
@@ -97,11 +147,11 @@ for(const d of document.querySelectorAll('dialog')){
  d.addEventListener('click',e=>{if(e.target===d){const b=d.getBoundingClientRect(); if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)d.close()}});
 }
 function deepLink(){
- const s=location.hash.slice(1);if(s==='proofs')catalogue();
+ const s=location.hash.slice(1);if(s==='proofs')openProof();
  if(s==='readme')present('readme');
- if(s.startsWith('proof/')){try{showProof(decodeURIComponent(s.slice(6)))}catch{}}
+ if(s.startsWith('proof/')){try{openProof(decodeURIComponent(s.slice(6)))}catch{}}
 }
-index();deepLink();window.addEventListener('hashchange',deepLink);
+deepLink();window.addEventListener('hashchange',deepLink);
 
 /* Orthographic surface, with actual positions (w u, v, f(u,v)).
    Tangents (w,0,f_u), (0,1,f_v); the unit normal follows their cross product.

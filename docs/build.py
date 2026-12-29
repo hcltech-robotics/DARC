@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from hashlib import sha256
 from base64 import b64encode
+from urllib.parse import quote
 
 import markdown
 from bs4 import BeautifulSoup
@@ -108,11 +109,18 @@ for path, name in {
     byfile[key] = proof(name)
 
 
+def source_link(n):
+    # The in-page proof reader intercepts these links when scripts are enabled.
+    t = db[n]
+    return ("https://github.com/hcltech-robotics/DARC/blob/main/formal/"
+            + quote(t["f"]) + f'#L{t["a"]}-L{t["b"]}')
+
+
 def ref(match):
     n = proof(match[1])
     return (
-        '<a href="#proof/'
-        + n
+        '<a href="'
+        + source_link(n)
         + '" data-proof="'
         + n
         + '" aria-haspopup="dialog" title="'
@@ -182,6 +190,7 @@ page = re.sub(r"\[\[([^|]+)\|([^\]]+)\]\]", ref, page)
 page = page.replace("@@COMPARE@@", get(dev / "comparison.html"))
 page = make_math(page)
 page = re.sub(r'  <link rel="preload"[^>]*>\s*', "\n", page)
+page = page.replace("assets/darc.svg", uri("image/svg+xml", (base / "darc.svg").read_bytes()))
 css = get(dev / "style.css").replace(
     "assets/geist-latin.woff2", uri("font/woff2", (base / "geist-latin.woff2").read_bytes())
 )
@@ -206,7 +215,7 @@ for a in body.select("a[href]"):
     p = a["href"]
     if p in byfile:
         a["data-proof"] = byfile[p]
-        a["href"] = "#proof/" + byfile[p]
+        a["href"] = source_link(byfile[p])
         a["aria-haspopup"] = "dialog"
     elif p == "CITATION.cff":
         a["href"] = uri("text/plain", (root / "CITATION.cff").read_bytes())
