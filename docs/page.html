@@ -71,10 +71,11 @@
           <button type="button" role="tab" id="tab-math" aria-controls="abstract" aria-selected="false" tabindex="-1">Mathematical summary</button>
         </div>
         <div id="plain" role="tabpanel" aria-labelledby="tab-plain" tabindex="0" hidden>
-          <p>Imagine a robot pulling a shiny sheet of material into place. The sheet has been squeezed out of shape and stores energy, much as a compressed spring does. The robot’s job is to bring that energy below a certain limit.</p>
-          <p>The robot has a camera. It can see the shape of the sheet and how light reflects off it. Does it need to work out exactly how every part of the sheet moved to know whether it has done its job?</p>
-          <p><strong>It turns out that sometimes it can know the answer without ever working that out.</strong></p>
-          <p>We developed a mathematical model of a small patch of material to establish when this is possible. In doing so, we proved five things of practical interest.</p>
+          <p>Stretch a rubber band between your fingers and hold it still. What makes it spring back when you let go? Your fingers put energy into the band as you stretched it. The energy it stores and can give back as it returns to its usual shape is called <strong>elastic energy</strong>.</p>
+          <p>Now draw a square, one centimetre on each side, on a shiny rubber sheet while it is relaxed. You can store energy by stretching the square, squeezing it or sliding its top edge sideways while holding the bottom still. However big or small the square gets, we count the energy in that same piece of rubber. That is what we mean by energy per square centimetre of the relaxed sheet.</p>
+          <p>Can pulling the sheet <em>release</em> energy? Suppose the square has already been squeezed to half its width without changing its height. Pull it back to a square and the energy falls to zero in our model. Pull it wider and the energy rises again.</p>
+          <p>A robot needs to know whether the energy stored in the patch is below a limit. Its camera sees the shape of the patch and how the light reflects off it. Does the robot have to work out exactly how the patch moved?</p>
+          <p><strong>Sometimes the camera can settle the energy question even when several movements look the same.</strong> We proved five things about when this works.</p>
 
           <h3>1. You can watch the whole thing happen and still not know what happened</h3>
           <p>We found <a href="#koi">two ways for the same piece of material to move</a> from exactly the same starting position. In one, it begins to store more energy. In the other, it begins to release energy.</p>
@@ -82,14 +83,14 @@
           <p>You could have a perfect recording, take as many measurements as you like from the same position and give them to the most capable AI imaginable. It would still have to make an assumption about which movement occurred.</p>
 
           <h3>2. It matters what things are made of</h3>
-          <p>Take a sheet of material and squeeze it to half its usual width and half its usual height. Now pull it back to its original width, keeping its height fixed.</p>
+          <p>This time, squeeze the sheet to half its usual width <em>and</em> half its usual height. Now pull it back to its original width, keeping its height fixed.</p>
           <p>For one material, this halves the stored energy. For another, <a href="#poisson">exactly the same movement actually increases it</a>.</p>
           <p>Even if our robot knew precisely how the sheet had moved, it would still need to know something about the material and what shape it had before anyone squeezed it.</p>
 
           <h3>3. You can sometimes answer the question without reconstructing the movement</h3>
           <p>On the other hand, suppose there are a thousand different ways the sheet could have moved, all of which fit what the robot observed.</p>
           <p>If every single one of them leaves the sheet below the permitted energy limit, does it matter which one actually happened?</p>
-          <p>We proved how to calculate the <a href="#energy">highest and lowest possible energies</a> directly from the measurements, even when there are infinitely many possible movements. The robot can therefore establish whether it has met its objective without reconstructing the movement.</p>
+          <p>Each possible movement leaves some amount of elastic energy in the patch. We proved how to calculate the <a href="#energy">smallest and largest of those amounts</a> directly from the measurements. If even the largest is below the limit, the robot knows it has succeeded.</p>
 
           <h3>4. Where you put the camera depends on what you want to know</h3>
           <p>Suppose the robot still cannot tell whether it has succeeded. Where should it move its camera next?</p>

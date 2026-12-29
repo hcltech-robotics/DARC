@@ -3,7 +3,7 @@
   const motion=@@PANDA-PATH@@;
   const mm=3.5; // millimetres per display unit
   const jaw=6;  // each finger opens 6 mm around a 12 mm lug
-  const finishPanda=[[233,236,241,28],[198,205,214,35],[22,25,31,27],
+  const finishPanda=[[233,236,241,35],[198,205,214,41],[21,25,33,31],
                      [84,215,159,48],[76,186,225,46]];
   let meshes;
   function unpackPanda() {
@@ -29,9 +29,13 @@
 
   // Interpolate joint angles, then compose the actual rigid link transforms.
   // Every keyframe stores seven angles followed by their interval tangents.
-  function pandaPose(side,direction,feed) {
-    const path=direction>0?motion.arch:motion.trough;
-    const step=feed/(direction>0?106:firstContact)*(path.length-1);
+  function pandaPose(side,angle,direction,feed) {
+    // The bend runs from trough through flat to arch. Its endpoints
+    // are the first poses of the two straight feed paths.
+    const bending=angle<bend;
+    const path=bending?motion.bend:direction>0?motion.arch:motion.trough;
+    const fraction=bending?(1+direction*angle/bend)/2:feed/(direction>0?fullFeed:firstContact);
+    const step=fraction*(path.length-1);
     const i=min(path.length-2,Math.floor(step)), t=step-i, u=1-t;
     const a=path[i], b=path[i+1];
     const q=a.slice(0,7).map((v,j)=>u*u*((1+2*t)*v+t*a[j+7])+t*t*((1+2*u)*b[j]-u*b[j+7]));
@@ -66,13 +70,18 @@
       const nx=p*u[0]+r*v[0]+s*w[0], ny=p*u[1]+r*v[1]+s*w[1], nz=p*u[2]+r*v[2]+s*w[2];
       const m=finishPanda[points[j+6]], eye=max(0,nz*S-ny*C);
       const rim=max(0,.8*nx+.32*ny+.5*nz), key=max(0,-.47*nx-.48*ny+.74*nz);
-      const light=(.44+.17*nz+.39*key+.24*rim)*min(1,.58+.012*(z-motion.base[2]/mm));
+      const light=(.46+.10*nz+.43*key+.19*rim)*min(1,.70+.012*(z-motion.base[2]/mm));
       const rx=2*eye*nx, ry=2*eye*ny+C, rz=2*eye*nz-S;
-      const shine=m[3]*(.86*exp(-((rx+.5)**2)*13)+.65*exp(-((ry+.21)**2)*24)
-                        +.65*exp(-((rx-.76)**2)*34)+.78*(1-eye)**4)*(.75+.25*rz);
+      const shine=m[3]*(.76*exp(-((rx+.5)**2)*13)+.63*exp(-((ry+.21)**2)*24)
+                        +.77*exp(-((rx-.76)**2)*34)+.69*(1-eye)**4)*(.75+.25*rz);
+      // A warm fill on the inward faces of the grippers, cool skylight in shadow.
+      const warm=max(0,1-abs(abs(x)-span)/65-abs(z)/88)*max(0,-nx*Math.sign(x)-.6*nz);
+      const cool=1-light;
       const pt=projected[i];
       pt[0]=W/2+scale*x; pt[1]=cy-scale*(S*y+C*z); pt[2]=-C*y+S*z;
-      pt[3]=m[0]*light+shine; pt[4]=m[1]*light+shine; pt[5]=m[2]*light+shine+6*(1-light);
+      pt[3]=m[0]*light+shine+34*warm;
+      pt[4]=m[1]*light+shine+12*warm+6*cool;
+      pt[5]=m[2]*light+shine+18*cool;
     }
     for(let i=0;i<index.length;i+=3) {
       const a=projected[index[i]], p=projected[index[i+1]], q=projected[index[i+2]];
@@ -84,17 +93,24 @@
   // long axis follows the surface normal, so the flange offset changes sign in x.
   function robot(side,angle,direction,feed,reveal) {
     if (!meshes) meshes=unpackPanda();
-    const frames=pandaPose(side,direction,feed);
+    const frames=pandaPose(side,angle,direction,feed);
     const [x,y,z]=mul(frames[0][3],1/mm);
     const plate=x+12*side;
-    shadow(plate,y,z-5,65,36,.52*reveal);
-    shadow(x*.86,y*.54,z,112,54,.21*reveal);
+    footing(plate,y,39,33,reveal);
+    // Project the moving elbow and wrist onto the bench. Higher links
+    // cast softer shadows further from the key light.
+    for(const i of [4,6,8]) {
+      const [px,py,pz]=mul(frames[i][3],1/mm), h=pz-floor;
+      const radius=42+.36*h;
+      shadow(px+.16*h,py+.12*h,floor,radius,radius,.07*reveal);
+    }
     box([plate,y,z-3.5],X,Y,Z,39,33,2,carbon);
     box([plate,y,z-.75],X,Y,Z,39,33,.75,alloy);
     for(const dx of [-34,34]) for (const dy of [-28,28]) screw([plate+dx,y+dy,z],Z,1.8);
     const tangent=[side*cos(angle),0,-direction*sin(angle)];
     const normal=[side*direction*sin(angle),0,cos(angle)];
-    const pt=(a,h)=>add([side*span,feed-60,0],add(mul(tangent,a/mm),mul(normal,h/mm)));
+    const edge=[side*L*sinc(angle),feed-60,0];
+    const pt=(a,h)=>add(edge,add(mul(tangent,a/mm),mul(normal,h/mm)));
     const clamp=(a,h,l,r,t,m)=>box(pt(a,h),tangent,Y,normal,l/mm,r/mm,t/mm,m);
     clamp(1,5,23,39,5,graphite);
     clamp(1,-9,23,39,5,carbon);

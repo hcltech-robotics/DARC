@@ -46,6 +46,22 @@
   #press { font-size: .79rem; }
   .press-chapters { gap: .78em; }
 }
+@media (orientation: landscape) and (max-height: 32rem) {
+  #press {
+    --scene: min(68rem, calc(100vw - 1.35rem), calc(205svh - 3rem));
+    font-size: .86rem;
+  }
+  .press-pin {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(11rem, 28vw, 15rem);
+    align-items: center;
+  }
+  .press-bar, .press-control { grid-column: 1 / -1; }
+  .press-frame { grid-area: 2 / 1; padding-top: 1.6rem; }
+  .press-frame canvas { aspect-ratio: 2.05; }
+  .press-view, .press-reading { top: .45rem; }
+  #press-note { grid-area: 2 / 2; min-height: 0; padding: .6rem 1rem; border-left: 1px solid var(--line); }
+}
 @media print {
   #press[data-follow]::after, .press-control, .press-bar { display: none; }
   #press[data-follow] .press-pin { position: static; }
