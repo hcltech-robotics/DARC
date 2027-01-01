@@ -2,7 +2,7 @@
 
 **Deformation–Appearance Reciprocity and Consistency**
 
-[Chris von Csefalvay](https://chrisvoncsefalvay.com/) · HCLTech · [Project page](https://hcltech-robotics.github.io/DARC/) · [MIT licence](LICENSE) · [Citation](CITATION.cff)
+[Chris von Csefalvay](https://chrisvoncsefalvay.com/), Pranav Doma, Achyuthan Unni Krishnan, Tamás Földi · HCLTech · [Project page](https://hcltech-robotics.github.io/DARC/) · [MIT licence](LICENSE) · [Citation](CITATION.cff)
 
 **TL;DR** We prove that a single observation of a change in specular reflection need not identify the underlying mechanics. Even the complete optical history in our model can leave open whether elastic energy is rising or falling. Given the material law and reference state, we establish when further views can settle a mechanical question and how many are needed. We then show that some mechanical questions can be answered directly in observation space, with **strictly less information** than is required to reconstruct the body’s deformation.
 

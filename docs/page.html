@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DARC | Deformation–Appearance Reciprocity and Consistency</title>
   <meta name="author" content="Chris von Csefalvay">
+  <meta name="author" content="Pranav Doma">
+  <meta name="author" content="Achyuthan Unni Krishnan">
+  <meta name="author" content="Tamás Földi">
   <meta name="description" content="What can a reflection tell us about how a material deforms and stores elastic energy? Explore DARC’s interactive examples and Lean proofs.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="icon" type="image/svg+xml" href="assets/darc.svg">
@@ -37,7 +40,12 @@
           "name": "DARC | Deformation–Appearance Reciprocity and Consistency",
           "description": "What can a reflection tell us about how a material deforms and stores elastic energy? Explore DARC’s interactive examples and Lean proofs.",
           "inLanguage": "en-GB",
-          "author": {"@id": "https://chrisvoncsefalvay.com/#person"},
+          "author": [
+            {"@id": "https://chrisvoncsefalvay.com/#person"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#pranav-doma"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#achyuthan-unni-krishnan"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#tamas-foldi"}
+          ],
           "isAccessibleForFree": true,
           "mainEntity": {"@id": "https://hcltech-robotics.github.io/DARC/#software"},
           "primaryImageOfPage": {
@@ -63,13 +71,36 @@
           "codeRepository": "https://github.com/hcltech-robotics/DARC",
           "programmingLanguage": ["Lean 4", "Python"],
           "license": "https://github.com/hcltech-robotics/DARC/blob/main/LICENSE",
-          "author": {"@id": "https://chrisvoncsefalvay.com/#person"}
+          "author": [
+            {"@id": "https://chrisvoncsefalvay.com/#person"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#pranav-doma"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#achyuthan-unni-krishnan"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#tamas-foldi"}
+          ]
         },
         {
           "@type": "Person",
           "@id": "https://chrisvoncsefalvay.com/#person",
           "name": "Chris von Csefalvay",
           "url": "https://chrisvoncsefalvay.com/",
+          "affiliation": {"@type": "Organization", "name": "HCLTech"}
+        },
+        {
+          "@type": "Person",
+          "@id": "https://hcltech-robotics.github.io/DARC/#pranav-doma",
+          "name": "Pranav Doma",
+          "affiliation": {"@type": "Organization", "name": "HCLTech"}
+        },
+        {
+          "@type": "Person",
+          "@id": "https://hcltech-robotics.github.io/DARC/#achyuthan-unni-krishnan",
+          "name": "Achyuthan Unni Krishnan",
+          "affiliation": {"@type": "Organization", "name": "HCLTech"}
+        },
+        {
+          "@type": "Person",
+          "@id": "https://hcltech-robotics.github.io/DARC/#tamas-foldi",
+          "name": "Tamás Földi",
           "affiliation": {"@type": "Organization", "name": "HCLTech"}
         }
       ]
@@ -91,7 +122,7 @@
     <header class="publication">
       <h1>DARC</h1>
       <p class="subtitle">Deformation–Appearance Reciprocity and Consistency</p>
-      <p class="author"><a rel="author" href="https://chrisvoncsefalvay.com/">Chris von Csefalvay</a></p>
+      <p class="author"><a rel="author" href="https://chrisvoncsefalvay.com/">Chris von Csefalvay</a>, <span>Pranav Doma</span>, <span>Achyuthan Unni Krishnan</span>, <span>Tamás Földi</span></p>
       <p class="affiliation">HCLTech</p>
       <nav aria-label="Project resources">
         <a href="https://github.com/hcltech-robotics/DARC">
@@ -574,7 +605,8 @@
           <button id="copy" type="button" aria-live="polite" hidden>Copy BibTeX</button>
         </div>
         <pre><code id="bibtex">@software{voncsefalvay2026darc,
-  author = {von Csefalvay, Chris},
+  author = {von Csefalvay, Chris and Doma, Pranav and
+            Unni Krishnan, Achyuthan and Földi, Tamás},
   title  = {{DARC}: Deformation–Appearance Reciprocity
             and Consistency},
   year   = {2026},

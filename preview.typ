@@ -1,5 +1,5 @@
 #import "figures/style.typ": descriptions, ink, accent, rule, muted
-#set document(title: "DARC I · On the correspondence between mechanical deformation and specular light transport", author: "Chris von Csefalvay", description: "Deformation–Appearance Reciprocity and Consistency. Equivariance, consistency and relative strain.")
+#set document(title: "DARC I · On the correspondence between mechanical deformation and specular light transport", author: ("Chris von Csefalvay", "Pranav Doma", "Achyuthan Unni Krishnan", "Tamás Földi"), description: "Deformation–Appearance Reciprocity and Consistency. Equivariance, consistency and relative strain.")
 #set page(paper: "a3", flipped: true, margin: (x: 51pt, y: 35pt), fill: white)
 #set text(font: "Geist", size: 11.3pt, fill: ink, lang: "en", region: "GB")
 #set par(leading: .48em, spacing: .45em)
@@ -9,7 +9,7 @@
 #v(8pt)
 #text(weight: "semibold", size: 26.5pt)[On the correspondence between mechanical \ deformation and specular light transport]
 #v(7pt)
-#text(weight: "medium", size: 12.4pt, fill: accent)[Chris von Csefalvay] #h(1fr) #text(fill: muted, size: 10.2pt)[Lean 4.24.0 #h(6pt) · #h(6pt) Synthetic observations #h(6pt) · #h(6pt) MIT licence]
+#text(weight: "medium", size: 12.4pt, fill: accent)[Chris von Csefalvay, Pranav Doma, Achyuthan Unni Krishnan, Tamás Földi] #h(1fr) #text(fill: muted, size: 10.2pt)[Lean 4.24.0 #h(6pt) · #h(6pt) Synthetic observations #h(6pt) · #h(6pt) MIT licence]
 #v(10pt)
 #let panel(n, name, caption, h, extra: none) = block(width: 100%, [
   #line(length: 100%, stroke: 0.65pt + rule)

@@ -5,5 +5,15 @@ type: software
 authors:
   - given-names: "Chris"
     family-names: "von Csefalvay"
+    affiliation: "HCLTech"
+  - given-names: "Pranav"
+    family-names: "Doma"
+    affiliation: "HCLTech"
+  - given-names: "Achyuthan"
+    family-names: "Unni Krishnan"
+    affiliation: "HCLTech"
+  - given-names: "Tamás"
+    family-names: "Földi"
+    affiliation: "HCLTech"
 license: MIT
 repository-code: "https://github.com/hcltech-robotics/DARC"

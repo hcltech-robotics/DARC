@@ -51,6 +51,7 @@ h1 {
 
 .subtitle { margin: .85rem auto 0; font-size: clamp(1.38rem, 2.65vw, 2.1rem); font-weight: 510; letter-spacing: -.038em; }
 .author { margin-top: 1.55rem; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
+.author > * { white-space: nowrap; }
 .affiliation { margin: .22rem 0 0; color: var(--muted); line-height: 1.4; }
 nav { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-top: 1.55rem; }
 nav a {
