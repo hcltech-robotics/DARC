@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DARC | Deformation–Appearance Reciprocity and Consistency</title>
   <meta name="author" content="Chris von Csefalvay">
+  <meta name="author" content="Pranav Doma">
+  <meta name="author" content="Achyuthan Unni Krishnan">
+  <meta name="author" content="Tamás Földi">
   <meta name="description" content="What can a reflection tell us about how a material deforms and stores elastic energy? Explore DARC’s interactive examples and Lean proofs.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="icon" type="image/svg+xml" href="assets/darc.svg?v=5b4f9bd07d4b">
@@ -37,7 +40,12 @@
           "name": "DARC | Deformation–Appearance Reciprocity and Consistency",
           "description": "What can a reflection tell us about how a material deforms and stores elastic energy? Explore DARC’s interactive examples and Lean proofs.",
           "inLanguage": "en-GB",
-          "author": {"@id": "https://chrisvoncsefalvay.com/#person"},
+          "author": [
+            {"@id": "https://chrisvoncsefalvay.com/#person"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#pranav-doma"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#achyuthan-unni-krishnan"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#tamas-foldi"}
+          ],
           "isAccessibleForFree": true,
           "mainEntity": {"@id": "https://hcltech-robotics.github.io/DARC/#software"},
           "primaryImageOfPage": {
@@ -63,13 +71,36 @@
           "codeRepository": "https://github.com/hcltech-robotics/DARC",
           "programmingLanguage": ["Lean 4", "Python"],
           "license": "https://github.com/hcltech-robotics/DARC/blob/main/LICENSE",
-          "author": {"@id": "https://chrisvoncsefalvay.com/#person"}
+          "author": [
+            {"@id": "https://chrisvoncsefalvay.com/#person"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#pranav-doma"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#achyuthan-unni-krishnan"},
+            {"@id": "https://hcltech-robotics.github.io/DARC/#tamas-foldi"}
+          ]
         },
         {
           "@type": "Person",
           "@id": "https://chrisvoncsefalvay.com/#person",
           "name": "Chris von Csefalvay",
           "url": "https://chrisvoncsefalvay.com/",
+          "affiliation": {"@type": "Organization", "name": "HCLTech"}
+        },
+        {
+          "@type": "Person",
+          "@id": "https://hcltech-robotics.github.io/DARC/#pranav-doma",
+          "name": "Pranav Doma",
+          "affiliation": {"@type": "Organization", "name": "HCLTech"}
+        },
+        {
+          "@type": "Person",
+          "@id": "https://hcltech-robotics.github.io/DARC/#achyuthan-unni-krishnan",
+          "name": "Achyuthan Unni Krishnan",
+          "affiliation": {"@type": "Organization", "name": "HCLTech"}
+        },
+        {
+          "@type": "Person",
+          "@id": "https://hcltech-robotics.github.io/DARC/#tamas-foldi",
+          "name": "Tamás Földi",
           "affiliation": {"@type": "Organization", "name": "HCLTech"}
         }
       ]
@@ -130,6 +161,7 @@ h1 {
 
 .subtitle { margin: .85rem auto 0; font-size: clamp(1.38rem, 2.65vw, 2.1rem); font-weight: 510; letter-spacing: -.038em; }
 .author { margin-top: 1.55rem; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
+.author > * { white-space: nowrap; }
 .affiliation { margin: .22rem 0 0; color: var(--muted); line-height: 1.4; }
 nav { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-top: 1.55rem; }
 nav a {
@@ -1508,7 +1540,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <header class="publication">
       <h1>DARC</h1>
       <p class="subtitle">Deformation–Appearance Reciprocity and Consistency</p>
-      <p class="author"><a rel="author" href="https://chrisvoncsefalvay.com/">Chris von Csefalvay</a></p>
+      <p class="author"><a rel="author" href="https://chrisvoncsefalvay.com/">Chris von Csefalvay</a>, <span>Pranav Doma</span>, <span>Achyuthan Unni Krishnan</span>, <span>Tamás Földi</span></p>
       <p class="affiliation">HCLTech</p>
       <nav aria-label="Project resources">
         <a href="https://github.com/hcltech-robotics/DARC">
@@ -2353,11 +2385,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="prose">
         <h2>Citation</h2>
         <div class="citation-links">
-          <a href="data:text/plain;base64,Y2ZmLXZlcnNpb246IDEuMi4wCm1lc3NhZ2U6ICJQbGVhc2UgY2l0ZSBEQVJDIGFzIGZvbGxvd3MuIgp0aXRsZTogIkRBUkM6IERlZm9ybWF0aW9u4oCTQXBwZWFyYW5jZSBSZWNpcHJvY2l0eSBhbmQgQ29uc2lzdGVuY3kiCnR5cGU6IHNvZnR3YXJlCmF1dGhvcnM6CiAgLSBnaXZlbi1uYW1lczogIkNocmlzIgogICAgZmFtaWx5LW5hbWVzOiAidm9uIENzZWZhbHZheSIKbGljZW5zZTogTUlUCnJlcG9zaXRvcnktY29kZTogImh0dHBzOi8vZ2l0aHViLmNvbS9oY2x0ZWNoLXJvYm90aWNzL0RBUkMiCg==" download="CITATION.cff">Download CITATION.cff</a>
+          <a href="data:text/plain;base64,Y2ZmLXZlcnNpb246IDEuMi4wCm1lc3NhZ2U6ICJQbGVhc2UgY2l0ZSBEQVJDIGFzIGZvbGxvd3MuIgp0aXRsZTogIkRBUkM6IERlZm9ybWF0aW9u4oCTQXBwZWFyYW5jZSBSZWNpcHJvY2l0eSBhbmQgQ29uc2lzdGVuY3kiCnR5cGU6IHNvZnR3YXJlCmF1dGhvcnM6CiAgLSBnaXZlbi1uYW1lczogIkNocmlzIgogICAgZmFtaWx5LW5hbWVzOiAidm9uIENzZWZhbHZheSIKICAgIGFmZmlsaWF0aW9uOiAiSENMVGVjaCIKICAtIGdpdmVuLW5hbWVzOiAiUHJhbmF2IgogICAgZmFtaWx5LW5hbWVzOiAiRG9tYSIKICAgIGFmZmlsaWF0aW9uOiAiSENMVGVjaCIKICAtIGdpdmVuLW5hbWVzOiAiQWNoeXV0aGFuIgogICAgZmFtaWx5LW5hbWVzOiAiVW5uaSBLcmlzaG5hbiIKICAgIGFmZmlsaWF0aW9uOiAiSENMVGVjaCIKICAtIGdpdmVuLW5hbWVzOiAiVGFtw6FzIgogICAgZmFtaWx5LW5hbWVzOiAiRsO2bGRpIgogICAgYWZmaWxpYXRpb246ICJIQ0xUZWNoIgpsaWNlbnNlOiBNSVQKcmVwb3NpdG9yeS1jb2RlOiAiaHR0cHM6Ly9naXRodWIuY29tL2hjbHRlY2gtcm9ib3RpY3MvREFSQyIK" download="CITATION.cff">Download CITATION.cff</a>
           <button id="copy" type="button" aria-live="polite" hidden>Copy BibTeX</button>
         </div>
         <pre><code id="bibtex">@software{voncsefalvay2026darc,
-  author = {von Csefalvay, Chris},
+  author = {von Csefalvay, Chris and Doma, Pranav and
+            Unni Krishnan, Achyuthan and Földi, Tamás},
   title  = {{DARC}: Deformation–Appearance Reciprocity
             and Consistency},
   year   = {2026},
@@ -2377,7 +2410,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="paper">
       <h2>DARC</h2>
 <p><strong>Deformation–Appearance Reciprocity and Consistency</strong></p>
-<p><a href="https://chrisvoncsefalvay.com/" rel="noreferrer noopener" target="_blank">Chris von Csefalvay</a> · HCLTech · <a href="https://hcltech-robotics.github.io/DARC/" rel="noreferrer noopener" target="_blank">Project page</a> · <a href="https://github.com/hcltech-robotics/DARC/blob/main/LICENSE" rel="noreferrer noopener" target="_blank">MIT licence</a> · <a download="CITATION.cff" href="data:text/plain;base64,Y2ZmLXZlcnNpb246IDEuMi4wCm1lc3NhZ2U6ICJQbGVhc2UgY2l0ZSBEQVJDIGFzIGZvbGxvd3MuIgp0aXRsZTogIkRBUkM6IERlZm9ybWF0aW9u4oCTQXBwZWFyYW5jZSBSZWNpcHJvY2l0eSBhbmQgQ29uc2lzdGVuY3kiCnR5cGU6IHNvZnR3YXJlCmF1dGhvcnM6CiAgLSBnaXZlbi1uYW1lczogIkNocmlzIgogICAgZmFtaWx5LW5hbWVzOiAidm9uIENzZWZhbHZheSIKbGljZW5zZTogTUlUCnJlcG9zaXRvcnktY29kZTogImh0dHBzOi8vZ2l0aHViLmNvbS9oY2x0ZWNoLXJvYm90aWNzL0RBUkMiCg==">Citation</a></p>
+<p><a href="https://chrisvoncsefalvay.com/" rel="noreferrer noopener" target="_blank">Chris von Csefalvay</a>, Pranav Doma, Achyuthan Unni Krishnan, Tamás Földi · HCLTech · <a href="https://hcltech-robotics.github.io/DARC/" rel="noreferrer noopener" target="_blank">Project page</a> · <a href="https://github.com/hcltech-robotics/DARC/blob/main/LICENSE" rel="noreferrer noopener" target="_blank">MIT licence</a> · <a download="CITATION.cff" href="data:text/plain;base64,Y2ZmLXZlcnNpb246IDEuMi4wCm1lc3NhZ2U6ICJQbGVhc2UgY2l0ZSBEQVJDIGFzIGZvbGxvd3MuIgp0aXRsZTogIkRBUkM6IERlZm9ybWF0aW9u4oCTQXBwZWFyYW5jZSBSZWNpcHJvY2l0eSBhbmQgQ29uc2lzdGVuY3kiCnR5cGU6IHNvZnR3YXJlCmF1dGhvcnM6CiAgLSBnaXZlbi1uYW1lczogIkNocmlzIgogICAgZmFtaWx5LW5hbWVzOiAidm9uIENzZWZhbHZheSIKICAgIGFmZmlsaWF0aW9uOiAiSENMVGVjaCIKICAtIGdpdmVuLW5hbWVzOiAiUHJhbmF2IgogICAgZmFtaWx5LW5hbWVzOiAiRG9tYSIKICAgIGFmZmlsaWF0aW9uOiAiSENMVGVjaCIKICAtIGdpdmVuLW5hbWVzOiAiQWNoeXV0aGFuIgogICAgZmFtaWx5LW5hbWVzOiAiVW5uaSBLcmlzaG5hbiIKICAgIGFmZmlsaWF0aW9uOiAiSENMVGVjaCIKICAtIGdpdmVuLW5hbWVzOiAiVGFtw6FzIgogICAgZmFtaWx5LW5hbWVzOiAiRsO2bGRpIgogICAgYWZmaWxpYXRpb246ICJIQ0xUZWNoIgpsaWNlbnNlOiBNSVQKcmVwb3NpdG9yeS1jb2RlOiAiaHR0cHM6Ly9naXRodWIuY29tL2hjbHRlY2gtcm9ib3RpY3MvREFSQyIK">Citation</a></p>
 <p><strong>TL;DR</strong> We prove that a single observation of a change in specular reflection need not identify the underlying mechanics. Even the complete optical history in our model can leave open whether elastic energy is rising or falling. Given the material law and reference state, we establish when further views can settle a mechanical question and how many are needed. We then show that some mechanical questions can be answered directly in observation space, with <strong>strictly less information</strong> than is required to reconstruct the body’s deformation.</p>
 <p>When is the transformation of a body’s specular light field equivariant with respect to its mechanical deformation? Our ordinary experience dictates that physical change results in optical change. Yet this does not always have to be the case.</p>
 <p>DARC is a broad research programme that originally arose as part of our work to close what is known as the sim-to-real gap. Humans and models alike rely on specularity and its well known connection to deformation to make inferences about the forces acting in and on the body.</p>
@@ -2419,7 +2452,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <p>With the pinned dependencies already available, use <code>bash verify.sh</code>. The <a href="https://github.com/hcltech-robotics/DARC/blob/main/VERIFICATION.md" rel="noreferrer noopener" target="_blank">verification record</a> covers the four theorem indexes, the numerical examples, the axiom audit and the kernel replay. The script inside <code>formal/</code> is the original Part I verifier.</p>
 <p>For all four parts use <code>import DARCIV</code>. The earlier entry points <code>DARC</code>, <code>DARCOptics</code>, <code>DARCII</code> and <code>DARCIII</code> remain available.</p>
 <p>© 2026 Chris von Csefalvay. The MIT licence grants no rights to HCLTech marks.</p>
-      <p><a id="download-readme" href="data:text/markdown;base64,IyBEQVJDCgoqKkRlZm9ybWF0aW9u4oCTQXBwZWFyYW5jZSBSZWNpcHJvY2l0eSBhbmQgQ29uc2lzdGVuY3kqKgoKW0NocmlzIHZvbiBDc2VmYWx2YXldKGh0dHBzOi8vY2hyaXN2b25jc2VmYWx2YXkuY29tLykgwrcgSENMVGVjaCDCtyBbUHJvamVjdCBwYWdlXShodHRwczovL2hjbHRlY2gtcm9ib3RpY3MuZ2l0aHViLmlvL0RBUkMvKSDCtyBbTUlUIGxpY2VuY2VdKExJQ0VOU0UpIMK3IFtDaXRhdGlvbl0oQ0lUQVRJT04uY2ZmKQoKKipUTDtEUioqIFdlIHByb3ZlIHRoYXQgYSBzaW5nbGUgb2JzZXJ2YXRpb24gb2YgYSBjaGFuZ2UgaW4gc3BlY3VsYXIgcmVmbGVjdGlvbiBuZWVkIG5vdCBpZGVudGlmeSB0aGUgdW5kZXJseWluZyBtZWNoYW5pY3MuIEV2ZW4gdGhlIGNvbXBsZXRlIG9wdGljYWwgaGlzdG9yeSBpbiBvdXIgbW9kZWwgY2FuIGxlYXZlIG9wZW4gd2hldGhlciBlbGFzdGljIGVuZXJneSBpcyByaXNpbmcgb3IgZmFsbGluZy4gR2l2ZW4gdGhlIG1hdGVyaWFsIGxhdyBhbmQgcmVmZXJlbmNlIHN0YXRlLCB3ZSBlc3RhYmxpc2ggd2hlbiBmdXJ0aGVyIHZpZXdzIGNhbiBzZXR0bGUgYSBtZWNoYW5pY2FsIHF1ZXN0aW9uIGFuZCBob3cgbWFueSBhcmUgbmVlZGVkLiBXZSB0aGVuIHNob3cgdGhhdCBzb21lIG1lY2hhbmljYWwgcXVlc3Rpb25zIGNhbiBiZSBhbnN3ZXJlZCBkaXJlY3RseSBpbiBvYnNlcnZhdGlvbiBzcGFjZSwgd2l0aCAqKnN0cmljdGx5IGxlc3MgaW5mb3JtYXRpb24qKiB0aGFuIGlzIHJlcXVpcmVkIHRvIHJlY29uc3RydWN0IHRoZSBib2R54oCZcyBkZWZvcm1hdGlvbi4KCldoZW4gaXMgdGhlIHRyYW5zZm9ybWF0aW9uIG9mIGEgYm9keeKAmXMgc3BlY3VsYXIgbGlnaHQgZmllbGQgZXF1aXZhcmlhbnQgd2l0aCByZXNwZWN0IHRvIGl0cyBtZWNoYW5pY2FsIGRlZm9ybWF0aW9uPyBPdXIgb3JkaW5hcnkgZXhwZXJpZW5jZSBkaWN0YXRlcyB0aGF0IHBoeXNpY2FsIGNoYW5nZSByZXN1bHRzIGluIG9wdGljYWwgY2hhbmdlLiBZZXQgdGhpcyBkb2VzIG5vdCBhbHdheXMgaGF2ZSB0byBiZSB0aGUgY2FzZS4KCkRBUkMgaXMgYSBicm9hZCByZXNlYXJjaCBwcm9ncmFtbWUgdGhhdCBvcmlnaW5hbGx5IGFyb3NlIGFzIHBhcnQgb2Ygb3VyIHdvcmsgdG8gY2xvc2Ugd2hhdCBpcyBrbm93biBhcyB0aGUgc2ltLXRvLXJlYWwgZ2FwLiBIdW1hbnMgYW5kIG1vZGVscyBhbGlrZSByZWx5IG9uIHNwZWN1bGFyaXR5IGFuZCBpdHMgd2VsbCBrbm93biBjb25uZWN0aW9uIHRvIGRlZm9ybWF0aW9uIHRvIG1ha2UgaW5mZXJlbmNlcyBhYm91dCB0aGUgZm9yY2VzIGFjdGluZyBpbiBhbmQgb24gdGhlIGJvZHkuCgpBIHNpbXVsYXRvciBjYW4gcHJlZGljdCBob3cgYSBwYXRjaOKAmXMgY2FsaWJyYXRlZCByZWZsZWN0aW9uIGNoYW5nZXMgZnJvbSBpdHMgZGVmb3JtYXRpb24gYW5kIHRoZSBjaGFuZ2UgaW4gaXRzIG1pY3Jvc2NvcGljIHJlbGllZi4gSW4gcmV2ZXJzZSwgc2V2ZXJhbCBkZWZvcm1hdGlvbnMgbWF5IGFjY291bnQgZm9yIHRoZSBzYW1lIHJlYWRpbmdzLgoKVGFrZSBhIHNoZWV0IGNvbXByZXNzZWQgdG8gaGFsZiBpdHMgcmVsYXhlZCBkaW1lbnNpb25zIGluIGJvdGggZGlyZWN0aW9ucy4gQWZ0ZXIgYW4gdW5rbm93biB0dXJuLCBkb3VibGUgaXRzIHdpZHRoLiBUaGUgc2hlZXQgcmV0YWlucyBoYWxmIGl0cyBpbml0aWFsIHN0cmV0Y2hpbmcgZW5lcmd5IGF0IHplcm8gUG9pc3NvbiByYXRpbyBhbmQgdHdvIGZpZnRocyBhdCBhIHJhdGlvIG9mIDEvNC4gRm9yIHJhdGlvcyBiZWxvdyDiiJIxLzIgdGhlIHB1bGwgYWRkcyBlbmVyZ3kuIFtUcnkgdGhlIHNhbWUgcHVsbCB3aXRoIGRpZmZlcmVudCBtYXRlcmlhbHNdKGh0dHBzOi8vaGNsdGVjaC1yb2JvdGljcy5naXRodWIuaW8vREFSQy8jcG9pc3Nvbikgb3Igc2VlIHRoZSBbcHJvb2Ygb2YgdGhlIGVuZXJneSByYXRpb10oZm9ybWFsL0RBUkNJSUkvUG9pc3NvbkV4YW1wbGVzLmxlYW4pLgoKV2hhdCBpZiB0aGUgcG9zc2libGUgZW5lcmdpZXMgZmFsbCBvbiBib3RoIHNpZGVzIG9mIGEgbGltaXQ/IFdlIGNhbiBjaG9vc2UgYSBjYW1lcmEgcG9zaXRpb24gc3BlY2lmaWNhbGx5IHRvIHRlc3QgdGhhdCBsaW1pdC4gSW4gb25lIGZhbWlseSBvZiBzaGVldHMsIFtvbmUgc2lkZSB2aWV3IHNldHRsZXMgdGhlIGVuZXJneSB0ZXN0XShmb3JtYWwvREFSQ0lWQ29udGludXVtL09wdGltYS5sZWFuKSBmb3IgZXZlcnkgcG9zc2libGUgdHVybiwgd2hpbGUgaWRlbnRpZnlpbmcgdGhlIHR1cm4gaW4gZXZlcnkgY2FzZSB0YWtlcyB0d28uIFtUcnkgY2hhbmdpbmcgdGhlIGNhbWVyYSBwb3NpdGlvbl0oaHR0cHM6Ly9oY2x0ZWNoLXJvYm90aWNzLmdpdGh1Yi5pby9EQVJDLyNuZXh0LXZpZXcpLgoKIyMgVGhlIGZvdXIgcGFydHMKCnwgUGFydCB8IFF1ZXN0aW9uIHwKfCAtLS0gfCAtLS0gfAp8IFtJIMK3IENvbnNpc3RlbmN5XShmb3JtYWwvUkVBRE1FLm1kKSB8IENhbiB0aGUgc2FtZSBkZWZvcm1hdGlvbiBleHBsYWluIHRoZSBzcGF0aWFsIGFuZCBzcGVjdWxhciBtZWFzdXJlbWVudHM/IHwKfCBbSUkgwrcgSWRlbnRpZmlhYmlsaXR5XShUSEVPUkVNUy5tZCkgfCBXaGljaCBtb3Rpb25zIGZpdCB0aG9zZSBtZWFzdXJlbWVudHMsIGFuZCB3aGVuIGRvIHRoZXkgZGV0ZXJtaW5lIGEgdW5pcXVlIG1vdGlvbj8gfAp8IFtJSUkgwrcgRWxhc3RpYyBlbmVyZ3kgYW5kIG9wdGltaXNhdGlvbl0oUEFSVC1JSUkubWQpIHwgV2l0aCBhIGtub3duIG1hdGVyaWFsIGxhdyBhbmQgcmVmZXJlbmNlLCB3aGljaCBtZWNoYW5pY2FsIGNvbmNsdXNpb25zIGhvbGQgZm9yIGV2ZXJ5IGV4cGxhbmF0aW9uPyB8CnwgW0lWIMK3IENhbWVyYSBzZWxlY3Rpb25dKFBBUlQtSVYubWQpIHwgSWYgdGhlIGV4cGxhbmF0aW9ucyBkaXNhZ3JlZSwgd2hpY2ggZnVydGhlciB2aWV3cyBjYW4gc2V0dGxlIHRoZSBxdWVzdGlvbj8gfAoKRm9yIGEgZml4ZWQgcmVnaXN0ZXJlZCBwYXRjaCB3aXRoIGtub3duIHJlZmVyZW5jZSBjb3ZhcmlhbmNlIGFuZCBhIG5vbnplcm8gdGFuZ2VudOKAk25vcm1hbCBjb3ZhcmlhbmNlLCB0aGUgZnJvbnQgZm9vdHByaW50IGFuZCBbYXQgbW9zdCB0d28gbW9yZSBleGFjdCBvcnRob2dyYXBoaWMgdmlld3NdKGZvcm1hbC9EQVJDSVZDb250aW51dW0vU2Nhbi5sZWFuKSByZXRhaW4gYWxsIHRoZSBpbmZvcm1hdGlvbiBpbiB0aGUgYXZhaWxhYmxlIHZpZXdzLiBUaGUgY29uY2x1c2lvbiBkZXBlbmRzIG9uIHRoZSB0cmFuc3BvcnQgYW5kIGNhbGlicmF0aW9uIGFzc3VtcHRpb25zLiBXaXRoIG1lYXN1cmVtZW50IGVycm9yLCBldmVuIGFuIHVubGltaXRlZCBjaG9pY2Ugb2Ygdmlld3MgbWF5IGxlYXZlIGEgZGVjaXNpb24gdW5yZXNvbHZlZC4KCiMjIFByb29mcyBhbmQgcmVwcm9kdWN0aW9uCgpUaGUgW3Byb29mIHN0cmF0ZWd5XShTVFJBVEVHWS5tZCkgZXhwbGFpbnMgaG93IHRoZSBmb3VyIHBhcnRzIGZpdCB0b2dldGhlci4gVGhlIGZ1bGwgZGV2ZWxvcG1lbnQgaGFzIG9uZSBbTGFrZSBwcm9qZWN0XShmb3JtYWwvbGFrZWZpbGUudG9tbCkgd2l0aCBMZWFuIGFuZCBtYXRobGliIDQuMjQuMC4gRnJvbSB0aGUgY29tYmluZWQgc291cmNlIGFyY2hpdmUsIHdpdGggQmFzaCwgR05VIENvcmV1dGlscywgR2l0LCBQeXRob24gMy4xMCBvciBsYXRlciwgTGVhbiBhbmQgTGFrZSBhdmFpbGFibGUsIHJ1bgoKYGBgc2gKYmFzaCB2ZXJpZnkuc2ggLS1mZXRjaApgYGAKCldpdGggdGhlIHBpbm5lZCBkZXBlbmRlbmNpZXMgYWxyZWFkeSBhdmFpbGFibGUsIHVzZSBgYmFzaCB2ZXJpZnkuc2hgLiBUaGUgW3ZlcmlmaWNhdGlvbiByZWNvcmRdKFZFUklGSUNBVElPTi5tZCkgY292ZXJzIHRoZSBmb3VyIHRoZW9yZW0gaW5kZXhlcywgdGhlIG51bWVyaWNhbCBleGFtcGxlcywgdGhlIGF4aW9tIGF1ZGl0IGFuZCB0aGUga2VybmVsIHJlcGxheS4gVGhlIHNjcmlwdCBpbnNpZGUgYGZvcm1hbC9gIGlzIHRoZSBvcmlnaW5hbCBQYXJ0IEkgdmVyaWZpZXIuCgpGb3IgYWxsIGZvdXIgcGFydHMgdXNlIGBpbXBvcnQgREFSQ0lWYC4gVGhlIGVhcmxpZXIgZW50cnkgcG9pbnRzIGBEQVJDYCwgYERBUkNPcHRpY3NgLCBgREFSQ0lJYCBhbmQgYERBUkNJSUlgIHJlbWFpbiBhdmFpbGFibGUuCgrCqSAyMDI2IENocmlzIHZvbiBDc2VmYWx2YXkuIFRoZSBNSVQgbGljZW5jZSBncmFudHMgbm8gcmlnaHRzIHRvIEhDTFRlY2ggbWFya3MuCg==" download="README.md">Download README.md</a></p>
+      <p><a id="download-readme" href="data:text/markdown;base64,IyBEQVJDCgoqKkRlZm9ybWF0aW9u4oCTQXBwZWFyYW5jZSBSZWNpcHJvY2l0eSBhbmQgQ29uc2lzdGVuY3kqKgoKW0NocmlzIHZvbiBDc2VmYWx2YXldKGh0dHBzOi8vY2hyaXN2b25jc2VmYWx2YXkuY29tLyksIFByYW5hdiBEb21hLCBBY2h5dXRoYW4gVW5uaSBLcmlzaG5hbiwgVGFtw6FzIEbDtmxkaSDCtyBIQ0xUZWNoIMK3IFtQcm9qZWN0IHBhZ2VdKGh0dHBzOi8vaGNsdGVjaC1yb2JvdGljcy5naXRodWIuaW8vREFSQy8pIMK3IFtNSVQgbGljZW5jZV0oTElDRU5TRSkgwrcgW0NpdGF0aW9uXShDSVRBVElPTi5jZmYpCgoqKlRMO0RSKiogV2UgcHJvdmUgdGhhdCBhIHNpbmdsZSBvYnNlcnZhdGlvbiBvZiBhIGNoYW5nZSBpbiBzcGVjdWxhciByZWZsZWN0aW9uIG5lZWQgbm90IGlkZW50aWZ5IHRoZSB1bmRlcmx5aW5nIG1lY2hhbmljcy4gRXZlbiB0aGUgY29tcGxldGUgb3B0aWNhbCBoaXN0b3J5IGluIG91ciBtb2RlbCBjYW4gbGVhdmUgb3BlbiB3aGV0aGVyIGVsYXN0aWMgZW5lcmd5IGlzIHJpc2luZyBvciBmYWxsaW5nLiBHaXZlbiB0aGUgbWF0ZXJpYWwgbGF3IGFuZCByZWZlcmVuY2Ugc3RhdGUsIHdlIGVzdGFibGlzaCB3aGVuIGZ1cnRoZXIgdmlld3MgY2FuIHNldHRsZSBhIG1lY2hhbmljYWwgcXVlc3Rpb24gYW5kIGhvdyBtYW55IGFyZSBuZWVkZWQuIFdlIHRoZW4gc2hvdyB0aGF0IHNvbWUgbWVjaGFuaWNhbCBxdWVzdGlvbnMgY2FuIGJlIGFuc3dlcmVkIGRpcmVjdGx5IGluIG9ic2VydmF0aW9uIHNwYWNlLCB3aXRoICoqc3RyaWN0bHkgbGVzcyBpbmZvcm1hdGlvbioqIHRoYW4gaXMgcmVxdWlyZWQgdG8gcmVjb25zdHJ1Y3QgdGhlIGJvZHnigJlzIGRlZm9ybWF0aW9uLgoKV2hlbiBpcyB0aGUgdHJhbnNmb3JtYXRpb24gb2YgYSBib2R54oCZcyBzcGVjdWxhciBsaWdodCBmaWVsZCBlcXVpdmFyaWFudCB3aXRoIHJlc3BlY3QgdG8gaXRzIG1lY2hhbmljYWwgZGVmb3JtYXRpb24/IE91ciBvcmRpbmFyeSBleHBlcmllbmNlIGRpY3RhdGVzIHRoYXQgcGh5c2ljYWwgY2hhbmdlIHJlc3VsdHMgaW4gb3B0aWNhbCBjaGFuZ2UuIFlldCB0aGlzIGRvZXMgbm90IGFsd2F5cyBoYXZlIHRvIGJlIHRoZSBjYXNlLgoKREFSQyBpcyBhIGJyb2FkIHJlc2VhcmNoIHByb2dyYW1tZSB0aGF0IG9yaWdpbmFsbHkgYXJvc2UgYXMgcGFydCBvZiBvdXIgd29yayB0byBjbG9zZSB3aGF0IGlzIGtub3duIGFzIHRoZSBzaW0tdG8tcmVhbCBnYXAuIEh1bWFucyBhbmQgbW9kZWxzIGFsaWtlIHJlbHkgb24gc3BlY3VsYXJpdHkgYW5kIGl0cyB3ZWxsIGtub3duIGNvbm5lY3Rpb24gdG8gZGVmb3JtYXRpb24gdG8gbWFrZSBpbmZlcmVuY2VzIGFib3V0IHRoZSBmb3JjZXMgYWN0aW5nIGluIGFuZCBvbiB0aGUgYm9keS4KCkEgc2ltdWxhdG9yIGNhbiBwcmVkaWN0IGhvdyBhIHBhdGNo4oCZcyBjYWxpYnJhdGVkIHJlZmxlY3Rpb24gY2hhbmdlcyBmcm9tIGl0cyBkZWZvcm1hdGlvbiBhbmQgdGhlIGNoYW5nZSBpbiBpdHMgbWljcm9zY29waWMgcmVsaWVmLiBJbiByZXZlcnNlLCBzZXZlcmFsIGRlZm9ybWF0aW9ucyBtYXkgYWNjb3VudCBmb3IgdGhlIHNhbWUgcmVhZGluZ3MuCgpUYWtlIGEgc2hlZXQgY29tcHJlc3NlZCB0byBoYWxmIGl0cyByZWxheGVkIGRpbWVuc2lvbnMgaW4gYm90aCBkaXJlY3Rpb25zLiBBZnRlciBhbiB1bmtub3duIHR1cm4sIGRvdWJsZSBpdHMgd2lkdGguIFRoZSBzaGVldCByZXRhaW5zIGhhbGYgaXRzIGluaXRpYWwgc3RyZXRjaGluZyBlbmVyZ3kgYXQgemVybyBQb2lzc29uIHJhdGlvIGFuZCB0d28gZmlmdGhzIGF0IGEgcmF0aW8gb2YgMS80LiBGb3IgcmF0aW9zIGJlbG93IOKIkjEvMiB0aGUgcHVsbCBhZGRzIGVuZXJneS4gW1RyeSB0aGUgc2FtZSBwdWxsIHdpdGggZGlmZmVyZW50IG1hdGVyaWFsc10oaHR0cHM6Ly9oY2x0ZWNoLXJvYm90aWNzLmdpdGh1Yi5pby9EQVJDLyNwb2lzc29uKSBvciBzZWUgdGhlIFtwcm9vZiBvZiB0aGUgZW5lcmd5IHJhdGlvXShmb3JtYWwvREFSQ0lJSS9Qb2lzc29uRXhhbXBsZXMubGVhbikuCgpXaGF0IGlmIHRoZSBwb3NzaWJsZSBlbmVyZ2llcyBmYWxsIG9uIGJvdGggc2lkZXMgb2YgYSBsaW1pdD8gV2UgY2FuIGNob29zZSBhIGNhbWVyYSBwb3NpdGlvbiBzcGVjaWZpY2FsbHkgdG8gdGVzdCB0aGF0IGxpbWl0LiBJbiBvbmUgZmFtaWx5IG9mIHNoZWV0cywgW29uZSBzaWRlIHZpZXcgc2V0dGxlcyB0aGUgZW5lcmd5IHRlc3RdKGZvcm1hbC9EQVJDSVZDb250aW51dW0vT3B0aW1hLmxlYW4pIGZvciBldmVyeSBwb3NzaWJsZSB0dXJuLCB3aGlsZSBpZGVudGlmeWluZyB0aGUgdHVybiBpbiBldmVyeSBjYXNlIHRha2VzIHR3by4gW1RyeSBjaGFuZ2luZyB0aGUgY2FtZXJhIHBvc2l0aW9uXShodHRwczovL2hjbHRlY2gtcm9ib3RpY3MuZ2l0aHViLmlvL0RBUkMvI25leHQtdmlldykuCgojIyBUaGUgZm91ciBwYXJ0cwoKfCBQYXJ0IHwgUXVlc3Rpb24gfAp8IC0tLSB8IC0tLSB8CnwgW0kgwrcgQ29uc2lzdGVuY3ldKGZvcm1hbC9SRUFETUUubWQpIHwgQ2FuIHRoZSBzYW1lIGRlZm9ybWF0aW9uIGV4cGxhaW4gdGhlIHNwYXRpYWwgYW5kIHNwZWN1bGFyIG1lYXN1cmVtZW50cz8gfAp8IFtJSSDCtyBJZGVudGlmaWFiaWxpdHldKFRIRU9SRU1TLm1kKSB8IFdoaWNoIG1vdGlvbnMgZml0IHRob3NlIG1lYXN1cmVtZW50cywgYW5kIHdoZW4gZG8gdGhleSBkZXRlcm1pbmUgYSB1bmlxdWUgbW90aW9uPyB8CnwgW0lJSSDCtyBFbGFzdGljIGVuZXJneSBhbmQgb3B0aW1pc2F0aW9uXShQQVJULUlJSS5tZCkgfCBXaXRoIGEga25vd24gbWF0ZXJpYWwgbGF3IGFuZCByZWZlcmVuY2UsIHdoaWNoIG1lY2hhbmljYWwgY29uY2x1c2lvbnMgaG9sZCBmb3IgZXZlcnkgZXhwbGFuYXRpb24/IHwKfCBbSVYgwrcgQ2FtZXJhIHNlbGVjdGlvbl0oUEFSVC1JVi5tZCkgfCBJZiB0aGUgZXhwbGFuYXRpb25zIGRpc2FncmVlLCB3aGljaCBmdXJ0aGVyIHZpZXdzIGNhbiBzZXR0bGUgdGhlIHF1ZXN0aW9uPyB8CgpGb3IgYSBmaXhlZCByZWdpc3RlcmVkIHBhdGNoIHdpdGgga25vd24gcmVmZXJlbmNlIGNvdmFyaWFuY2UgYW5kIGEgbm9uemVybyB0YW5nZW504oCTbm9ybWFsIGNvdmFyaWFuY2UsIHRoZSBmcm9udCBmb290cHJpbnQgYW5kIFthdCBtb3N0IHR3byBtb3JlIGV4YWN0IG9ydGhvZ3JhcGhpYyB2aWV3c10oZm9ybWFsL0RBUkNJVkNvbnRpbnV1bS9TY2FuLmxlYW4pIHJldGFpbiBhbGwgdGhlIGluZm9ybWF0aW9uIGluIHRoZSBhdmFpbGFibGUgdmlld3MuIFRoZSBjb25jbHVzaW9uIGRlcGVuZHMgb24gdGhlIHRyYW5zcG9ydCBhbmQgY2FsaWJyYXRpb24gYXNzdW1wdGlvbnMuIFdpdGggbWVhc3VyZW1lbnQgZXJyb3IsIGV2ZW4gYW4gdW5saW1pdGVkIGNob2ljZSBvZiB2aWV3cyBtYXkgbGVhdmUgYSBkZWNpc2lvbiB1bnJlc29sdmVkLgoKIyMgUHJvb2ZzIGFuZCByZXByb2R1Y3Rpb24KClRoZSBbcHJvb2Ygc3RyYXRlZ3ldKFNUUkFURUdZLm1kKSBleHBsYWlucyBob3cgdGhlIGZvdXIgcGFydHMgZml0IHRvZ2V0aGVyLiBUaGUgZnVsbCBkZXZlbG9wbWVudCBoYXMgb25lIFtMYWtlIHByb2plY3RdKGZvcm1hbC9sYWtlZmlsZS50b21sKSB3aXRoIExlYW4gYW5kIG1hdGhsaWIgNC4yNC4wLiBGcm9tIHRoZSBjb21iaW5lZCBzb3VyY2UgYXJjaGl2ZSwgd2l0aCBCYXNoLCBHTlUgQ29yZXV0aWxzLCBHaXQsIFB5dGhvbiAzLjEwIG9yIGxhdGVyLCBMZWFuIGFuZCBMYWtlIGF2YWlsYWJsZSwgcnVuCgpgYGBzaApiYXNoIHZlcmlmeS5zaCAtLWZldGNoCmBgYAoKV2l0aCB0aGUgcGlubmVkIGRlcGVuZGVuY2llcyBhbHJlYWR5IGF2YWlsYWJsZSwgdXNlIGBiYXNoIHZlcmlmeS5zaGAuIFRoZSBbdmVyaWZpY2F0aW9uIHJlY29yZF0oVkVSSUZJQ0FUSU9OLm1kKSBjb3ZlcnMgdGhlIGZvdXIgdGhlb3JlbSBpbmRleGVzLCB0aGUgbnVtZXJpY2FsIGV4YW1wbGVzLCB0aGUgYXhpb20gYXVkaXQgYW5kIHRoZSBrZXJuZWwgcmVwbGF5LiBUaGUgc2NyaXB0IGluc2lkZSBgZm9ybWFsL2AgaXMgdGhlIG9yaWdpbmFsIFBhcnQgSSB2ZXJpZmllci4KCkZvciBhbGwgZm91ciBwYXJ0cyB1c2UgYGltcG9ydCBEQVJDSVZgLiBUaGUgZWFybGllciBlbnRyeSBwb2ludHMgYERBUkNgLCBgREFSQ09wdGljc2AsIGBEQVJDSUlgIGFuZCBgREFSQ0lJSWAgcmVtYWluIGF2YWlsYWJsZS4KCsKpIDIwMjYgQ2hyaXMgdm9uIENzZWZhbHZheS4gVGhlIE1JVCBsaWNlbmNlIGdyYW50cyBubyByaWdodHMgdG8gSENMVGVjaCBtYXJrcy4K" download="README.md">Download README.md</a></p>
     </div>
   </dialog>
   <dialog id="proofs" aria-label="Lean proofs">
